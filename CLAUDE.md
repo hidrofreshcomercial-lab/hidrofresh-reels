@@ -20,6 +20,13 @@ Al cliente no le importamos nosotros, ni el producto, ni la marca: le importa é
 5. En Supabase (proyecto mplgrbwehbzmksjzgqsd) agregar la fila en `ig_posts` (n, tipo REELS, titulo, video `reelN.mp4`, caption, fecha_publicacion, estado `programado`).
    `ig-publicar` (cron cada 15 min) descarga el video desde este repo al bucket `redes` y lo publica en Instagram y Facebook.
 
+## Herramientas CLI-Anything (habilitadas para los reels)
+- Instalar en cualquier sesión o máquina: `bash herramientas/instalar_cli_anything.sh` (GitHub Actions ya lo corre en cada armado). Fijado a un commit revisado de HKUDS/CLI-Anything.
+- `cli-anything-shotcut` (video, motor melt/ffmpeg): `--json media probe salida/reelN.mp4` para revisar duración/formato antes de publicar; proyectos, filtros, composición (PIP, opacidad) y render. Sus perfiles son horizontales (hd1080p30…): para 9:16 el armado principal sigue siendo `armar2.py`.
+- `cli-anything-audacity` (audio con sox): cortar, normalizar o mezclar la voz Kore con música antes de armar.
+- Agregar `--json` para salida legible por agentes. `--help` en cada subcomando muestra las opciones.
+- TikTok, Instagram y Facebook NO se manejan con esto: son servicios web y se publican por sus APIs oficiales desde Supabase.
+
 ## Clips de video (vocera con IA)
 - Un segmento puede llevar `"video": "videos/archivo.mp4"` en vez de `"foto"`: va a pantalla completa. Si dos segmentos seguidos usan el mismo video, el clip sigue corriendo.
 - `"recorte": 1.14` acerca el clip (sirve para sacar la marca de agua de Hailuo).

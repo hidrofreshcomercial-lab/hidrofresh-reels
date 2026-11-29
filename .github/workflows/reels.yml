@@ -22,6 +22,7 @@ jobs:
         run: |
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           pip install pillow numpy soundfile faster-whisper opencv-python-headless
+          bash herramientas/instalar_cli_anything.sh || echo "CLI-Anything no se pudo instalar; el armado sigue igual"
       - name: Elegir guiones
         id: cuales
         run: |
