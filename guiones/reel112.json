@@ -1,0 +1,52 @@
+{
+ "nombre": "reel112",
+ "gancho": "Llega la fiscalización",
+ "segmentos": [
+  {
+   "texto": "Llega la fiscalización a tu planta, sin aviso.",
+   "foto": 103,
+   "fotos": [
+    129
+   ]
+  },
+  {
+   "texto": "Lo primero que miran: el aire, las bombas y los lodos.",
+   "foto": 554,
+   "fotos": [
+    180,
+    551
+   ]
+  },
+  {
+   "texto": "Si un equipo está detenido o hay lodos desbordados, te arriesgas a un sumario.",
+   "foto": 110,
+   "fotos": [
+    541
+   ]
+  },
+  {
+   "texto": "Revisa tu soplador y tus bombas hoy, no el día de la visita.",
+   "foto": 2,
+   "fotos": [
+    189
+   ]
+  },
+  {
+   "texto": "Te ayudamos con esa revisión, y la fiscalización pasa tranquila.",
+   "foto": 231,
+   "fotos": [
+    232
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2f.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel112k",
+ "rev": 2,
+ "molde": "historia / escena"
+}

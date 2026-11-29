@@ -1,0 +1,51 @@
+{
+ "nombre": "reel113",
+ "gancho": "¿Agua tratada para regar?",
+ "segmentos": [
+  {
+   "texto": "Mucha gente cree que el agua de su planta no sirve para nada.",
+   "foto": 523,
+   "fotos": [
+    524
+   ]
+  },
+  {
+   "texto": "Bien tratada y desinfectada, puede servir para regar.",
+   "foto": 205,
+   "fotos": [
+    231
+   ]
+  },
+  {
+   "texto": "Primero la planta: aire, bacterias y lodos en orden.",
+   "foto": 2,
+   "fotos": [
+    9
+   ]
+  },
+  {
+   "texto": "Después, el cloro y un análisis que confirme la calidad.",
+   "foto": 200,
+   "fotos": [
+    133
+   ]
+  },
+  {
+   "texto": "Te ayudamos a dejar tu planta lista, para que esa agua vuelva a tu campo.",
+   "foto": 525,
+   "fotos": [
+    238
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel113k",
+ "rev": 2,
+ "molde": "mito"
+}

@@ -1,0 +1,51 @@
+{
+ "nombre": "reel109",
+ "gancho": "¿Una sola bomba?",
+ "segmentos": [
+  {
+   "texto": "Si tu planta tiene una sola bomba y se quema, el pozo se rebalsa.",
+   "foto": 541,
+   "fotos": [
+    542
+   ]
+  },
+  {
+   "texto": "Trabajando sola todo el día, el motor se recalienta y falla.",
+   "foto": 540,
+   "fotos": [
+    544
+   ]
+  },
+  {
+   "texto": "Con dos bombas que se turnan, una descansa y la otra responde si algo falla.",
+   "foto": 228,
+   "fotos": [
+    229
+   ]
+  },
+  {
+   "texto": "El tablero las alterna y te avisa con una alarma.",
+   "foto": 182,
+   "fotos": [
+    184
+   ]
+  },
+  {
+   "texto": "Te ayudamos a sumar tu segunda bomba, para que duermas tranquilo.",
+   "foto": 189,
+   "fotos": [
+    180
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2c.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel109k",
+ "rev": 2,
+ "molde": "advertencia"
+}

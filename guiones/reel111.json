@@ -1,0 +1,51 @@
+{
+ "nombre": "reel111",
+ "gancho": "¿Sin alcantarillado?",
+ "segmentos": [
+  {
+   "texto": "¿Tu colegio o tu hotel está lejos del alcantarillado?",
+   "foto": 530,
+   "fotos": [
+    529
+   ]
+  },
+  {
+   "texto": "Las aguas servidas igual tienen que tratarse antes de salir.",
+   "foto": 22,
+   "fotos": [
+    548
+   ]
+  },
+  {
+   "texto": "La solución puede ir enterrada en tu mismo terreno.",
+   "foto": 250,
+   "fotos": [
+    146
+   ]
+  },
+  {
+   "texto": "Una planta compacta, con bombas y cloración automática.",
+   "foto": 33,
+   "fotos": [
+    200
+   ]
+  },
+  {
+   "texto": "Te ayudamos a elegir la tuya, y tus alumnos o huéspedes ni la notan.",
+   "foto": 26,
+   "fotos": [
+    36
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2e.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel111k",
+ "rev": 2,
+ "molde": "descubrimiento"
+}

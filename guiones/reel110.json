@@ -1,0 +1,51 @@
+{
+ "nombre": "reel110",
+ "gancho": "¿Tu planta quedó chica?",
+ "segmentos": [
+  {
+   "texto": "Nadie te advierte esto cuando tu proyecto crece: la planta queda chica.",
+   "foto": 519,
+   "fotos": [
+    520
+   ]
+  },
+  {
+   "texto": "Más casas y más gente es más agua de la que tu planta puede tratar.",
+   "foto": 203,
+   "fotos": [
+    204
+   ]
+  },
+  {
+   "texto": "Sobrecargada, aparece el mal olor y el agua sale fuera de norma.",
+   "foto": 108,
+   "fotos": [
+    545
+   ]
+  },
+  {
+   "texto": "Antes de la próxima etapa, revisa su capacidad y amplíala a tiempo.",
+   "foto": 15,
+   "fotos": [
+    249
+   ]
+  },
+  {
+   "texto": "Te ayudamos a calcularla, para que tu proyecto crezca sin reclamos.",
+   "foto": 37,
+   "fotos": [
+    38
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel110k",
+ "rev": 2,
+ "molde": "costo oculto"
+}

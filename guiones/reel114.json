@@ -1,0 +1,51 @@
+{
+ "nombre": "reel114",
+ "gancho": "¿Construyes sin alcantarillado?",
+ "segmentos": [
+  {
+   "texto": "¿Vas a construir donde no llega el alcantarillado?",
+   "foto": 240,
+   "fotos": [
+    148
+   ]
+  },
+  {
+   "texto": "Sin una planta autorizada, la entrega de tu proyecto se puede atrasar.",
+   "foto": 11,
+   "fotos": [
+    239
+   ]
+  },
+  {
+   "texto": "Y si descarga sin tratar, vienen olores, reclamos y sumarios.",
+   "foto": 548,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Define la planta desde el diseño, con su caudal y su espacio.",
+   "foto": 12,
+   "fotos": [
+    143
+   ]
+  },
+  {
+   "texto": "Te ayudamos a dimensionarla, para que entregues a tiempo y sin reclamos.",
+   "foto": 249,
+   "fotos": [
+    252
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2b.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel114k",
+ "rev": 2,
+ "molde": "pregunta directa"
+}

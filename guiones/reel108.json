@@ -1,0 +1,51 @@
+{
+ "nombre": "reel108",
+ "gancho": "Esto sale de tu planta",
+ "segmentos": [
+  {
+   "texto": "¿El agua de tu planta sale turbia y con olor? Mira esto.",
+   "foto": 551,
+   "fotos": [
+    110
+   ]
+  },
+  {
+   "texto": "Son lodos acumulados: cuando pasan el límite, ensucian el agua que sale.",
+   "foto": 110,
+   "fotos": [
+    109
+   ]
+  },
+  {
+   "texto": "En plena temporada, tus huéspedes y tus vecinos lo notan al tiro.",
+   "foto": 549,
+   "fotos": [
+    521
+   ]
+  },
+  {
+   "texto": "Un retiro de lodos y una revisión a tiempo lo evitan.",
+   "foto": 105,
+   "fotos": [
+    107
+   ]
+  },
+  {
+   "texto": "Te ayudamos con esa mantención, y tu temporada parte sin olores.",
+   "foto": 231,
+   "fotos": [
+    232
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2b.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel108k",
+ "rev": 2,
+ "molde": "prueba visual"
+}
