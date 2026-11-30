@@ -11,9 +11,9 @@
   },
   {
    "texto": "El análisis mide materia orgánica y coliformes, y tienen límites.",
-   "foto": 229,
+   "foto": 511,
    "fotos": [
-    218
+    109
    ]
   },
   {
@@ -25,8 +25,9 @@
   },
   {
    "texto": "Con aire, bacterias activas y la dosis justa de cloro, vuelve a cumplir.",
-   "foto": 157,
+   "foto": 554,
    "fotos": [
+    560,
     200
    ]
   },
@@ -34,12 +35,12 @@
    "texto": "Te ayudamos a ajustar tu planta, para que el próximo análisis salga bien.",
    "foto": 100,
    "fotos": [
-    134
+    101
    ]
   },
   {
    "texto": "Escríbenos por WhatsApp y te cotizamos.",
-   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2f.mp4",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
    "voz_propia": true
   }
  ],

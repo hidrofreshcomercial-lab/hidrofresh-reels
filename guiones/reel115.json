@@ -18,9 +18,9 @@
   },
   {
    "texto": "Revisa tus papeles: proyecto aprobado y autorización vigente.",
-   "foto": 222,
+   "foto": 11,
    "fotos": [
-    11
+    21
    ]
   },
   {
@@ -32,14 +32,14 @@
   },
   {
    "texto": "Te ayudamos con ambas cosas, para que la visita pase tranquila.",
-   "foto": 231,
+   "foto": 100,
    "fotos": [
     124
    ]
   },
   {
    "texto": "Escríbenos por WhatsApp y te cotizamos.",
-   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2c.mp4",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
    "voz_propia": true
   }
  ],

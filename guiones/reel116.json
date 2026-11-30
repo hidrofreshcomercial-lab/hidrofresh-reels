@@ -4,9 +4,9 @@
  "segmentos": [
   {
    "texto": "Hay quien echa agua limpia a su planta para bajar los números del análisis.",
-   "foto": 229,
+   "foto": 511,
    "fotos": [
-    218
+    229
    ]
   },
   {
@@ -25,7 +25,7 @@
   },
   {
    "texto": "Lo que funciona es que tus bacterias degraden la materia orgánica de verdad.",
-   "foto": 561,
+   "foto": 205,
    "fotos": [
     204
    ]
@@ -39,7 +39,7 @@
   },
   {
    "texto": "Escríbenos por WhatsApp y te cotizamos.",
-   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2e.mp4",
    "voz_propia": true
   }
  ],
