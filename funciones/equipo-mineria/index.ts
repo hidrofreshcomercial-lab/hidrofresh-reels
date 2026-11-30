@@ -1,4 +1,5 @@
 // deno-lint-ignore-file no-explicit-any
+// v2.3: envíos solo en días hábiles (lun-vie 08:30-18:30 Chile)
 import { createClient } from "npm:@supabase/supabase-js@2";
 // equipo-mineria v1 — 🧠 Equipo Minería y Salmoneras de Hidro Fresh.
 // Agentes que razonan con IA gratis (ia-router: Gemini, Groq, OpenRouter, NVIDIA… en cascada; si se agota una sigue la otra, USD 0)
