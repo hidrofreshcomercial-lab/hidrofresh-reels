@@ -274,15 +274,19 @@ async function gmail(sb: any, b: any) {
   }
   const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   const { count: enviadosHoy } = await sb.from("eq_mensajes").select("id", { count: "exact", head: true }).eq("estado", "enviado").gte("enviado_en", hoy + "T03:00:00Z");
-  const cupo = Math.max(0, 30 - (enviadosHoy ?? 0));
+  // Regla de Miguel: los correos solo salen en días hábiles (lun-vie, 08:30-18:30 hora de Chile). Lo aprobado el fin de semana espera al lunes.
+  const ch = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const minutos = Number(ch.hour) * 60 + Number(ch.minute);
+  const habil = !["Sat", "Sun"].includes(String(ch.weekday)) && minutos >= 8 * 60 + 30 && minutos <= 18 * 60 + 30;
+  const cupo = habil ? Math.max(0, 30 - (enviadosHoy ?? 0)) : 0;
   const [{ data: crear }, { data: enviar }, { data: vigilar }, { data: actualizar }, { data: resp }] = await Promise.all([
     sb.from("eq_mensajes").select("id,para,asunto,texto").eq("estado", "borrador").eq("canal", "correo").is("gmail_draft_id", null).not("para", "is", null).limit(20),
-    sb.from("eq_mensajes").select("id,para,asunto,texto,gmail_draft_id").eq("estado", "aprobado").limit(cupo),
+    sb.from("eq_mensajes").select("id,para,asunto,texto,gmail_draft_id").eq("estado", "aprobado").limit(Math.max(cupo, 1)),
     sb.from("eq_mensajes").select("id,para,asunto,gmail_draft_id").eq("estado", "borrador").not("gmail_draft_id", "is", null).limit(100),
     sb.from("eq_mensajes").select("id,para,asunto,texto,gmail_draft_id").eq("estado", "borrador").eq("actualizar_gmail", true).not("gmail_draft_id", "is", null).limit(30),
     sb.from("eq_mensajes").select("id,para,asunto,gmail_thread_id,enviado_en").in("estado", ["enviado", "archivado"]).is("respuesta", null).gte("enviado_en", new Date(Date.now() - 30 * 864e5).toISOString()).limit(100),
   ]);
-  return { ok: true, cupo, crear: crear ?? [], enviar: enviar ?? [], vigilar: vigilar ?? [], actualizar: actualizar ?? [], respuestas: resp ?? [] };
+  return { ok: true, cupo, habil, crear: crear ?? [], enviar: habil ? (enviar ?? []).slice(0, cupo) : [], vigilar: vigilar ?? [], actualizar: actualizar ?? [], respuestas: resp ?? [] };
 }
 
 // ---------- TURNO (cron) ----------
