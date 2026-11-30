@@ -1,0 +1,51 @@
+{
+ "nombre": "reel120",
+ "gancho": "¿Más cloro, más limpio?",
+ "segmentos": [
+  {
+   "texto": "Mucha gente cree que más cloro deja la planta más limpia. No.",
+   "foto": 510,
+   "fotos": [
+    562
+   ]
+  },
+  {
+   "texto": "El cloro de más llega a tus bacterias y las mata.",
+   "foto": 201,
+   "fotos": [
+    546
+   ]
+  },
+  {
+   "texto": "Y una planta sin bacterias deja de tratar el agua.",
+   "foto": 551,
+   "fotos": [
+    545
+   ]
+  },
+  {
+   "texto": "El cloro va al final, en la dosis justa, con un clorador.",
+   "foto": 200,
+   "fotos": [
+    19
+   ]
+  },
+  {
+   "texto": "Te ayudamos a calcular esa dosis, para desinfectar sin dañar tu planta.",
+   "foto": 561,
+   "fotos": [
+    5
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2b.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel120k",
+ "rev": 2,
+ "molde": "mito"
+}

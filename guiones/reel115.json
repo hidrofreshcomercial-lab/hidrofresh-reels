@@ -1,0 +1,51 @@
+{
+ "nombre": "reel115",
+ "gancho": "Si llega la fiscalización…",
+ "segmentos": [
+  {
+   "texto": "Si mañana fiscalizan tu planta, ¿tienes todo al día?",
+   "foto": 129,
+   "fotos": [
+    33
+   ]
+  },
+  {
+   "texto": "Sin resolución sanitaria o sin mantención, arriesgas multas y hasta la paralización.",
+   "foto": 552,
+   "fotos": [
+    551
+   ]
+  },
+  {
+   "texto": "Revisa tus papeles: proyecto aprobado y autorización vigente.",
+   "foto": 222,
+   "fotos": [
+    11
+   ]
+  },
+  {
+   "texto": "Y en terreno: soplador, bombas y lodos funcionando bien.",
+   "foto": 554,
+   "fotos": [
+    180
+   ]
+  },
+  {
+   "texto": "Te ayudamos con ambas cosas, para que la visita pase tranquila.",
+   "foto": 231,
+   "fotos": [
+    124
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2c.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel115k",
+ "rev": 2,
+ "molde": "advertencia"
+}

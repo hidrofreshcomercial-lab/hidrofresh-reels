@@ -1,0 +1,51 @@
+{
+ "nombre": "reel116",
+ "gancho": "¿Diluir el agua? No.",
+ "segmentos": [
+  {
+   "texto": "Hay quien echa agua limpia a su planta para bajar los números del análisis.",
+   "foto": 229,
+   "fotos": [
+    218
+   ]
+  },
+  {
+   "texto": "No lo hagas: el problema sigue ahí y la muestra no refleja la realidad.",
+   "foto": 551,
+   "fotos": [
+    545
+   ]
+  },
+  {
+   "texto": "Si te sorprenden, el sumario es peor que la multa.",
+   "foto": 552,
+   "fotos": [
+    548
+   ]
+  },
+  {
+   "texto": "Lo que funciona es que tus bacterias degraden la materia orgánica de verdad.",
+   "foto": 561,
+   "fotos": [
+    204
+   ]
+  },
+  {
+   "texto": "Te ayudamos a recuperar tu proceso biológico, y el análisis sale bien sin trucos.",
+   "foto": 560,
+   "fotos": [
+    100
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel116k",
+ "rev": 2,
+ "molde": "truco viral peligroso"
+}

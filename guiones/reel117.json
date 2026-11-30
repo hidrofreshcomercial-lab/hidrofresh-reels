@@ -1,0 +1,51 @@
+{
+ "nombre": "reel117",
+ "gancho": "¿Planta sin resolución?",
+ "segmentos": [
+  {
+   "texto": "Nadie te avisa esto: tu planta puede funcionar bien y aun así estar fuera de la ley.",
+   "foto": 21,
+   "fotos": [
+    11
+   ]
+  },
+  {
+   "texto": "Sin resolución sanitaria vigente, te expones a un sumario y a la paralización.",
+   "foto": 552,
+   "fotos": [
+    129
+   ]
+  },
+  {
+   "texto": "Se regulariza con proyecto, planos y memoria presentados a la Seremi.",
+   "foto": 222,
+   "fotos": [
+    223
+   ]
+  },
+  {
+   "texto": "Así tu planta opera respaldada y sin sustos.",
+   "foto": 101,
+   "fotos": [
+    192
+   ]
+  },
+  {
+   "texto": "Te ayudamos con el trámite completo, para que duermas tranquilo.",
+   "foto": 38,
+   "fotos": [
+    124
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2e.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel117k",
+ "rev": 2,
+ "molde": "costo oculto"
+}

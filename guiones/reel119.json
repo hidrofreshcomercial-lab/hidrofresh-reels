@@ -1,0 +1,51 @@
+{
+ "nombre": "reel119",
+ "gancho": "¿Quién limpia tu agua?",
+ "segmentos": [
+  {
+   "texto": "¿Sabes quién limpia de verdad el agua de tu planta? Las bacterias.",
+   "foto": 205,
+   "fotos": [
+    109
+   ]
+  },
+  {
+   "texto": "Cuando se debilitan, aparecen el mal olor, la espuma y los sólidos.",
+   "foto": 546,
+   "fotos": [
+    545
+   ]
+  },
+  {
+   "texto": "Primero se revisa el aire: sin oxígeno, las bacterias no trabajan.",
+   "foto": 554,
+   "fotos": [
+    160
+   ]
+  },
+  {
+   "texto": "Después se refuerzan con bacterias nuevas, como el HFX-200, para que el proceso se recupere.",
+   "foto": 560,
+   "fotos": [
+    204
+   ]
+  },
+  {
+   "texto": "Te ayudamos a mantener tu planta viva, sin olor y cumpliendo todo el año.",
+   "foto": 250,
+   "fotos": [
+    156
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel119k",
+ "rev": 2,
+ "molde": "curiosidad"
+}

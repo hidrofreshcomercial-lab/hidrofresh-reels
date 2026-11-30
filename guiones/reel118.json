@@ -1,0 +1,51 @@
+{
+ "nombre": "reel118",
+ "gancho": "¿Tu agua sale así?",
+ "segmentos": [
+  {
+   "texto": "Mira esta agua: así sale de una planta que no está cumpliendo.",
+   "foto": 545,
+   "fotos": [
+    551
+   ]
+  },
+  {
+   "texto": "El análisis mide materia orgánica y coliformes, y tienen límites.",
+   "foto": 229,
+   "fotos": [
+    218
+   ]
+  },
+  {
+   "texto": "Si los pasas, el agua contamina y puede venir un sumario.",
+   "foto": 552,
+   "fotos": [
+    548
+   ]
+  },
+  {
+   "texto": "Con aire, bacterias activas y la dosis justa de cloro, vuelve a cumplir.",
+   "foto": 157,
+   "fotos": [
+    200
+   ]
+  },
+  {
+   "texto": "Te ayudamos a ajustar tu planta, para que el próximo análisis salga bien.",
+   "foto": 100,
+   "fotos": [
+    134
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2f.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel118k",
+ "rev": 2,
+ "molde": "prueba visual"
+}
