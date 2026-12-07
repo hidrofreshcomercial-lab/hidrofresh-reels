@@ -1,0 +1,58 @@
+{
+ "nombre": "reel126",
+ "gancho": "3 señales de alerta",
+ "segmentos": [
+  {
+   "texto": "Tres señales de que tu planta de tratamiento necesita una revisión ya.",
+   "foto": 180,
+   "fotos": [
+    124
+   ]
+  },
+  {
+   "texto": "Uno: olor fuerte cerca de la planta.",
+   "foto": 546,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Dos: espuma o agua turbia a la salida.",
+   "foto": 545,
+   "fotos": [
+    551
+   ]
+  },
+  {
+   "texto": "Tres: la alarma del tablero suena seguido.",
+   "foto": 185,
+   "fotos": [
+    182
+   ]
+  },
+  {
+   "texto": "Revisarla a tiempo cuesta mucho menos que repararla cuando falla del todo.",
+   "foto": 157,
+   "fotos": [
+    175
+   ]
+  },
+  {
+   "texto": "Te ayudamos con el diagnóstico, para que tu planta no se detenga.",
+   "foto": 232,
+   "fotos": [
+    104
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2f.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel126k",
+ "rev": 1,
+ "molde": "lista"
+}

@@ -1,0 +1,51 @@
+{
+ "nombre": "reel122",
+ "gancho": "¿Tu obra necesita planta?",
+ "segmentos": [
+  {
+   "texto": "Nadie te advierte esto: sin planta de tratamiento autorizada, tu obra no se recibe.",
+   "foto": 239,
+   "fotos": [
+    253
+   ]
+  },
+  {
+   "texto": "Y construirla en terreno puede alargar tus plazos.",
+   "foto": 252,
+   "fotos": [
+    192
+   ]
+  },
+  {
+   "texto": "Una planta modular llega hecha de taller y se instala rápido.",
+   "foto": 248,
+   "fotos": [
+    246
+   ]
+  },
+  {
+   "texto": "Se dimensiona según cuántas personas va a atender tu proyecto.",
+   "foto": 12,
+   "fotos": [
+    25
+   ]
+  },
+  {
+   "texto": "Te ayudamos con el diseño y el trámite, para que entregues a tiempo.",
+   "foto": 249,
+   "fotos": [
+    222
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel122k",
+ "rev": 1,
+ "molde": "costo oculto"
+}

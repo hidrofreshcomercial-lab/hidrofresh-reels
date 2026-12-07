@@ -1,0 +1,51 @@
+{
+ "nombre": "reel125",
+ "gancho": "¿Qué hay al fondo?",
+ "segmentos": [
+  {
+   "texto": "¿Sabes qué se acumula al fondo de tu planta de tratamiento? Lodos.",
+   "foto": 551,
+   "fotos": [
+    110
+   ]
+  },
+  {
+   "texto": "Si pasan el límite, el agua sale sucia y aparece el olor.",
+   "foto": 109,
+   "fotos": [
+    546
+   ]
+  },
+  {
+   "texto": "Y no se botan en cualquier parte: el retiro va con transporte autorizado.",
+   "foto": 105,
+   "fotos": [
+    107
+   ]
+  },
+  {
+   "texto": "Medirlos en cada mantención te dice cuándo retirarlos.",
+   "foto": 106,
+   "fotos": [
+    180
+   ]
+  },
+  {
+   "texto": "Te ayudamos a medirlos y programar el retiro, para que tu planta siga en regla.",
+   "foto": 231,
+   "fotos": [
+    250
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2e.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel125k",
+ "rev": 1,
+ "molde": "descubrimiento"
+}

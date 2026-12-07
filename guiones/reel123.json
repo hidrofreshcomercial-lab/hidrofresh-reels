@@ -1,0 +1,51 @@
+{
+ "nombre": "reel123",
+ "gancho": "¿Tu planta tiene permiso?",
+ "segmentos": [
+  {
+   "texto": "¿Tu planta de tratamiento tiene su resolución sanitaria al día?",
+   "foto": 11,
+   "fotos": [
+    21
+   ]
+  },
+  {
+   "texto": "Las fiscalizaciones llegan sin aviso, en el campo y en la ciudad.",
+   "foto": 129,
+   "fotos": [
+    133
+   ]
+  },
+  {
+   "texto": "Operar sin autorización puede terminar en sumario, multa o paralización.",
+   "foto": 552,
+   "fotos": [
+    548
+   ]
+  },
+  {
+   "texto": "Si te falta, se regulariza con proyecto, planos y memoria de cálculo.",
+   "foto": 222,
+   "fotos": [
+    38
+   ]
+  },
+  {
+   "texto": "Te ayudamos con el trámite, para que la próxima visita pase tranquila.",
+   "foto": 124,
+   "fotos": [
+    101
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2b.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel123k",
+ "rev": 1,
+ "molde": "pregunta directa"
+}

@@ -1,0 +1,51 @@
+{
+ "nombre": "reel127",
+ "gancho": "¿Tu planta empezó a oler?",
+ "segmentos": [
+  {
+   "texto": "¿Tu planta empezó a oler mal? Mira primero el soplador.",
+   "foto": 554,
+   "fotos": [
+    158
+   ]
+  },
+  {
+   "texto": "Sin aire, las bacterias que limpian el agua se mueren.",
+   "foto": 546,
+   "fotos": [
+    545
+   ]
+  },
+  {
+   "texto": "Se revisan el soplador y los difusores, y la planta vuelve a airear.",
+   "foto": 160,
+   "fotos": [
+    157
+   ]
+  },
+  {
+   "texto": "Después se refuerzan las bacterias, por ejemplo con HFX-200.",
+   "foto": 560,
+   "fotos": [
+    204
+   ]
+  },
+  {
+   "texto": "Te ayudamos con la revisión y los insumos, para recuperar tu planta sin olor.",
+   "foto": 250,
+   "fotos": [
+    156
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel127k",
+ "rev": 1,
+ "molde": "advertencia"
+}

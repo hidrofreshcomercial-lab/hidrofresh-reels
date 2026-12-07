@@ -1,0 +1,51 @@
+{
+ "nombre": "reel124",
+ "gancho": "¿Agua clara = cumple?",
+ "segmentos": [
+  {
+   "texto": "Mucha gente cree que si el agua de su planta sale clara, cumple. No.",
+   "foto": 527,
+   "fotos": [
+    523
+   ]
+  },
+  {
+   "texto": "La norma mide materia orgánica, sólidos y coliformes, y eso no se ve.",
+   "foto": 229,
+   "fotos": [
+    218
+   ]
+  },
+  {
+   "texto": "Si pasas los límites al descargar a un estero o al terreno, arriesgas un sumario.",
+   "foto": 240,
+   "fotos": [
+    551
+   ]
+  },
+  {
+   "texto": "Con la planta bien operada, esos números se mantienen estables.",
+   "foto": 100,
+   "fotos": [
+    554
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar tu planta, para que llegues tranquilo al próximo análisis.",
+   "foto": 134,
+   "fotos": [
+    178
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel124k",
+ "rev": 1,
+ "molde": "mito"
+}
