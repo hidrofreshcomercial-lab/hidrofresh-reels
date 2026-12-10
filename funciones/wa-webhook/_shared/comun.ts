@@ -128,3 +128,16 @@ export const cors = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+
+// v16: baja un archivo que mandó el cliente (nota de voz, foto, documento) desde la API oficial de WhatsApp
+export async function waDescargarMedia(mediaId: string): Promise<{ mime: string; base64: string; bytes: number } | null> {
+  const meta = await fetch(`https://graph.facebook.com/${GRAPH}/${mediaId}`, { headers: { Authorization: `Bearer ${WA_TOKEN}` } });
+  if (!meta.ok) return null;
+  const j = await meta.json();
+  if (!j.url || (j.file_size && j.file_size > 18 * 1024 * 1024)) return null;
+  const r = await fetch(j.url, { headers: { Authorization: `Bearer ${WA_TOKEN}` } });
+  if (!r.ok) return null;
+  const b = new Uint8Array(await r.arrayBuffer());
+  let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return { mime: String(j.mime_type ?? r.headers.get("content-type") ?? "").split(";")[0], base64: btoa(s), bytes: b.length };
+}

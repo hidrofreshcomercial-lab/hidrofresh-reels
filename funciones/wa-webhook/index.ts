@@ -1,6 +1,7 @@
-import { env, notificar, sb, waEnviarMenu, waEnviarTexto, waMarcarLeido } from "./_shared/comun.ts";
+import { env, notificar, sb, waDescargarMedia, waEnviarMenu, waEnviarTexto, waMarcarLeido } from "./_shared/comun.ts";
 import { responder } from "./_shared/agente.ts";
-// wa-webhook v16: dos cerebros — los mensajes del cotizador ("master") los responde solo cotizador-wa.
+// wa-webhook v17: entiende notas de voz, fotos y PDF (IA gratis vía ia-router).
+// v16: dos cerebros — los mensajes del cotizador ("master") los responde solo cotizador-wa.
 // v15: el botón del menú se llama "Nuestros productos" y acompaña siempre los mensajes que piden datos.
 // v14: "tienes menú", "ver opciones", etc. muestran siempre el menú con botones.
 // v13: la IA del asistente pasa por ia-router (solo modelos gratis, USD 0).
@@ -100,7 +101,8 @@ async function vincularProspecto(c: any, id: number, texto: string, perfil?: str
 
 async function manejarMensaje(msg: any, perfil?: string) {
   const telefono = msg.from as string;
-  const { tipo, texto, media_id } = extraerTexto(msg);
+  const { tipo, texto: texto0, media_id } = extraerTexto(msg);
+  let texto = texto0;
   if (!texto) return;
 
   let { data: c } = await sb.from("wa_contactos").select("*").eq("telefono", telefono).maybeSingle();
@@ -114,6 +116,15 @@ async function manejarMensaje(msg: any, perfil?: string) {
     .insert({ contacto_id: c.id, wamid: msg.id, direccion: "in", autor: "cliente", tipo, texto, media_id })
     .select("id").single();
   if (error) return;
+
+  // v16: notas de voz, fotos y PDF → la IA gratis (ia-router, modo medios) los transcribe o describe, y el agente responde sobre eso
+  if (media_id && ["audio", "image", "document"].includes(tipo)) {
+    const leido = await interpretarMedio(media_id, tipo, msg);
+    if (leido) {
+      texto = `${texto0}\n${leido}`;
+      await sb.from("wa_mensajes").update({ texto }).eq("id", guardado.id);
+    }
+  }
 
   const esNuevo = !c.ultimo_msg_cliente;
   const inicio = !c.ultimo_msg_cliente || Date.now() - new Date(c.ultimo_msg_cliente).getTime() > 12 * 3600000;
@@ -187,4 +198,26 @@ async function manejarMensaje(msg: any, perfil?: string) {
   const guardadoTexto = respuesta.menu ? `${respuesta.texto}\n[Se mostró el menú de opciones]` : respuesta.texto;
   await sb.from("wa_mensajes").insert({ contacto_id: c.id, wamid, direccion: "out", autor: "bot", tipo: respuesta.menu ? "menu" : "text", texto: guardadoTexto, estado: "sent" });
   await sb.from("wa_contactos").update({ ultimo_msg: new Date().toISOString(), ultimo_texto: respuesta.texto.slice(0, 140) }).eq("id", c.id);
+}
+
+const ROUTER_TOKEN = { v: "" };
+async function interpretarMedio(mediaId: string, tipo: string, msg: any): Promise<string> {
+  try {
+    const f = await waDescargarMedia(mediaId);
+    if (!f) return "(no se pudo descargar el archivo)";
+    const okDoc = tipo !== "document" || /pdf|image\//.test(f.mime);
+    if (!okDoc) return `(archivo ${f.mime || "sin tipo"}: por ahora solo se leen PDF e imágenes)`;
+    if (!ROUTER_TOKEN.v) { const { data } = await sb.from("app_config").select("valor").eq("clave", "cron_token").maybeSingle(); ROUTER_TOKEN.v = String(data?.valor ?? ""); }
+    const r = await fetch(`${env("SUPABASE_URL")}/functions/v1/ia-router`, {
+      method: "POST", headers: { "Content-Type": "application/json", "x-cron-token": ROUTER_TOKEN.v },
+      body: JSON.stringify({ medios: { mime: f.mime, base64: f.base64, funcion: "wa-webhook", limite_ms: 90_000 } }),
+    });
+    const j = await r.json().catch(() => null);
+    if (!j?.ok) return tipo === "audio" ? "(no se pudo transcribir la nota de voz)" : "(no se pudo leer el archivo)";
+    const etiqueta = tipo === "audio" ? "Transcripción" : tipo === "image" ? "Lo que se ve en la foto" : "Contenido del documento";
+    return `${etiqueta}: ${String(j.texto).slice(0, 3000)}`;
+  } catch (e) {
+    console.error("medio", e);
+    return "(no se pudo leer el archivo)";
+  }
 }
