@@ -293,7 +293,7 @@ async function gmail(sb: any, b: any) {
     const { data: recientes } = await sb.from("eq_mensajes").select("cuenta_id,para,estado,enviado_en,aprobado_en").in("estado", ["enviado", "aprobado", "archivado"])
       .gte("creado_en", new Date(Date.now() - 30 * 864e5).toISOString());
     const paras = new Set((recientes ?? []).map((r: any) => String(r.para ?? "").toLowerCase().trim()));
-    const empresasHoy = new Set((recientes ?? []).filter((r: any) => String(r.enviado_en ?? r.aprobado_en ?? "") >= hoy + "T03:00:00Z").map((r: any) => r.cuenta_id));
+    const empresasHoy = new Set((recientes ?? []).filter((r: any) => new Date(r.enviado_en ?? r.aprobado_en ?? 0).getTime() >= new Date(hoy + "T03:00:00Z").getTime()).map((r: any) => r.cuenta_id));
     const aprobar: number[] = [], repetidos: number[] = [];
     for (const m of listos ?? []) {
       const para = String(m.para ?? "").toLowerCase().trim();
