@@ -1,6 +1,7 @@
 import { env, notificar, sb, waEnviarMenu, waEnviarTexto, waMarcarLeido } from "./_shared/comun.ts";
 import { responder } from "./_shared/agente.ts";
-// wa-webhook v15: el botón del menú se llama "Nuestros productos" y acompaña siempre los mensajes que piden datos.
+// wa-webhook v16: dos cerebros — los mensajes del cotizador ("master") los responde solo cotizador-wa.
+// v15: el botón del menú se llama "Nuestros productos" y acompaña siempre los mensajes que piden datos.
 // v14: "tienes menú", "ver opciones", etc. muestran siempre el menú con botones.
 // v13: la IA del asistente pasa por ia-router (solo modelos gratis, USD 0).
 // v12: si el mensaje trae "ref HF-<id>" (botón de WhatsApp de los correos), lo vincula al prospecto,
@@ -129,6 +130,10 @@ async function manejarMensaje(msg: any, perfil?: string) {
     else if (esNuevo) await notificar(`🆕 Nuevo contacto WhatsApp — ${perfil || "+" + telefono}`, texto, 4, c.id);
   } catch (e) { console.error("aviso prospecto", e); }
 
+  // v16 (10-12): dos cerebros. Si el trigger cotizar_wa mandó este mensaje al cotizador ("master"), el bot normal no responde.
+  const { data: alCotizador } = await sb.from("cotizador_wa_ruteados").select("mensaje_id").eq("mensaje_id", guardado.id).maybeSingle();
+  if (alCotizador) return;
+
   if (c.modo === "humano") {
     await notificar(`💬 ${c.nombre || perfil || "+" + telefono} (atiende ${c.tomado_por ?? "equipo"})`, texto, 4, c.id);
     return;
@@ -143,6 +148,9 @@ async function manejarMensaje(msg: any, perfil?: string) {
 
   const { data: fresco } = await sb.from("wa_contactos").select("modo").eq("id", c.id).single();
   if (fresco?.modo === "humano") return;
+  // v16: si mientras esperábamos empezó o sigue una cotización por "master", tampoco responde
+  const { data: ses } = await sb.from("cotizador_wa_sesion").select("telefono").eq("telefono", telefono).gt("actualizado", new Date(Date.now() - 30 * 60000).toISOString()).maybeSingle();
+  if (ses) return;
 
   const palabras = texto.trim().split(/\s+/).length;
   let respuesta: { texto: string; menu: boolean };
