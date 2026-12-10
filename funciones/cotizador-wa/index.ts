@@ -1,3 +1,4 @@
+// cotizador-wa v3: logo desde el repo si no está en Storage.
 // cotizador-wa v2: "master" abre un asistente paso a paso (saluda a Miguel o Cristian por su nombre). "cotizar ..." en una línea sigue funcionando.
 // cotizador-wa v1: Miguel o Cristian escriben "cotizar ..." al WhatsApp del agente y reciben el PDF de la cotización.
 // Lo llama el trigger cotizar_wa de wa_mensajes (pg_net) con x-cron-token. El trigger deja al bot en pausa
@@ -39,7 +40,9 @@ async function aDataUrl(r: Response) {
     return "data:image/jpeg;base64," + btoa(s);
 }
 async function logo() {
-  try { const { data } = await sb.storage.from("documentos").download("cotizador/logo.jpg"); return data ? await aDataUrl(new Response(data)) : null; } catch { return null; }
+  try { const { data } = await sb.storage.from("documentos").download("cotizador/logo.jpg"); if (data) return await aDataUrl(new Response(data)); } catch { /* respaldo abajo */ }
+  // v3: respaldo en el repo público (fuentes/logo_cotizador.jpg)
+  try { const r = await fetch("https://raw.githubusercontent.com/hidrofreshcomercial-lab/hidrofresh-reels/main/fuentes/logo_cotizador.jpg"); return r.ok ? await aDataUrl(r) : null; } catch { return null; }
 }
 async function foto(nombre: string) {
   try {
