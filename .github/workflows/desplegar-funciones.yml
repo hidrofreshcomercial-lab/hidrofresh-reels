@@ -36,3 +36,4 @@ jobs:
           done
           echo "### Desplegadas: $ok" >> $GITHUB_STEP_SUMMARY; echo "### Fallaron: $mal" >> $GITHUB_STEP_SUMMARY
           echo "OK:$ok"; echo "MAL:$mal"
+          if [ -n "$mal" ]; then echo "::error::No se pudo desplegar: $mal (revisar SUPABASE_ACCESS_TOKEN)"; exit 1; fi
