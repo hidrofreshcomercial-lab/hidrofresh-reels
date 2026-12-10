@@ -1,5 +1,5 @@
 // deno-lint-ignore-file no-explicit-any
-// v2.3: envíos solo en días hábiles (lun-vie 08:30-18:30 Chile)
+// v2.4 envío automático tras 2 h de borrador (con firma, sin duplicados) · v2.3: envíos solo en días hábiles (lun-vie 08:30-18:30 Chile)
 import { createClient } from "npm:@supabase/supabase-js@2";
 // equipo-mineria v1 — 🧠 Equipo Minería y Salmoneras de Hidro Fresh.
 // Agentes que razonan con IA gratis (ia-router: Gemini, Groq, OpenRouter, NVIDIA… en cascada; si se agota una sigue la otra, USD 0)
@@ -164,6 +164,9 @@ async function contactos(sb: any, id: number) {
 }
 
 // Regla de Miguel: el cliente es el héroe → nada de presentarse antes de plantear su problema.
+const FIRMA = "Miguel Fuenzalida\nHidro Fresh · +56 9 7850 8983 · hidrofresh.cl";
+const BAJA = "Si prefiere no recibir más correos, respóndame «no» y no le volveré a escribir.";
+function conFirma(t: string) { let x = String(t ?? "").trimEnd(); if (!/hidrofresh\.cl/i.test(x)) x += "\n\nSaludos cordiales,\n" + FIRMA; if (!/no le volveré a escribir/i.test(x)) x += "\n\n" + BAJA; return x; }
 function clienteHeroe(t: string) {
   const cuerpo = String(t ?? "").replace(/^\s*(estimad[oa]s?|hola|buen(os|as) (días|tardes))[^\n:]*:?\s*/i, "");
   const ini = cuerpo.slice(0, 160).toLowerCase();
@@ -204,7 +207,7 @@ async function vender(sb: any, id: number) {
   const okPara = new Map(disp.map((x: any) => [x.email.toLowerCase(), x]));
   const M = (r.r.mensajes ?? []).filter((x: any) => x?.texto && okPara.has(String(x.para ?? "").toLowerCase().trim()) && !/sin\s+costo|gratis|gratuit|sin\s+cargo|libre de costo/i.test(`${x.asunto ?? ""} ${x.texto}`) && clienteHeroe(x.texto)).slice(0, 3);
   if ((r.r.mensajes ?? []).length && !M.length) await log(sb, "Vendedor", id, "Borradores rechazados por ofrecer algo gratis", "", "Se reintenta en el próximo turno");
-  if (M.length) await sb.from("eq_mensajes").insert(M.map((x: any) => { const k: any = okPara.get(String(x.para).toLowerCase().trim()); return { cuenta_id: id, persona: x.persona || k.nombre || null, cargo: x.cargo || k.cargo || null, canal: "correo", para: k.email, tipo_contacto: k.tipo, asunto: x.asunto || `Hidro Fresh · ${c.empresa}`, texto: x.texto, por_que: x.por_que || null }; }));
+  if (M.length) await sb.from("eq_mensajes").insert(M.map((x: any) => { const k: any = okPara.get(String(x.para).toLowerCase().trim()); return { cuenta_id: id, persona: x.persona || k.nombre || null, cargo: x.cargo || k.cargo || null, canal: "correo", para: k.email, tipo_contacto: k.tipo, asunto: x.asunto || `Hidro Fresh · ${c.empresa}`, texto: conFirma(x.texto), por_que: x.por_que || null }; }));
   if (r.r.leccion) await sb.from("eq_memoria").insert({ leccion: String(r.r.leccion).slice(0, 400), fuente: "Vendedor" });
   await sb.from("eq_cuentas").update({ estado: M.length ? "mensajes listos" : c.estado, actualizado_en: new Date().toISOString() }).eq("id", id);
   await log(sb, "Vendedor", id, `Redactó ${M.length} mensaje(s) para ${c.empresa}`, M.map((x: any) => `→ ${x.persona || x.canal}: ${x.por_que}`).join("\n"), r.r.leccion ? "Lección: " + r.r.leccion : "", r.motor);
@@ -280,6 +283,31 @@ async function gmail(sb: any, b: any) {
   const minutos = Number(ch.hour) * 60 + Number(ch.minute);
   const habil = !["Sat", "Sun"].includes(String(ch.weekday)) && minutos >= 8 * 60 + 30 && minutos <= 18 * 60 + 30;
   const cupo = habil ? Math.max(0, 30 - (enviadosHoy ?? 0)) : 0;
+  // v2.4 ENVÍO AUTOMÁTICO (Miguel 10-12): el borrador queda 2 h en Gmail para que Miguel lo lea o lo borre;
+  // si no lo toca y pasa las reglas (cliente héroe, nada gratis, con firma y línea de baja), se aprueba solo y sale
+  // dentro del cupo y del horario hábil. Nunca 2 correos a la misma dirección (30 días) ni 2 a la misma empresa el mismo día.
+  if (habil && cupo > 0) {
+    const { data: listos } = await sb.from("eq_mensajes").select("id,cuenta_id,para,asunto,texto").eq("estado", "borrador").eq("canal", "correo")
+      .not("gmail_draft_id", "is", null).eq("actualizar_gmail", false).is("error", null)
+      .lte("creado_en", new Date(Date.now() - 2 * 3600e3).toISOString()).order("id", { ascending: false }).limit(60);
+    const { data: recientes } = await sb.from("eq_mensajes").select("cuenta_id,para,estado,enviado_en,aprobado_en").in("estado", ["enviado", "aprobado", "archivado"])
+      .gte("creado_en", new Date(Date.now() - 30 * 864e5).toISOString());
+    const paras = new Set((recientes ?? []).map((r: any) => String(r.para ?? "").toLowerCase().trim()));
+    const empresasHoy = new Set((recientes ?? []).filter((r: any) => String(r.enviado_en ?? r.aprobado_en ?? "") >= hoy + "T03:00:00Z").map((r: any) => r.cuenta_id));
+    const aprobar: number[] = [], repetidos: number[] = [];
+    for (const m of listos ?? []) {
+      const para = String(m.para ?? "").toLowerCase().trim();
+      const t = String(m.texto ?? "");
+      if (paras.has(para)) { repetidos.push(m.id); continue; }            // ya se le escribió a esa dirección: queda fuera
+      if (empresasHoy.has(m.cuenta_id)) continue;                          // otra persona de la misma empresa: mañana
+      if (!clienteHeroe(t) || /sin\s+costo|gratis|gratuit|sin\s+cargo|libre de costo/i.test(`${m.asunto ?? ""} ${t}`)) continue;
+      if (!/no le volveré a escribir/i.test(t)) { await sb.from("eq_mensajes").update({ texto: conFirma(t), actualizar_gmail: true }).eq("id", m.id); continue; }
+      aprobar.push(m.id); paras.add(para); empresasHoy.add(m.cuenta_id);
+      if (aprobar.length >= cupo) break;
+    }
+    if (repetidos.length) await sb.from("eq_mensajes").update({ estado: "descartado", error: "Duplicado: ya se escribió a esa dirección" }).in("id", repetidos);
+    if (aprobar.length) await sb.from("eq_mensajes").update({ estado: "aprobado", aprobado_en: new Date().toISOString() }).in("id", aprobar);
+  }
   const [{ data: crear }, { data: enviar }, { data: vigilar }, { data: actualizar }, { data: resp }] = await Promise.all([
     sb.from("eq_mensajes").select("id,para,asunto,texto").eq("estado", "borrador").eq("canal", "correo").is("gmail_draft_id", null).not("para", "is", null).limit(20),
     sb.from("eq_mensajes").select("id,para,asunto,texto,gmail_draft_id").eq("estado", "aprobado").limit(Math.max(cupo, 1)),
