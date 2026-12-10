@@ -103,6 +103,69 @@ async function buscarWeb(q: string): Promise<{ fuente: string; items: { titulo: 
   return { fuente: "", items: [] };
 }
 
+
+// ---------- v1.9 MEDIOS: audio, imagen o documento (WhatsApp) → texto, solo con modelos gratis ----------
+// Orden: Gemini multimodal gratis (cuota diaria) → respaldo: Groq Whisper (audio) / NVIDIA visión (imagen). PDF: solo Gemini.
+async function medios(sb: any, c: any) {
+  const mime = String(c.mime ?? "").split(";")[0].trim().toLowerCase(), b64 = String(c.base64 ?? "");
+  if (!mime || !b64) return { ok: false, error: "Falta mime o base64" };
+  if (b64.length > 26_000_000) return { ok: false, error: "Archivo demasiado grande (máx. ~19 MB)" };
+  const tipo = mime.startsWith("audio/") ? "audio" : mime.startsWith("image/") ? "imagen" : "documento";
+  const instr = String(c.instruccion ?? (tipo === "audio" ? "Transcribe literalmente este audio en español de Chile. Devuelve solo la transcripción." : tipo === "imagen" ? "Describe en español, en 2 a 5 frases, lo que se ve en esta imagen. Si es una planta de tratamiento, estanque, cámara, bomba o equipo, describe su estado y cualquier problema visible (rebalse, espuma, lodo, óxido, fuga). Si hay texto, transcríbelo." : "Resume en español el contenido de este documento en máximo 12 líneas, con todos los datos técnicos y comerciales que aparezcan (caudales, personas, medidas, plazos, montos, nombres de empresas). No inventes nada."));
+  const intentos: string[] = [];
+  const log = (prov: string, modelo: string, ok: boolean, status: number, ms: number, err = "") =>
+    sb.from("ia_uso").insert({ funcion: String(c.funcion ?? "medios"), tarea: "medios-" + tipo, proveedor: prov, modelo, ok, status, ms, costo_usd: 0, error: err ? err.replace(/\s+/g, " ").slice(0, 1200) : null });
+  // 1) Gemini (gratis, multimodal)
+  const { data: gm } = await sb.from("ia_modelos").select("*").eq("proveedor", "gemini").eq("activo", true).eq("gratis", true);
+  const ahora = Date.now();
+  const cola = (gm ?? []).filter((m: any) => esGratis(m) && !/^gemma/.test(m.modelo) && /flash/.test(m.modelo) && !(m.agotado_hasta && new Date(m.agotado_hasta).getTime() > ahora))
+    .sort((a: any, b: any) => (/lite/.test(a.modelo) ? 1 : 0) - (/lite/.test(b.modelo) ? 1 : 0) || b.calidad - a.calidad);
+  for (const m of cola.slice(0, 4)) {
+    if (resta() < 15_000 || !PROV.gemini.key()) break;
+    const t = Date.now();
+    try {
+      const body = { contents: [{ role: "user", parts: [{ inline_data: { mime_type: mime, data: b64 } }, { text: instr }] }], generationConfig: { temperature: 0.1, maxOutputTokens: 2000 } };
+      const { r, tx } = await fetchTexto(PROV.gemini.url(m.modelo), { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": PROV.gemini.key() }, body: JSON.stringify(body) }, Math.min(60_000, resta() - 5000));
+      if (!r.ok) { await log("gemini", m.modelo, false, r.status, Date.now() - t, tx); intentos.push(`gemini:${m.modelo} ${r.status}`); await castigar(sb, m, r.status, tx, r.headers); continue; }
+      const j = JSON.parse(tx);
+      const texto = (j.candidates?.[0]?.content?.parts ?? []).filter((p: any) => !p.thought).map((p: any) => p.text ?? "").join("").trim();
+      await log("gemini", m.modelo, !!texto, texto ? 200 : 204, Date.now() - t);
+      if (texto) return { ok: true, tipo, texto, proveedor: "gemini", modelo: m.modelo };
+    } catch (e) { await log("gemini", m.modelo, false, 0, Date.now() - t, String(e)); intentos.push(`gemini:${m.modelo} ${String(e).slice(0, 60)}`); }
+  }
+  // 2) respaldo audio: Groq Whisper (capa gratuita)
+  if (tipo === "audio" && PROV.groq.key()) {
+    for (const modelo of ["whisper-large-v3-turbo", "whisper-large-v3"]) {
+      const t = Date.now();
+      try {
+        const bin = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+        const fd = new FormData(); fd.append("model", modelo); fd.append("language", "es"); fd.append("response_format", "json");
+        fd.append("file", new Blob([bin], { type: mime }), "audio." + (mime.split("/")[1] || "ogg").replace("mpeg", "mp3"));
+        const r = await fetchT("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + PROV.groq.key() }, body: fd }, 45_000);
+        const tx = await r.text();
+        await log("groq", modelo, r.ok, r.status, Date.now() - t, r.ok ? "" : tx);
+        if (r.ok) { const texto = String(JSON.parse(tx).text ?? "").trim(); if (texto) return { ok: true, tipo, texto, proveedor: "groq", modelo }; }
+        intentos.push(`groq:${modelo} ${r.status}`);
+      } catch (e) { intentos.push(`groq:${modelo} ${String(e).slice(0, 60)}`); }
+    }
+  }
+  // 3) respaldo imagen: NVIDIA NIM visión (programa gratuito)
+  if (tipo === "imagen" && PROV.nvidia.key() && b64.length < 240_000 /* NVIDIA acepta imágenes en línea de hasta ~180 KB */) {
+    for (const modelo of ["meta/llama-3.2-11b-vision-instruct", "nvidia/nemotron-nano-12b-v2-vl"]) {
+      const t = Date.now();
+      try {
+        const r = await fetchT(PROV.nvidia.url(modelo), { method: "POST", headers: { Authorization: "Bearer " + PROV.nvidia.key(), "Content-Type": "application/json" },
+          body: JSON.stringify({ model: modelo, max_tokens: 600, temperature: 0.1, messages: [{ role: "user", content: [{ type: "text", text: instr }, { type: "image_url", image_url: { url: `data:${mime};base64,${b64}` } }] }] }) }, 45_000);
+        const tx = await r.text();
+        await log("nvidia", modelo, r.ok, r.status, Date.now() - t, r.ok ? "" : tx);
+        if (r.ok) { const texto = String(JSON.parse(tx).choices?.[0]?.message?.content ?? "").trim(); if (texto) return { ok: true, tipo, texto, proveedor: "nvidia", modelo }; }
+        intentos.push(`nvidia:${modelo} ${r.status}`);
+      } catch (e) { intentos.push(`nvidia:${modelo} ${String(e).slice(0, 60)}`); }
+    }
+  }
+  return { ok: false, tipo, error: "Ningún modelo gratis pudo leer el archivo", intentos };
+}
+
 // ---------- selección ----------
 const est = (s: string) => Math.ceil(s.length / 3.5);
 async function usoHoy(sb: any) {
@@ -425,6 +488,7 @@ Deno.serve(async (req) => {
     if (Number(CFG["ia_presupuesto_usd"] ?? 0) !== 0) return json({ error: "El presupuesto de IA debe ser USD 0 (app_config ia_presupuesto_usd). El enrutador no opera con presupuesto distinto de 0." }, 400);
     if (body?.chat) { if (body.chat.limite_ms) T0.lim = Math.max(15_000, Math.min(140_000, Number(body.chat.limite_ms))); return json(await chat(sb, body.chat)); }
     if (body?.mensajes) { if (body.mensajes.limite_ms) T0.lim = Math.max(10_000, Math.min(140_000, Number(body.mensajes.limite_ms))); return json(await chatMensajes(sb, body.mensajes)); }
+    if (body?.medios) { T0.lim = Math.max(20_000, Math.min(140_000, Number(body.medios.limite_ms ?? 120_000))); return json(await medios(sb, body.medios)); }
     if (body?.catalogo) return json(await catalogo(sb));
     if (body?.vigilar) return json(await vigilar(sb));
     if (body?.estado) {
