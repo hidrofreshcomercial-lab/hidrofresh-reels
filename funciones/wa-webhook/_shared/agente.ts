@@ -1,5 +1,6 @@
 import { env, fmtSantiago, notificar, partesSantiago, santiagoAUtc, sb } from "./comun.ts";
 
+// v17: herramienta buscar_info (hidrofresh.cl, catálogos y fichas en wa_fuentes); notas de voz, fotos y PDF llegan transcritos.
 // v15: todo mensaje que pide datos va con el botón "Nuestros productos"; si el cliente no quiere dar datos, se le ofrece el catálogo.
 // v14: si el modelo escribe el menú como lista de texto, se reemplaza por el menú con botones.
 // v13: la IA pasa por ia-router (solo modelos GRATIS: Gemini capa gratuita → Groq free; presupuesto USD 0).
@@ -32,6 +33,9 @@ QUÉ HACES
 5. Siempre, justo después de registrar un lead, ofreces en el mismo mensaje cómo seguir: continuar por acá, una llamada, una videollamada o una visita técnica. Si quiere agendar, usa ver_horarios_disponibles y luego agendar_cita con el horario que elija. Nunca inventes horarios.
 MENÚ: el cliente puede elegir opciones de un menú; llegan como "[Menú] <opción>". Trátalas como su necesidad y sigue calificando ("Hablar con una persona" → pregunta brevemente el tema y usa derivar_a_persona). Si el cliente solo saluda, si el mensaje es ambiguo, no entiendes qué necesita o pide ver las opciones, el menú, los productos o el catálogo, usa mostrar_menu con una frase corta de introducción (no repitas las opciones en texto).
 6. Si el cliente pide hablar con una persona, el caso es grande (minera, salmonera, viña, industria, más de 200 personas), hay sumario o plazo de la autoridad, o no sabes responder: usa derivar_a_persona.
+
+FUENTES
+- Para preguntas técnicas o de productos que no estén en la BASE DE CONOCIMIENTO, usa buscar_info (hidrofresh.cl, catálogos y fichas) y responde con eso, en tus palabras y breve. Puedes compartir el enlace de la página si ayuda.
 
 REGLAS DURAS
 - Nunca inventes precios, plazos, stock, direcciones, coberturas ni datos técnicos. Solo usa lo que está en la base de conocimiento y en los datos del negocio. Si algo no está, di que Miguel lo confirma.
@@ -142,6 +146,9 @@ const TOOLS = [
   fn("mostrar_menu", "Muestra al cliente el menú de opciones de Hidrofresh (lista para tocar). Úsalo si solo saluda, no entiendes qué necesita o pide ver opciones.", {
     introduccion: { type: "string", description: "Frase corta que acompaña el menú, en tono WhatsApp" },
   }, ["introduccion"]),
+  fn("buscar_info", "Busca en hidrofresh.cl, catálogos y fichas técnicas de Hidrofresh. Úsala ANTES de responder cualquier pregunta técnica o de productos/servicios que no esté en la base de conocimiento (capacidades, cómo funciona, qué incluye, mantención, normativa, equipos). Responde solo con lo que devuelva; si no aparece, di que Miguel lo confirma.", {
+    consulta: { type: "string", description: "Palabras clave en español, p.ej. 'mantención planta condominio' o 'osmosis inversa pozo hierro'" },
+  }, ["consulta"]),
   fn("derivar_a_persona", "Pide que Miguel o Cristian tomen el caso personalmente.", {
     motivo: { type: "string" }, urgente: { type: "boolean" },
   }, ["motivo"]),
@@ -192,6 +199,11 @@ async function ejecutarHerramienta(nombre: string, args: any, contactoId: string
     }
     case "mostrar_menu":
       return "MENU_OK";
+    case "buscar_info": {
+      const { data } = await sb.rpc("wa_buscar_fuentes", { q: String(args.consulta ?? ""), n: 3 });
+      if (!data?.length) return "Sin resultados en hidrofresh.cl ni en las fichas. No inventes: di que Miguel lo confirma.";
+      return "Resultados (usa solo esto, sin inventar precios ni especificaciones):\n" + data.map((d: any) => `### ${d.titulo}${d.url && !d.url.startsWith("interno:") ? " (" + d.url + ")" : ""}\n${String(d.contenido).slice(0, 1400)}`).join("\n\n");
+    }
     case "derivar_a_persona": {
       await sb.from("wa_contactos").update({ pendiente_humano: true, motivo_humano: args.motivo }).eq("id", contactoId);
       await notificar(`🙋 Atender a ${quien}`, `${args.motivo}\n+${c.telefono}`, args.urgente ? 5 : 4, contactoId);
