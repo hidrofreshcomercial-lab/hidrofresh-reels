@@ -107,6 +107,11 @@ async function buscarWeb(q: string): Promise<{ fuente: string; items: { titulo: 
 // ---------- v1.9 MEDIOS: audio, imagen o documento (WhatsApp) → texto, solo con modelos gratis ----------
 // Orden: Gemini multimodal gratis (cuota diaria) → respaldo: Groq Whisper (audio) / NVIDIA visión (imagen). PDF: solo Gemini.
 async function medios(sb: any, c: any) {
+  if (!c.base64 && c.url) { // también acepta un enlace público (pruebas, archivos del bucket)
+    const r = await fetchT(String(c.url), {}, 30_000); if (!r.ok) return { ok: false, error: "No se pudo bajar " + r.status };
+    const b = new Uint8Array(await r.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+    c = { ...c, base64: btoa(s), mime: c.mime || r.headers.get("content-type") || "" };
+  }
   const mime = String(c.mime ?? "").split(";")[0].trim().toLowerCase(), b64 = String(c.base64 ?? "");
   if (!mime || !b64) return { ok: false, error: "Falta mime o base64" };
   if (b64.length > 26_000_000) return { ok: false, error: "Archivo demasiado grande (máx. ~19 MB)" };
