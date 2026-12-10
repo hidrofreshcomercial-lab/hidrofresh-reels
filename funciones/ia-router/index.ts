@@ -45,7 +45,9 @@ const CFG: Record<string, string> = {};
 // v1.8: REGLA ÚNICA "el cliente es el héroe" para TODO texto que va a un cliente (correos, WhatsApp, respuestas, bot, redes).
 // Se guarda en app_config.regla_mensajes (editable) y se agrega al sistema de cualquier llamada cuya "funcion" escriba a clientes.
 const REGLA_DEF = `REGLA OBLIGATORIA DE HIDRO FRESH PARA TODO MENSAJE A UN CLIENTE O PROSPECTO: el cliente es el héroe. Orden fijo: 1) su problema o situación (en sus palabras, concreto); 2) cómo se soluciona; 3) recién aquí quiénes somos: "Soy Miguel Fuenzalida, de Hidro Fresh: le ayudamos a…" (una sola frase sobre nosotros); 4) una pregunta o llamado concreto. PROHIBIDO abrir presentándonos ("le saluda Miguel…", "les escribo de Hidro Fresh", "soy Miguel de Hidro Fresh", "en Hidro Fresh diseñamos…") y PROHIBIDO ofrecer visitas, diagnósticos o levantamientos "sin costo"/"gratis" (la visita en terreno es a costo acotado; lo sin costo es una videollamada o revisar antecedentes que nos envíen).`;
-const FUNC_CLIENTE = /prospeccion|equipo-mineria|correos-entrantes|agentes-equipo|agente-investigador|ig-comentarios|wa-|whatsapp|respuesta|cotiz|redes|reel|caption|post/i;
+// Miguel 10-12: la regla "el cliente es el héroe" es para marketing, contenido, SEO y correos de prospección; NO para el bot de WhatsApp ni el cotizador.
+const FUNC_CLIENTE = /prospeccion|equipo-mineria|correos-entrantes|agentes-equipo|agente-investigador|ig-comentarios|respuesta|redes|reel|caption|post/i;
+const FUNC_WA = /wa-|whatsapp/i; // al bot de WhatsApp solo se le recuerda la regla comercial de visitas
 const REGLA = { txt: REGLA_DEF };
 async function cargarClaves(sb: any) {
   try { const { data: rg } = await sb.from("app_config").select("valor").eq("clave", "regla_mensajes").maybeSingle(); if (rg?.valor) REGLA.txt = String(rg.valor); } catch (_) { /* usa la regla por defecto */ }
@@ -263,7 +265,8 @@ function limpiarPara(prov: string, messages: any[]) {
 }
 async function chatMensajes(sb: any, c: any) {
   let messages = Array.isArray(c.messages) ? c.messages : []; if (!messages.length) throw new Error("Faltan messages");
-  if (FUNC_CLIENTE.test(String(c.funcion ?? "")) || c.cliente === true) messages = [{ role: "system", content: "En esta conversación con un cliente: céntrate en su problema y en cómo se soluciona; no abras presentando a Hidro Fresh ni a Miguel y nunca ofrezcas visitas o diagnósticos en terreno sin costo (la visita es a costo acotado; lo sin costo es una videollamada o revisar antecedentes)." }, ...messages];
+  if (FUNC_WA.test(String(c.funcion ?? "")) && c.cliente !== true) messages = [{ role: "system", content: "Nunca ofrezcas visitas o diagnósticos en terreno sin costo: la visita técnica es a costo acotado; lo sin costo es una videollamada o revisar antecedentes que envíe el cliente." }, ...messages];
+  else if (FUNC_CLIENTE.test(String(c.funcion ?? "")) || c.cliente === true) messages = [{ role: "system", content: "En esta conversación con un cliente: céntrate en su problema y en cómo se soluciona; no abras presentando a Hidro Fresh ni a Miguel y nunca ofrezcas visitas o diagnósticos en terreno sin costo (la visita es a costo acotado; lo sin costo es una videollamada o revisar antecedentes)." }, ...messages];
   const maxTok = Math.min(Math.max(Number(c.max_tokens) || 700, 64), 4000);
   const tokens = est(JSON.stringify(messages) + JSON.stringify(c.tools ?? [])) + maxTok;
   // en conversación manda la rapidez (el cliente espera en WhatsApp): Groq y Cerebras (~1 s) y los Gemini "lite" primero

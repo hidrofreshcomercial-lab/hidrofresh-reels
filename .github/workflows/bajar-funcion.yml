@@ -1,0 +1,35 @@
+name: Bajar función desde Supabase
+# Trae al repo el código desplegado de una edge function (para editarla y volver a desplegar con desplegar-funciones.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: "Nombre de la función", required: true }
+      proyecto: { description: "Proyecto Supabase", required: false, default: "mplgrbwehbzmksjzgqsd" }
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Bajar
+        run: |
+          set -e
+          S="${{ inputs.slug }}"; P="${{ inputs.proyecto }}"
+          mkdir -p t && cd t && supabase init --yes >/dev/null 2>&1 || true
+          supabase functions download "$S" --project-ref "$P" --use-api
+          cd ..
+          rm -rf "funciones/$S/_shared"; mkdir -p "funciones/$S"
+          cp -r t/supabase/functions/$S/. "funciones/$S/"
+          [ -d t/supabase/functions/_shared ] && cp -r t/supabase/functions/_shared "funciones/$S/_shared_raiz" || true
+          [ -f "funciones/$S/destinos" ] || echo "$P" > "funciones/$S/destinos"
+          [ -f "funciones/$S/verify_jwt" ] || echo 0 > "funciones/$S/verify_jwt"
+          find "funciones/$S" -type f | head -50
+          git config user.name "claude"; git config user.email "claude@users.noreply.github.com"
+          git add "funciones/$S"
+          git commit -m "Bajar $S desde Supabase [skip ci]" || echo "sin cambios"
+          git push
