@@ -1,0 +1,58 @@
+{
+ "nombre": "reel135",
+ "gancho": "¿Tu cloro no desinfecta?",
+ "segmentos": [
+  {
+   "texto": "Tres razones por las que el cloro de tu planta no está desinfectando.",
+   "foto": 138,
+   "fotos": [
+    200
+   ]
+  },
+  {
+   "texto": "Uno: el dosificador está tapado o descalibrado.",
+   "foto": 179,
+   "fotos": [
+    201
+   ]
+  },
+  {
+   "texto": "Dos: las tabletas se acabaron y nadie las repuso.",
+   "foto": 561,
+   "fotos": [
+    176
+   ]
+  },
+  {
+   "texto": "Tres: el agua llega muy cargada y el cloro se gasta antes de actuar.",
+   "foto": 109,
+   "fotos": [
+    108
+   ]
+  },
+  {
+   "texto": "Corregido eso, el análisis deja de ser un susto.",
+   "foto": 527,
+   "fotos": [
+    526
+   ]
+  },
+  {
+   "texto": "Te ayudamos con el dosificador y las tabletas.",
+   "foto": 510,
+   "fotos": [
+    511
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2e.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel135k",
+ "rev": 1,
+ "molde": "lista"
+}

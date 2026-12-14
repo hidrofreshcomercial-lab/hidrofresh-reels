@@ -1,0 +1,58 @@
+{
+ "nombre": "reel134",
+ "gancho": "¿Tu planta tiene esta espuma?",
+ "segmentos": [
+  {
+   "texto": "¿Tu planta tiene esta espuma? Es una señal de que algo anda mal.",
+   "foto": 545,
+   "fotos": [
+    547
+   ]
+  },
+  {
+   "texto": "Muchas veces las bacterias que limpian el agua perdieron fuerza.",
+   "foto": 552,
+   "fotos": [
+    203
+   ]
+  },
+  {
+   "texto": "Pasa por exceso de cloro, detergentes o falta de aire.",
+   "foto": 531,
+   "fotos": [
+    554
+   ]
+  },
+  {
+   "texto": "Se corrige la causa y luego se refuerzan las bacterias, como HFX-200.",
+   "foto": 160,
+   "fotos": [
+    560
+   ]
+  },
+  {
+   "texto": "Con la biología sana, la espuma baja y el olor se va.",
+   "foto": 205,
+   "fotos": [
+    204
+   ]
+  },
+  {
+   "texto": "Te ayudamos con el diagnóstico y las bacterias.",
+   "foto": 250,
+   "fotos": [
+    156
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel134k",
+ "rev": 1,
+ "molde": "prueba visual"
+}

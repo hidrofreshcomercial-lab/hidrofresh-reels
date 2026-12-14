@@ -1,0 +1,51 @@
+{
+ "nombre": "reel130",
+ "gancho": "Nadie te avisa esto",
+ "segmentos": [
+  {
+   "texto": "Nadie te advierte esto cuando abres un hotel o cabañas fuera de la ciudad.",
+   "foto": 522,
+   "fotos": [
+    8
+   ]
+  },
+  {
+   "texto": "En temporada alta llega mucha más gente, y toda esa agua va a tu planta.",
+   "foto": 528,
+   "fotos": [
+    517
+   ]
+  },
+  {
+   "texto": "Si la planta queda chica, se satura: olores y una observación sanitaria que frena tu operación.",
+   "foto": 546,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Con una planta del tamaño correcto, tus pasajeros solo se llevan buenos recuerdos.",
+   "foto": 33,
+   "fotos": [
+    24
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar si tu planta da abasto para tu temporada.",
+   "foto": 129,
+   "fotos": [
+    132
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2e.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel130k",
+ "rev": 1,
+ "molde": "costo oculto"
+}

@@ -1,0 +1,58 @@
+{
+ "nombre": "reel131",
+ "gancho": "¿Adónde va tu agua?",
+ "segmentos": [
+  {
+   "texto": "¿Sabes adónde va el agua de los baños de tu fundo?",
+   "foto": 523,
+   "fotos": [
+    18
+   ]
+  },
+  {
+   "texto": "Muchas veces termina en un canal, y esas descargas hoy se fiscalizan.",
+   "foto": 548,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Un análisis de muestras revela al tiro si tu planta trata bien el agua.",
+   "foto": 235,
+   "fotos": [
+    105
+   ]
+  },
+  {
+   "texto": "Con aire, bacterias activas y mantención, la calidad del agua se mantiene estable todo el año.",
+   "foto": 205,
+   "fotos": [
+    204
+   ]
+  },
+  {
+   "texto": "Así tu cosecha y tu temporada siguen sin sustos.",
+   "foto": 525,
+   "fotos": [
+    524
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar tu planta antes de que llegue la fiscalización.",
+   "foto": 103,
+   "fotos": [
+    104
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2f.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel131k",
+ "rev": 1,
+ "molde": "descubrimiento"
+}

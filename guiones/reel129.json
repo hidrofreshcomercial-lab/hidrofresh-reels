@@ -1,0 +1,51 @@
+{
+ "nombre": "reel129",
+ "gancho": "¿Llegó carta a tu condominio?",
+ "segmentos": [
+  {
+   "texto": "Llega una carta de la autoridad sanitaria a tu condominio.",
+   "foto": 519,
+   "fotos": [
+    521
+   ]
+  },
+  {
+   "texto": "Un vecino reclamó por olor y ahora piden los registros de tu planta.",
+   "foto": 546,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Si la mantención y los informes están al día, la fiscalización pasa tranquila.",
+   "foto": 106,
+   "fotos": [
+    107
+   ]
+  },
+  {
+   "texto": "Una planta bien cuidada no huele y no da motivos para reclamos.",
+   "foto": 37,
+   "fotos": [
+    36
+   ]
+  },
+  {
+   "texto": "Te ayudamos a dejar tu planta en norma y con los papeles en orden.",
+   "foto": 103,
+   "fotos": [
+    104
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel129k",
+ "rev": 1,
+ "molde": "historia / escena"
+}

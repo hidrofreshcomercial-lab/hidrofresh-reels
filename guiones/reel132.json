@@ -1,0 +1,58 @@
+{
+ "nombre": "reel132",
+ "gancho": "¿Huele mal en tu colegio?",
+ "segmentos": [
+  {
+   "texto": "Si la planta de tu colegio falla, el olor llega directo a las salas.",
+   "foto": 530,
+   "fotos": [
+    546
+   ]
+  },
+  {
+   "texto": "Y los apoderados reclaman ese mismo día.",
+   "foto": 520,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Casi siempre parte por un soplador detenido o una bomba tapada.",
+   "foto": 554,
+   "fotos": [
+    541
+   ]
+  },
+  {
+   "texto": "Una mantención periódica lo detecta antes de que aparezcan los olores.",
+   "foto": 106,
+   "fotos": [
+    160
+   ]
+  },
+  {
+   "texto": "Así las clases siguen normales y nadie siente olor.",
+   "foto": 37,
+   "fotos": [
+    175
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar la planta de tu colegio y dejarla funcionando bien.",
+   "foto": 129,
+   "fotos": [
+    132
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel132k",
+ "rev": 1,
+ "molde": "advertencia"
+}

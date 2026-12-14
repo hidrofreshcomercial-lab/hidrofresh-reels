@@ -1,0 +1,58 @@
+{
+ "nombre": "reel133",
+ "gancho": "¿La planta al final?",
+ "segmentos": [
+  {
+   "texto": "Mucha gente cree que la planta se resuelve al final de la obra. No.",
+   "foto": 240,
+   "fotos": [
+    241
+   ]
+  },
+  {
+   "texto": "Si la solución sanitaria tiene reparos, la recepción final de tus casas se atrasa.",
+   "foto": 11,
+   "fotos": [
+    148
+   ]
+  },
+  {
+   "texto": "Y cada mes de atraso son ventas y entregas que esperan.",
+   "foto": 243,
+   "fotos": [
+    242
+   ]
+  },
+  {
+   "texto": "Lo seguro es dimensionar la planta para la gente que de verdad va a vivir ahí.",
+   "foto": 244,
+   "fotos": [
+    245
+   ]
+  },
+  {
+   "texto": "Así llegas a la recepción con la solución sanitaria resuelta.",
+   "foto": 246,
+   "fotos": [
+    247
+   ]
+  },
+  {
+   "texto": "Te ayudamos a definir la planta correcta desde el proyecto.",
+   "foto": 249,
+   "fotos": [
+    250
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2b.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel133k",
+ "rev": 1,
+ "molde": "mito"
+}
