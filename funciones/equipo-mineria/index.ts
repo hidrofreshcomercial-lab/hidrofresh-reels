@@ -1,5 +1,5 @@
 // deno-lint-ignore-file no-explicit-any
-// v2.4 envío automático tras 2 h de borrador (con firma, sin duplicados) · v2.3: envíos solo en días hábiles (lun-vie 08:30-18:30 Chile)
+// v2.5 verificación de correos con Reoon antes de enviar · v2.4 envío automático tras 2 h de borrador (con firma, sin duplicados) · v2.3: envíos solo en días hábiles (lun-vie 08:30-18:30 Chile)
 import { createClient } from "npm:@supabase/supabase-js@2";
 // equipo-mineria v1 — 🧠 Equipo Minería y Salmoneras de Hidro Fresh.
 // Agentes que razonan con IA gratis (ia-router: Gemini, Groq, OpenRouter, NVIDIA… en cascada; si se agota una sigue la otra, USD 0)
@@ -287,18 +287,30 @@ async function gmail(sb: any, b: any) {
   // si no lo toca y pasa las reglas (cliente héroe, nada gratis, con firma y línea de baja), se aprueba solo y sale
   // dentro del cupo y del horario hábil. Nunca 2 correos a la misma dirección (30 días) ni 2 a la misma empresa el mismo día.
   if (habil && cupo > 0) {
-    const { data: listos } = await sb.from("eq_mensajes").select("id,cuenta_id,para,asunto,texto").eq("estado", "borrador").eq("canal", "correo")
+    const { data: listos } = await sb.from("eq_mensajes").select("id,cuenta_id,para,asunto,texto,tipo_contacto").eq("estado", "borrador").eq("canal", "correo")
       .not("gmail_draft_id", "is", null).eq("actualizar_gmail", false).is("error", null)
       .lte("creado_en", new Date(Date.now() - 2 * 3600e3).toISOString()).order("id", { ascending: false }).limit(60);
     const { data: recientes } = await sb.from("eq_mensajes").select("cuenta_id,para,estado,enviado_en,aprobado_en").in("estado", ["enviado", "aprobado", "archivado"])
       .gte("creado_en", new Date(Date.now() - 30 * 864e5).toISOString());
     const paras = new Set((recientes ?? []).map((r: any) => String(r.para ?? "").toLowerCase().trim()));
     const empresasHoy = new Set((recientes ?? []).filter((r: any) => new Date(r.enviado_en ?? r.aprobado_en ?? 0).getTime() >= new Date(hoy + "T03:00:00Z").getTime()).map((r: any) => r.cuenta_id));
-    const aprobar: number[] = [], repetidos: number[] = [];
+    const aprobar: number[] = [], repetidos: number[] = [], malos: number[] = [];
+    // v2.5 (14-12): verificación con Reoon (la hace en segundo plano verificar_correos_pendientes cada 10 min)
+    const { data: clave } = await sb.from("app_config").select("valor").eq("clave", "reoon_api_key").maybeSingle();
+    const conVerificador = !!clave?.valor;
+    const correos = [...new Set((listos ?? []).map((m: any) => String(m.para ?? "").toLowerCase().trim()))];
+    const { data: ver } = correos.length ? await sb.from("correos_verificados").select("email,estado").in("email", correos) : { data: [] };
+    const estado = new Map((ver ?? []).map((v: any) => [v.email, v.estado]));
     for (const m of listos ?? []) {
       const para = String(m.para ?? "").toLowerCase().trim();
       const t = String(m.texto ?? "");
       if (paras.has(para)) { repetidos.push(m.id); continue; }            // ya se le escribió a esa dirección: queda fuera
+      if (conVerificador) {
+        const ev = estado.get(para);
+        if (["invalid", "disabled", "disposable", "spamtrap"].includes(ev)) { malos.push(m.id); continue; } // no existe o es trampa: no se envía nunca
+        if (ev === "inbox_full") continue;                                 // buzón lleno: espera
+        if (!ev || ev === "error" || ev === "unknown") { if (m.tipo_contacto === "probable" || !ev) continue; } // correo deducido sin confirmar: espera la verificación
+      }
       if (empresasHoy.has(m.cuenta_id)) continue;                          // otra persona de la misma empresa: mañana
       if (!clienteHeroe(t) || /sin\s+costo|gratis|gratuit|sin\s+cargo|libre de costo/i.test(`${m.asunto ?? ""} ${t}`)) continue;
       if (!/no le volveré a escribir/i.test(t)) { await sb.from("eq_mensajes").update({ texto: conFirma(t), actualizar_gmail: true }).eq("id", m.id); continue; }
@@ -306,6 +318,7 @@ async function gmail(sb: any, b: any) {
       if (aprobar.length >= cupo) break;
     }
     if (repetidos.length) await sb.from("eq_mensajes").update({ estado: "descartado", error: "Duplicado: ya se escribió a esa dirección" }).in("id", repetidos);
+    if (malos.length) await sb.from("eq_mensajes").update({ estado: "descartado", error: "Correo inexistente o riesgoso (verificado con Reoon)" }).in("id", malos);
     if (aprobar.length) await sb.from("eq_mensajes").update({ estado: "aprobado", aprobado_en: new Date().toISOString() }).in("id", aprobar);
   }
   const [{ data: crear }, { data: enviar }, { data: vigilar }, { data: actualizar }, { data: resp }] = await Promise.all([
