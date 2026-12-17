@@ -132,6 +132,9 @@ dialog::backdrop{background:#0008}
 <dialog id="dlg"><form class="dlg" id="dForm">
  <img id="dImg" alt="">
  <label>Nombre<input id="dNombre"></label>
+ <label>Marca / modelo (si lo sabes)<input id="dMarca" placeholder="Ej: Polo Ralph Lauren slim fit oxford"></label>
+ <button type="button" id="dBuscar">🔍 Identificar con internet</button>
+ <div id="dRes" style="font-size:14px;color:var(--mute)"></div>
  <div class="two"><label>Tipo<select id="dCat"></select></label><label>Color<input id="dColor"></label></div>
  <div class="two"><label>Formalidad (1–5)<select id="dF"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
  <label>Veredicto<select id="dVer"><option value="mantener">Mantener</option><option value="arreglar">Arreglar</option><option value="botar">Botar / donar</option></select></label></div>
@@ -180,14 +183,15 @@ async function load(){items=(await all("prendas")).sort((a,b)=>(b.creado||0)-(a.
 
 // ---------- IA ----------
 async function b64(blob){return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(blob)})}
-async function ia(prompt,blob){
+async function ia(prompt,blob,buscar){
  if(!navigator.onLine)throw new Error("Sin internet. La IA necesita conexión.");
- const body={prompt};if(blob)body.imagen=await b64(blob);
+ const body={prompt};if(blob)body.imagen=await b64(blob);if(buscar)body.buscar=true;
  const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
  const d=await r.json().catch(()=>({}));
  if(!d.ok)throw new Error(d.error||("error "+r.status));
  let t=d.texto.trim().replace(/^```(json)?/i,"").replace(/```$/,"");
- return JSON.parse(t);
+ const a=t.indexOf("{"),z=t.lastIndexOf("}");if(a>=0&&z>a)t=t.slice(a,z+1);
+ const out=JSON.parse(t);if(buscar)out._fuentes=d.fuentes||[];return out;
 }
 
 // ---------- Tabs ----------
@@ -205,7 +209,7 @@ function renderAll(){
  const present=["todas",...CATS.filter(c=>items.some(i=>i.categoria===c))];if(!present.includes(filter))filter="todas";
  $("filters").innerHTML=present.map(c=>`<button data-f="${esc(c)}" aria-pressed="${c===filter}">${esc(c[0].toUpperCase()+c.slice(1))}${c==="todas"?"":" · "+items.filter(i=>i.categoria===c).length}</button>`).join("");
  const list=items.filter(i=>filter==="todas"||i.categoria===filter);
- $("grid").innerHTML=list.length?list.map(i=>`<button class="item" data-id="${esc(i.id)}"><img loading="lazy" src="${img(i)}" alt=""><div><b>${esc(i.nombre)}</b><small>${esc(i.categoria)} · formalidad ${+i.formalidad||"?"}/5</small>${i.veredicto?`<br><span class="tag ${esc(i.veredicto)}">${tagTxt[i.veredicto]}</span>`:""}</div></button>`).join(""):`<p class="empty">${items.length?"Nada en esta categoría.":"Aún no hay prendas. Empieza por camisas, pantalones y zapatos."}</p>`;
+ $("grid").innerHTML=list.length?list.map(i=>`<button class="item" data-id="${esc(i.id)}"><img loading="lazy" src="${img(i)}" alt=""><div><b>${esc(i.nombre)}</b>${i.marca?`<small>${esc(i.marca)}</small><br>`:""}<small>${esc(i.categoria)} · formalidad ${+i.formalidad||"?"}/5</small>${i.veredicto?`<br><span class="tag ${esc(i.veredicto)}">${tagTxt[i.veredicto]}</span>`:""}</div></button>`).join(""):`<p class="empty">${items.length?"Nada en esta categoría.":"Aún no hay prendas. Empieza por camisas, pantalones y zapatos."}</p>`;
  const g={botar:[],arreglar:[],mantener:[]};items.forEach(i=>g[i.veredicto]?.push(i));
  const head={botar:"Botar / donar",arreglar:"Llevar a arreglar",mantener:"Se queda"};
  $("dep").innerHTML=items.length?["botar","arreglar","mantener"].map(k=>`<div class="card col"><h3>${head[k]}<span>${g[k].length}</span></h3>${g[k].map(i=>`<div class="mini"><img src="${img(i)}" alt=""><div><b>${esc(i.nombre)}</b><small>${esc(i.motivo)}</small></div></div>`).join("")||`<p style="color:var(--mute);margin:0">Nada por ahora.</p>`}</div>`).join(""):"";
@@ -215,7 +219,7 @@ $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".item");if(b)openEdit(b.dataset.id)});
 function pieceFig(id){const i=items.find(x=>x.id===id);return i?`<figure><img src="${img(i)}" alt=""><figcaption>${esc(i.nombre)}</figcaption></figure>`:""}
 function outCard(o,idx,sv){return`<div class="card"><h2>${esc(o.titulo)}</h2><div class="pieces">${o.ids.map(pieceFig).join("")}</div>${o.ocasion?`<p style="color:var(--mute);font-size:14px;margin:12px 0 0">${esc(o.ocasion)}</p>`:""}<p>${esc(o.porque)}</p>${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}<div class="row">${sv?`<button data-del="${esc(o.id)}">Quitar</button>`:`<button data-save="${idx}">Guardar</button>`}</div></div>`}
-function closetText(){return items.map(i=>`${i.id} | ${i.categoria} | ${i.nombre} | color ${i.color} | formalidad ${i.formalidad} | ${i.temporada||""} | estado ${i.estado||"?"}${i.veredicto==="botar"?" | (marcada para botar)":""}`).join("\n")}
+function closetText(){return items.map(i=>`${i.id} | ${i.categoria} | ${i.nombre}${i.marca?" ("+i.marca+")":""}${i.material?" | "+i.material:""} | color ${i.color} | formalidad ${i.formalidad} | ${i.temporada||""} | estado ${i.estado||"?"}${i.veredicto==="botar"?" | (marcada para botar)":""}`).join("\n")}
 const errTxt=e=>"No se pudo: "+(e?.message||"error");
 
 // ---------- Subir fotos ----------
@@ -243,9 +247,27 @@ async function handle(files){
 
 // ---------- Editar ----------
 $("dCat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
-function openEdit(id){const it=items.find(i=>i.id===id);if(!it)return;editing=it;$("dImg").src=img(it);$("dNombre").value=it.nombre;$("dCat").value=it.categoria;$("dColor").value=it.color;$("dF").value=String(it.formalidad||3);$("dVer").value=it.veredicto||"mantener";$("dMotivo").value=it.motivo||"";$("dDel").textContent="Eliminar";$("dDel").dataset.sure="";$("dlg").showModal()}
+function openEdit(id){const it=items.find(i=>i.id===id);if(!it)return;editing=it;$("dImg").src=img(it);$("dNombre").value=it.nombre;$("dMarca").value=it.marca||"";$("dRes").innerHTML="";$("dCat").value=it.categoria;$("dColor").value=it.color;$("dF").value=String(it.formalidad||3);$("dVer").value=it.veredicto||"mantener";$("dMotivo").value=it.motivo||"";$("dDel").textContent="Eliminar";$("dDel").dataset.sure="";$("dlg").showModal()}
+$("dBuscar").addEventListener("click",async()=>{
+ const b=$("dBuscar");b.disabled=true;$("dRes").textContent="Buscando en internet…";
+ const marca=$("dMarca").value.trim();
+ const p=`Eres asesor de imagen masculina. Identifica esta prenda de la foto${marca?" (el dueño dice que es: "+marca+")":""}. Busca en internet la marca y el modelo para saber exactamente qué es: material real, corte, calidad y qué tan formal es.
+Devuelve SOLO un objeto JSON, sin texto antes ni después:
+{"nombre":"nombre corto y claro en español","marca":"marca y modelo identificados, o vacío si no se pudo","categoria":"una de: ${CATS.join(", ")}","color":"","material":"material real","formalidad":1-5,"temporada":"verano|invierno|todo el año","descripcion":"2 frases: qué es, calidad y para qué ocasiones sirve","combina":"con qué combinarla para verse elegante"}`;
+ try{const r=await ia(p,editing.img,true);
+  if(r.nombre)$("dNombre").value=String(r.nombre).slice(0,80);
+  if(r.marca)$("dMarca").value=String(r.marca).slice(0,120);
+  if(CATS.includes(r.categoria))$("dCat").value=r.categoria;
+  if(r.color)$("dColor").value=String(r.color);
+  if(parseInt(r.formalidad))$("dF").value=String(Math.max(1,Math.min(5,parseInt(r.formalidad))));
+  Object.assign(editing,{material:String(r.material||editing.material||""),temporada:String(r.temporada||editing.temporada||""),combina:String(r.combina||editing.combina||""),descripcion:String(r.descripcion||"")});
+  const f=(r._fuentes||[]).filter(x=>/^https:\/\//.test(x.url));
+  $("dRes").innerHTML=`${esc(r.descripcion||"")}${r.material?`<br><b>Material:</b> ${esc(r.material)}`:""}${f.length?`<br>Fuentes: ${f.map((x,k)=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titulo||"fuente "+(k+1))}</a>`).join(" · ")}`:""}<br><b>Toca Guardar para quedarte con esto.</b>`;
+ }catch(e){$("dRes").textContent=errTxt(e)}
+ b.disabled=false;
+});
 $("dCancel").addEventListener("click",()=>$("dlg").close());
-$("dForm").addEventListener("submit",async e=>{e.preventDefault();Object.assign(editing,{nombre:$("dNombre").value.slice(0,80),categoria:$("dCat").value,color:$("dColor").value,formalidad:+$("dF").value,veredicto:$("dVer").value,motivo:$("dMotivo").value.slice(0,300)});await put("prendas",editing);$("dlg").close();load()});
+$("dForm").addEventListener("submit",async e=>{e.preventDefault();Object.assign(editing,{marca:$("dMarca").value.slice(0,120),nombre:$("dNombre").value.slice(0,80),categoria:$("dCat").value,color:$("dColor").value,formalidad:+$("dF").value,veredicto:$("dVer").value,motivo:$("dMotivo").value.slice(0,300)});await put("prendas",editing);$("dlg").close();load()});
 $("dDel").addEventListener("click",async()=>{const b=$("dDel");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="¿Seguro? Toca otra vez";return}await del("prendas",editing.id);urls.delete(editing.id);$("dlg").close();load()});
 
 // ---------- Hoy ----------
