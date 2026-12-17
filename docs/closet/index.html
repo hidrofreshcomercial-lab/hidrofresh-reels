@@ -183,9 +183,9 @@ async function load(){items=(await all("prendas")).sort((a,b)=>(b.creado||0)-(a.
 
 // ---------- IA ----------
 async function b64(blob){return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(blob)})}
-async function ia(prompt,blob,buscar){
+async function ia(prompt,blob,buscar,consulta){
  if(!navigator.onLine)throw new Error("Sin internet. La IA necesita conexión.");
- const body={prompt};if(blob)body.imagen=await b64(blob);if(buscar)body.buscar=true;
+ const body={prompt};if(blob)body.imagen=await b64(blob);if(buscar){body.buscar=true;if(consulta)body.consulta=consulta}
  const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
  const d=await r.json().catch(()=>({}));
  if(!d.ok)throw new Error(d.error||("error "+r.status));
@@ -251,10 +251,10 @@ function openEdit(id){const it=items.find(i=>i.id===id);if(!it)return;editing=it
 $("dBuscar").addEventListener("click",async()=>{
  const b=$("dBuscar");b.disabled=true;$("dRes").textContent="Buscando en internet…";
  const marca=$("dMarca").value.trim();
- const p=`Eres asesor de imagen masculina. Identifica esta prenda de la foto${marca?" (el dueño dice que es: "+marca+")":""}. Busca en internet la marca y el modelo para saber exactamente qué es: material real, corte, calidad y qué tan formal es.
+ const p=`Eres asesor de imagen masculina. Identifica esta prenda de la foto${marca?" (el dueño dice que es: "+marca+")":""}. Usa los resultados de internet de abajo para saber exactamente qué es: material real, corte, calidad y qué tan formal es.
 Devuelve SOLO un objeto JSON, sin texto antes ni después:
 {"nombre":"nombre corto y claro en español","marca":"marca y modelo identificados, o vacío si no se pudo","categoria":"una de: ${CATS.join(", ")}","color":"","material":"material real","formalidad":1-5,"temporada":"verano|invierno|todo el año","descripcion":"2 frases: qué es, calidad y para qué ocasiones sirve","combina":"con qué combinarla para verse elegante"}`;
- try{const r=await ia(p,editing.img,true);
+ try{const r=await ia(p,editing.img,true,marca);
   if(r.nombre)$("dNombre").value=String(r.nombre).slice(0,80);
   if(r.marca)$("dMarca").value=String(r.marca).slice(0,120);
   if(CATS.includes(r.categoria))$("dCat").value=r.categoria;
