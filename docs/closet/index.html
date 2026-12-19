@@ -44,6 +44,13 @@ nav button[aria-selected=true]{color:var(--acc);font-weight:600}
 .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .pieces figure{margin:0}.pieces img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
 .pieces figcaption{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.3}
+.molde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.molde .yo{position:sticky;top:8px}.molde .yo img{width:100%;border-radius:12px;display:block;background:var(--line)}
+.molde .yo small{display:block;color:var(--mute);font-size:12px;margin-top:4px;text-align:center}
+.capas{display:grid;gap:8px}.capa{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center}
+.capa img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--line)}
+.capa span{font-size:11px;color:var(--mute);display:block;text-transform:none}.capa b{font-size:14px;line-height:1.25;display:block}
+.sinfoto{border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:14px;color:var(--mute);text-align:center}
 .tip{border-left:3px solid var(--acc);padding-left:12px;color:var(--mute);font-size:15px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .add{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -87,10 +94,6 @@ dialog::backdrop{background:#0008}
  <button class="pri big" id="bHoy">¿Qué me pongo hoy?</button>
  <div class="status" id="hoyStatus"></div>
  <div id="hoyOut"></div>
- <div class="card"><b>¿Cómo me queda?</b><p style="color:var(--mute);font-size:15px;margin:4px 0 10px">Ya vestido, sácate una foto de cuerpo entero en el espejo y te digo qué ajustar antes de salir.</p>
-  <button class="pri" id="bMira" style="width:100%">📸 Revisar mi look</button>
-  <input type="file" id="fMira" accept="image/*" capture="environment" hidden>
-  <div class="status" id="miraStatus"></div><div id="miraOut"></div></div>
 </section>
 
 <section class="panel" id="p-closet" hidden>
@@ -160,7 +163,7 @@ dialog::backdrop{background:#0008}
  </div>
  <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
   <b>Mi foto de cuerpo entero</b>
-  <p style="color:var(--mute);font-size:15px;margin:4px 0 10px">De frente, de pies a cabeza, con ropa que te quede como siempre y buena luz. Queda guardada solo en tu teléfono; la IA la mira una vez para conocer tus proporciones y tus colores.</p>
+  <p style="color:var(--mute);font-size:15px;margin:4px 0 10px">De frente, de pies a cabeza, con ropa que te quede como siempre y buena luz. Queda guardada solo en tu teléfono; es tu molde: la IA la usa cada vez que te sugiere qué ponerte, y la verás al lado de las prendas.</p>
   <img id="yoImg" alt="Tu foto" hidden style="width:140px;border-radius:12px;display:block;margin-bottom:10px">
   <div class="row" style="margin-top:0"><button id="yoCam">📷 Sacar foto</button><button id="yoGal">Subir de galería</button><button id="yoDel" hidden>Quitar foto</button></div>
   <input type="file" id="yoFCam" accept="image/*" capture="environment" hidden><input type="file" id="yoFGal" accept="image/*" hidden>
@@ -356,7 +359,7 @@ function renderAll(){
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filter=b.dataset.f;renderAll()}});
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".item");if(b)openEdit(b.dataset.id)});
 function pieceFig(id){const i=items.find(x=>x.id===id);return i?`<figure><img src="${img(i)}" alt=""><figcaption>${esc(i.nombre)}</figcaption></figure>`:""}
-function outCard(o,idx,sv){return`<div class="card"><h2>${esc(o.titulo)}</h2><div class="pieces">${o.ids.map(pieceFig).join("")}</div>${o.ocasion?`<p style="color:var(--mute);font-size:14px;margin:12px 0 0">${esc(o.ocasion)}</p>`:""}<p>${esc(o.porque)}</p>${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}<div class="row">${sv?`<button data-del="${esc(o.id)}">Quitar</button>`:`<button data-save="${idx}">Guardar</button>`}</div></div>`}
+function outCard(o,idx,sv){return`<div class="card"><h2>${esc(o.titulo)}</h2>${molde(o.ids)}${o.ocasion?`<p style="color:var(--mute);font-size:14px;margin:12px 0 0">${esc(o.ocasion)}</p>`:""}<p>${esc(o.porque)}</p>${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}<div class="row">${sv?`<button data-del="${esc(o.id)}">Quitar</button>`:`<button data-save="${idx}">Guardar</button>`}</div></div>`}
 function closetText(){return items.map(i=>`${i.id} | ${i.categoria} | ${i.nombre}${i.marca?" ("+i.marca+")":""}${i.material?" | "+i.material:""}${i.logo?" | logo "+i.logo:""}${i.calidad?" | calidad "+i.calidad+"/5":""} | color ${i.color} | formalidad ${i.formalidad} | ${i.temporada||""} | estado ${i.estado||"?"}${i.veredicto==="botar"?" | (marcada para botar)":""}`).join("\n")}
 const errTxt=e=>"No se pudo: "+(e?.message||"error");
 
@@ -408,6 +411,17 @@ $("dCancel").addEventListener("click",()=>$("dlg").close());
 $("dForm").addEventListener("submit",async e=>{e.preventDefault();Object.assign(editing,{marca:$("dMarca").value.slice(0,120),nombre:$("dNombre").value.slice(0,80),categoria:$("dCat").value,color:$("dColor").value,formalidad:+$("dF").value,veredicto:$("dVer").value,motivo:$("dMotivo").value.slice(0,300)});await put("prendas",editing);$("dlg").close();load()});
 $("dDel").addEventListener("click",async()=>{const b=$("dDel");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="¿Seguro? Toca otra vez";return}await del("prendas",editing.id);urls.delete(editing.id);$("dlg").close();load()});
 
+// ---------- Molde ----------
+const ZONA={blazer:"Capa",chaqueta:"Capa",terno:"Traje",sweater:"Arriba",camisa:"Arriba",polo:"Arriba",polera:"Arriba",corbata:"Cuello",cinturón:"Cintura","pantalón":"Abajo",jeans:"Abajo",short:"Abajo",zapatos:"Pies",zapatillas:"Pies",accesorio:"Detalle",otro:"Otro"};
+const ORDENZ=["Capa","Traje","Arriba","Cuello","Cintura","Abajo","Pies","Detalle","Otro"];
+let yoURL="";get("kv","fotoYo").then(f=>{if(f)yoURL=URL.createObjectURL(f)}).catch(()=>{});
+function molde(ids){
+ const ps=ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).sort((a,b)=>ORDENZ.indexOf(ZONA[a.categoria]||"Otro")-ORDENZ.indexOf(ZONA[b.categoria]||"Otro"));
+ const capas=`<div class="capas">${ps.map(i=>`<div class="capa"><img src="${img(i)}" alt=""><div><span>${esc(ZONA[i.categoria]||"")}</span><b>${esc(i.nombre)}</b></div></div>`).join("")}</div>`;
+ const yo=yoURL?`<div class="yo"><img src="${yoURL}" alt="Tu foto"><small>Tu molde</small></div>`:`<div class="yo sinfoto">Sube tu foto de cuerpo entero en <b>Estilo → Mi perfil</b> para verla aquí y que la IA elija según tu figura.</div>`;
+ return `<div class="molde">${yo}${capas}</div>`;
+}
+
 // ---------- Hoy ----------
 $("bHoy").addEventListener("click",()=>hoy());
 async function hoy(){
@@ -422,10 +436,11 @@ ${recent.length?"Evita si puedes estas prendas usadas en los últimos 3 días: "
 ${hoyPrev.length?"No repitas estos conjuntos ya propuestos: "+hoyPrev.map(x=>x.join("+")).join(" ; "):""}
 Clóset (id | tipo | nombre | color | formalidad | temporada | estado):
 ${closetText()}
-Devuelve SOLO JSON: {"titulo":"nombre corto del look","ids":["id",...],"porque":"2 frases simples","tip":"un detalle concreto al vestirse","falta":"si le falta algo clave para esta ocasión, una frase; si no, vacío"}`;
- try{const r=await ia(p);const ids=new Set(items.map(i=>i.id));const o={titulo:String(r.titulo||"Tu look de hoy"),porque:String(r.porque||""),tip:String(r.tip||""),falta:String(r.falta||""),ids:(r.ids||[]).filter(x=>ids.has(x)),ocasion:OCCS[st.hOcc]};
+${yoURL?"La primera imagen es su foto de cuerpo entero: úsala como molde y elige lo que mejor le queda a su figura y a su colorido.":""}
+Devuelve SOLO JSON: {"titulo":"nombre corto del look","ids":["id",...],"porque":"2 frases simples de por qué funciona","porque_tu":"1 o 2 frases de por qué este look le favorece a SU figura y colorido","tip":"cómo ponérselo: un detalle concreto (meter la camisa, botón del blazer, largo, etc.)","falta":"si le falta algo clave para esta ocasión, una frase; si no, vacío"}`;
+ try{const foto=yoURL?await get("kv","fotoYo"):null;const r=await ia(p,foto||undefined);const ids=new Set(items.map(i=>i.id));const o={titulo:String(r.titulo||"Tu look de hoy"),porque:String(r.porque||""),porque_tu:String(r.porque_tu||""),tip:String(r.tip||""),falta:String(r.falta||""),ids:(r.ids||[]).filter(x=>ids.has(x)),ocasion:OCCS[st.hOcc]};
   if(!o.ids.length)throw new Error("no armó un conjunto, prueba de nuevo");hoyCur=o;hoyPrev.push(o.ids);
-  $("hoyOut").innerHTML=`<div class="card"><h2>${esc(o.titulo)}</h2><div class="pieces">${o.ids.map(pieceFig).join("")}</div><p>${esc(o.porque)}</p>${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}${o.falta?`<p class="tip" style="border-color:var(--navy)">Te falta: ${esc(o.falta)}</p>`:""}<div class="row"><button class="pri" id="hUse">Me lo pongo</button><button id="hOther">Otra opción</button><button id="hSave">Guardar</button></div></div>`;
+  $("hoyOut").innerHTML=`<div class="card"><h2>${esc(o.titulo)}</h2><p style="color:var(--mute);margin:-6px 0 12px;font-size:15px">Esto es lo que te pones hoy, de arriba hacia abajo:</p>${molde(o.ids)}${o.porque_tu?`<p style="margin-top:14px"><b>Por qué a ti:</b> ${esc(o.porque_tu)}</p>`:""}<p>${esc(o.porque)}</p>${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}${o.falta?`<p class="tip" style="border-color:var(--navy)">Te falta: ${esc(o.falta)}</p>`:""}<div class="row"><button class="pri" id="hUse">Me lo pongo</button><button id="hOther">Otra opción</button><button id="hSave">Guardar</button></div></div>`;
   $("hoyStatus").textContent="";
  }catch(e){$("hoyStatus").textContent=errTxt(e)}
  $("bHoy").disabled=false;
@@ -496,7 +511,7 @@ $("yoCam").addEventListener("click",()=>$("yoFCam").click());
 $("yoGal").addEventListener("click",()=>$("yoFGal").click());
 ["yoFCam","yoFGal"].forEach(i=>$(i).addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  $("yoStatus").textContent="Analizando tu figura…";
- try{const blob=await shrink(f);await put("kv",blob,"fotoYo");$("yoImg").src=URL.createObjectURL(blob);$("yoImg").hidden=false;$("yoDel").hidden=false;
+ try{const blob=await shrink(f);await put("kv",blob,"fotoYo");yoURL=URL.createObjectURL(blob);$("yoImg").src=yoURL;$("yoImg").hidden=false;$("yoDel").hidden=false;
   const p=`Eres asesor de imagen masculina con enfoque "lujo silencioso". Mira esta foto de cuerpo entero del dueño del clóset. ${perfilTxt()}
 Describe con respeto y sin juicios sobre el peso, solo pensando en vestir mejor: proporciones (hombros, torso, cintura, piernas, cuello), tono de piel, color de pelo y barba, y cómo le queda la ropa que lleva puesta.
 Devuelve SOLO JSON: {"resumen":"2 o 3 frases con lo esencial de su figura y su colorido, para usar al recomendar ropa","favorece":["4 a 6 recomendaciones concretas de corte, largo y proporción"],"evitar":["3 o 4 cosas que no le favorecen"],"colores":["4 a 6 colores de la paleta lujo silencioso que mejor le quedan, con el porqué"]}`;
@@ -505,27 +520,8 @@ Devuelve SOLO JSON: {"resumen":"2 o 3 frases con lo esencial de su figura y su c
   await put("kv",an,"analisisYo");drawYo(an);$("yoStatus").textContent="Listo. La IA ya usa esto en tus conjuntos y compras.";
  }catch(err){$("yoStatus").textContent=errTxt(err)}
 }));
-$("yoDel").addEventListener("click",async()=>{await del("kv","fotoYo");await del("kv","analisisYo");$("yoImg").hidden=true;$("yoDel").hidden=true;drawYo(null);$("yoStatus").textContent="Foto y análisis borrados."});
+$("yoDel").addEventListener("click",async()=>{await del("kv","fotoYo");yoURL="";await del("kv","analisisYo");$("yoImg").hidden=true;$("yoDel").hidden=true;drawYo(null);$("yoStatus").textContent="Foto y análisis borrados."});
 loadYo();
-
-// ---------- ¿Cómo me queda? ----------
-$("bMira").addEventListener("click",()=>$("fMira").click());
-$("fMira").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
- $("bMira").disabled=true;$("miraStatus").textContent="Revisando tu look…";$("miraOut").innerHTML="";
- try{const blob=await shrink(f);
-  const p=`Eres asesor de imagen masculina con enfoque "lujo silencioso", directo y honesto pero respetuoso (sin juicios sobre el peso). Mira cómo le queda el look que lleva puesto en esta foto.
-Ocasión: ${OCCS[st.hOcc]}. Clima: ${CLIMAS[st.hClima]}.
-${STYLE_RULES}
-${perfilTxt()}
-Revisa calce (hombros, largo de mangas y pantalón, si algo tira o sobra), combinación de colores, coherencia con la ocasión, logos visibles, y detalles (camisa bien metida, cuello, cinturón y zapatos del mismo tono, botones de la chaqueta).
-Devuelve SOLO JSON: {"nota":1-10,"veredicto":"una frase: sale así o cambia algo","bien":["lo que funciona, máximo 3"],"ajustar":["cambios concretos para hacer ahora, máximo 4, del más importante al menos"]}`;
-  const r=await ia(p,blob);
-  const L=(t,arr)=>arr&&arr.length?`<p style="margin:10px 0 4px"><b>${t}</b></p><ul style="margin:0;padding-left:20px">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
-  $("miraOut").innerHTML=`<div class="f" style="margin-top:12px"><p style="font-size:20px;margin:0"><b>${esc(String(r.nota??"–"))}/10</b> · ${esc(r.veredicto||"")}</p>${L("Funciona",r.bien)}${L("Ajusta ahora",r.ajustar)}</div>`;
-  $("miraStatus").textContent="";
- }catch(err){$("miraStatus").textContent=errTxt(err)}
- $("bMira").disabled=false;
-});
 
 // ---------- Respaldo ----------
 $("bExp").addEventListener("click",async()=>{
