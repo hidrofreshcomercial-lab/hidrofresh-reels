@@ -87,6 +87,10 @@ dialog::backdrop{background:#0008}
  <button class="pri big" id="bHoy">¿Qué me pongo hoy?</button>
  <div class="status" id="hoyStatus"></div>
  <div id="hoyOut"></div>
+ <div class="card"><b>¿Cómo me queda?</b><p style="color:var(--mute);font-size:15px;margin:4px 0 10px">Ya vestido, sácate una foto de cuerpo entero en el espejo y te digo qué ajustar antes de salir.</p>
+  <button class="pri" id="bMira" style="width:100%">📸 Revisar mi look</button>
+  <input type="file" id="fMira" accept="image/*" capture="environment" hidden>
+  <div class="status" id="miraStatus"></div><div id="miraOut"></div></div>
 </section>
 
 <section class="panel" id="p-closet" hidden>
@@ -153,6 +157,15 @@ dialog::backdrop{background:#0008}
   <label>Edad aproximada<input id="pfEdad" inputmode="numeric" placeholder="Ej: 55"></label>
   <label>Algo más que deba saber<input id="pfNotas" placeholder="Ej: no uso corbata, me gustan los tonos tierra"></label>
   <button class="pri" id="pfSave">Guardar perfil</button><div class="status" id="pfStatus"></div>
+ </div>
+ <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+  <b>Mi foto de cuerpo entero</b>
+  <p style="color:var(--mute);font-size:15px;margin:4px 0 10px">De frente, de pies a cabeza, con ropa que te quede como siempre y buena luz. Queda guardada solo en tu teléfono; la IA la mira una vez para conocer tus proporciones y tus colores.</p>
+  <img id="yoImg" alt="Tu foto" hidden style="width:140px;border-radius:12px;display:block;margin-bottom:10px">
+  <div class="row" style="margin-top:0"><button id="yoCam">📷 Sacar foto</button><button id="yoGal">Subir de galería</button><button id="yoDel" hidden>Quitar foto</button></div>
+  <input type="file" id="yoFCam" accept="image/*" capture="environment" hidden><input type="file" id="yoFGal" accept="image/*" hidden>
+  <div class="status" id="yoStatus"></div>
+  <div id="yoOut"></div>
  </div>
  <div class="f" id="pfTips" style="font-size:15px"></div>
 </div>
@@ -282,8 +295,8 @@ const STYLE_RULES=`Enfoque obligatorio: "lujo silencioso" (verse caro sin marcas
 - Accesorios mínimos: reloj simple y cinturón liso; nada de cadenas ni pulseras.
 - Fórmulas base: oficina = blazer azul + camisa celeste/blanca + pantalón gris o chino beige + mocasín café; casual elegante = sweater merino o polo de punto + chino + mocasín de gamuza; terreno = chaqueta de campo verde oliva + camisa oxford + chino o jean oscuro + botas chelsea.
 - No uses prendas marcadas para botar, gastadas ni con logo grande si hay alternativa.`;
-let PERFIL="";
-const perfilTxt=()=>PERFIL?"Perfil del dueño: "+PERFIL+". Ajusta colores, proporciones y compras a este perfil.":"";
+let PERFIL="",YO="";
+const perfilTxt=()=>{const t=[PERFIL&&"Perfil del dueño: "+PERFIL,YO&&"Su figura y colorido según su foto: "+YO].filter(Boolean).join(". ");return t?t+". Ajusta colores, proporciones y compras a esto.":""};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DAY=864e5;
@@ -471,6 +484,48 @@ function setPerfil(p){p=p||{};PF.forEach(k=>{if(p[k]!=null)$(k).value=p[k]});
 $("pfSave").addEventListener("click",async()=>{const p={};PF.forEach(k=>p[k]=$(k).value.slice(0,120));await put("kv",p,"perfil");setPerfil(p);$("pfStatus").textContent="Perfil guardado. La IA ya lo usa."});
 get("kv","perfil").then(setPerfil).catch(()=>setPerfil({}));
 $("p-estilo").addEventListener("click",e=>{const a=e.target.closest(".toc a");if(a){e.preventDefault();document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"})}});
+
+// ---------- Foto propia ----------
+function drawYo(a){if(!a){$("yoOut").innerHTML="";YO="";return}
+ YO=a.resumen||"";
+ const L=(t,arr)=>arr&&arr.length?`<p><b>${t}</b></p><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+ $("yoOut").innerHTML=`<div class="f" style="margin-top:12px"><p>${esc(a.resumen||"")}</p>${L("Te favorece",a.favorece)}${L("Evita",a.evitar)}${L("Tus mejores colores",a.colores)}</div>`;
+}
+async function loadYo(){const f=await get("kv","fotoYo").catch(()=>null);if(f){$("yoImg").src=URL.createObjectURL(f);$("yoImg").hidden=false;$("yoDel").hidden=false}drawYo(await get("kv","analisisYo").catch(()=>null))}
+$("yoCam").addEventListener("click",()=>$("yoFCam").click());
+$("yoGal").addEventListener("click",()=>$("yoFGal").click());
+["yoFCam","yoFGal"].forEach(i=>$(i).addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ $("yoStatus").textContent="Analizando tu figura…";
+ try{const blob=await shrink(f);await put("kv",blob,"fotoYo");$("yoImg").src=URL.createObjectURL(blob);$("yoImg").hidden=false;$("yoDel").hidden=false;
+  const p=`Eres asesor de imagen masculina con enfoque "lujo silencioso". Mira esta foto de cuerpo entero del dueño del clóset. ${perfilTxt()}
+Describe con respeto y sin juicios sobre el peso, solo pensando en vestir mejor: proporciones (hombros, torso, cintura, piernas, cuello), tono de piel, color de pelo y barba, y cómo le queda la ropa que lleva puesta.
+Devuelve SOLO JSON: {"resumen":"2 o 3 frases con lo esencial de su figura y su colorido, para usar al recomendar ropa","favorece":["4 a 6 recomendaciones concretas de corte, largo y proporción"],"evitar":["3 o 4 cosas que no le favorecen"],"colores":["4 a 6 colores de la paleta lujo silencioso que mejor le quedan, con el porqué"]}`;
+  const a=await ia(p,blob);
+  const an={resumen:String(a.resumen||""),favorece:(a.favorece||[]).map(String).slice(0,6),evitar:(a.evitar||[]).map(String).slice(0,4),colores:(a.colores||[]).map(String).slice(0,6)};
+  await put("kv",an,"analisisYo");drawYo(an);$("yoStatus").textContent="Listo. La IA ya usa esto en tus conjuntos y compras.";
+ }catch(err){$("yoStatus").textContent=errTxt(err)}
+}));
+$("yoDel").addEventListener("click",async()=>{await del("kv","fotoYo");await del("kv","analisisYo");$("yoImg").hidden=true;$("yoDel").hidden=true;drawYo(null);$("yoStatus").textContent="Foto y análisis borrados."});
+loadYo();
+
+// ---------- ¿Cómo me queda? ----------
+$("bMira").addEventListener("click",()=>$("fMira").click());
+$("fMira").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ $("bMira").disabled=true;$("miraStatus").textContent="Revisando tu look…";$("miraOut").innerHTML="";
+ try{const blob=await shrink(f);
+  const p=`Eres asesor de imagen masculina con enfoque "lujo silencioso", directo y honesto pero respetuoso (sin juicios sobre el peso). Mira cómo le queda el look que lleva puesto en esta foto.
+Ocasión: ${OCCS[st.hOcc]}. Clima: ${CLIMAS[st.hClima]}.
+${STYLE_RULES}
+${perfilTxt()}
+Revisa calce (hombros, largo de mangas y pantalón, si algo tira o sobra), combinación de colores, coherencia con la ocasión, logos visibles, y detalles (camisa bien metida, cuello, cinturón y zapatos del mismo tono, botones de la chaqueta).
+Devuelve SOLO JSON: {"nota":1-10,"veredicto":"una frase: sale así o cambia algo","bien":["lo que funciona, máximo 3"],"ajustar":["cambios concretos para hacer ahora, máximo 4, del más importante al menos"]}`;
+  const r=await ia(p,blob);
+  const L=(t,arr)=>arr&&arr.length?`<p style="margin:10px 0 4px"><b>${t}</b></p><ul style="margin:0;padding-left:20px">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  $("miraOut").innerHTML=`<div class="f" style="margin-top:12px"><p style="font-size:20px;margin:0"><b>${esc(String(r.nota??"–"))}/10</b> · ${esc(r.veredicto||"")}</p>${L("Funciona",r.bien)}${L("Ajusta ahora",r.ajustar)}</div>`;
+  $("miraStatus").textContent="";
+ }catch(err){$("miraStatus").textContent=errTxt(err)}
+ $("bMira").disabled=false;
+});
 
 // ---------- Respaldo ----------
 $("bExp").addEventListener("click",async()=>{
