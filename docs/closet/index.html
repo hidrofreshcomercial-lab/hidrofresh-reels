@@ -29,7 +29,7 @@ header h1{font-size:34px}
 .stats b{display:block;font:400 24px "DM Serif Display",serif}.stats span{font-size:12px;color:#c9d2e3}
 main{padding:18px 0}
 .panel[hidden]{display:none}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{border:0;border-radius:0;background:none;min-height:64px;font-size:13px;color:var(--mute);display:grid;place-items:center;gap:2px;padding:6px 0}
 nav button svg{width:24px;height:24px}
 nav button[aria-selected=true]{color:var(--acc);font-weight:600}
@@ -121,6 +121,123 @@ dialog::backdrop{background:#0008}
   <input type="file" id="fImp" accept="application/json,.json" hidden>
  </div>
 </section>
+<section class="panel" id="p-estilo" hidden>
+<style>
+.g h2{font-size:28px;margin:0 0 6px}.g h3{font-size:22px;margin:0 0 8px}
+.g p{margin:6px 0}.g ul,.g ol{margin:6px 0;padding-left:20px}.g li{margin:5px 0}
+.lead{font-size:18px;line-height:1.4}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.sw span{display:flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:3px 10px 3px 4px}
+.sw i{width:20px;height:20px;border-radius:50%;border:1px solid #0002;display:inline-block}
+.f{border-left:3px solid var(--navy);padding-left:10px;margin:8px 0}
+:root .f{border-color:var(--acc)}
+.pf{display:grid;gap:10px}.pf label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:4px}.toc a{flex:none;font-size:13px;border:1px solid var(--line);border-radius:16px;padding:6px 10px;color:var(--ink);text-decoration:none}
+</style>
+<div class="g">
+<div class="card" style="margin-top:0;background:var(--navy);color:#fff;border-color:var(--navy)">
+ <h2>Lujo silencioso</h2>
+ <p class="lead">Se ve caro lo que <b>calza perfecto</b>, es de <b>buena tela</b>, está <b>impecable</b> y <b>no grita</b>. Nada de logos: la calidad se nota sola.</p>
+</div>
+<div class="toc" style="padding-top:12px">
+ <a href="#e-perfil">Mi perfil</a><a href="#e-claves">Qué se ve caro</a><a href="#e-metodo">Fórmulas</a><a href="#e-esenciales">Esenciales</a><a href="#e-calidad">Calidad</a><a href="#e-referentes">Referentes</a><a href="#e-ahorro">Sin gastar de más</a>
+</div>
+
+<div class="card" id="e-perfil">
+ <h3>Mi perfil</h3>
+ <p style="color:var(--mute);font-size:15px">Con esto la IA ajusta conjuntos, colores y compras. Se guarda en tu teléfono.</p>
+ <div class="pf">
+  <label>Presupuesto para ropa<select id="pfPres"><option value="">Sin indicar</option><option>Ajustado: priorizar arreglos y comprar poco</option><option>Medio: invertir en piezas clave</option><option>Alto: comprar calidad en todo</option></select></label>
+  <label>Contextura<select id="pfCuerpo"><option value="">Sin indicar</option><option>Delgado</option><option>Normal / atlético</option><option>Robusto o con abdomen</option></select></label>
+  <label>Estatura<select id="pfAlto"><option value="">Sin indicar</option><option>Bajo (menos de 1,70 m)</option><option>Medio (1,70 a 1,82 m)</option><option>Alto (más de 1,82 m)</option></select></label>
+  <label>Mi semana<select id="pfVida"><option value="">Sin indicar</option><option>Oficina y reuniones con clientes</option><option>Mixto: oficina y visitas a terreno</option><option>Mayormente terreno</option></select></label>
+  <label>Edad aproximada<input id="pfEdad" inputmode="numeric" placeholder="Ej: 55"></label>
+  <label>Algo más que deba saber<input id="pfNotas" placeholder="Ej: no uso corbata, me gustan los tonos tierra"></label>
+  <button class="pri" id="pfSave">Guardar perfil</button><div class="status" id="pfStatus"></div>
+ </div>
+ <div class="f" id="pfTips" style="font-size:15px"></div>
+</div>
+
+<div class="card" id="e-claves">
+ <h3>Qué hace que alguien se vea caro</h3>
+ <ol>
+  <li><b>Calce.</b> Es lo primero que se ve. El hombro del blazer termina donde termina el tuyo; la manga de la camisa asoma 1 cm bajo la chaqueta; el pantalón casi no se quiebra sobre el zapato; nada tira ni sobra. Un sastre que ajuste lo que tienes vale más que una prenda cara mal calzada.</li>
+  <li><b>Materiales.</b> Fibras naturales con textura mate: lana merino, algodón oxford o popelina, piqué, lino, cachemira, gamuza y cuero liso. Evita el brillo del poliéster y las telas delgadas que se transparentan o se arrugan feo.</li>
+  <li><b>Paleta corta y apagada.</b> Pocos colores, tonos suaves y combinaciones tono sobre tono.
+   <div class="sw"><span><i style="background:#1f2f4d"></i>Azul marino</span><span><i style="background:#4a4d52"></i>Gris carbón</span><span><i style="background:#9a9da1"></i>Gris medio</span><span><i style="background:#fff"></i>Blanco</span><span><i style="background:#cfe0f2"></i>Celeste</span><span><i style="background:#eee6d6"></i>Hueso / crema</span><span><i style="background:#c19a6b"></i>Camel</span><span><i style="background:#6b4a32"></i>Café</span><span><i style="background:#5b5e3c"></i>Verde oliva</span></div>
+   Negro puro, colores fluorescentes y estampados grandes restan.</li>
+  <li><b>Proporciones.</b> Líneas limpias: pantalón de tiro medio con caída recta o levemente angosta, chaqueta que apenas cubre el trasero, camisas sin exceso de tela en la cintura. Un mismo tono de pies a cabeza (o arriba y abajo cercanos) alarga y se ve más sofisticado.</li>
+  <li><b>Cero logos.</b> Un logo grande baja el nivel de cualquier look formal. En casual se tolera uno chico, del mismo color de la prenda.</li>
+  <li><b>Accesorios discretos.</b> Un reloj simple de esfera limpia, con correa de cuero o metal. Un cinturón de cuero liso con hebilla simple, del color de los zapatos. Buenos anteojos. Nada de cadenas ni varias pulseras. Los zapatos de cuero lustrados son medio look.</li>
+  <li><b>Cuidado personal.</b> Pelo cortado cada 3–4 semanas, barba definida o afeitado limpio, uñas cortas, crema hidratante y protector solar. La ropa planchada o vaporizada, sin pelusas, y los zapatos lustrados con hormas adentro.</li>
+  <li><b>Postura y forma de llevarla.</b> Hombros atrás y caminar sin apuro. Blazer abotonado de pie (el botón de arriba si tiene 2, nunca el de abajo) y desabotonado al sentarte. Camisa bien metida y manos fuera de los bolsillos.</li>
+ </ol>
+</div>
+
+<div class="card" id="e-metodo">
+ <h3>Fórmulas para repetir sin pensar</h3>
+ <p>Regla base: <b>3 colores como máximo, 1 textura protagonista</b> (tweed, gamuza o punto) y todo dentro del mismo nivel de formalidad.</p>
+ <div class="f"><b>Oficina / cliente:</b> blazer azul marino + camisa celeste o blanca lisa + pantalón gris o chino beige + mocasines o bluchers café + cinturón café.</div>
+ <div class="f"><b>Casual elegante:</b> sweater de punto fino (merino) o polo de punto + chino + mocasines de gamuza o zapatillas blancas de cuero lisas, sin logo.</div>
+ <div class="f"><b>Terreno con clientes:</b> chaqueta de campo o sobrecamisa verde oliva o azul + camisa oxford + chino resistente o jeans oscuros sin desgaste + botas chelsea o de cuero.</div>
+ <div class="f"><b>Evento formal:</b> terno azul marino o gris carbón + camisa blanca + corbata lisa o de textura discreta + zapatos oxford negros o café oscuro.</div>
+ <div class="f"><b>Frío:</b> cualquiera de los anteriores + abrigo de lana camel o azul marino hasta medio muslo + bufanda lisa de lana.</div>
+</div>
+
+<div class="card" id="e-esenciales">
+ <h3>Clóset esencial (unas 25 piezas)</h3>
+ <ul>
+  <li><b>Chaquetas:</b> blazer azul marino; blazer o chaqueta de tweed gris o café; terno azul marino o gris carbón.</li>
+  <li><b>Abrigos:</b> abrigo de lana camel o azul; chaqueta de campo o parka encerada verde oliva; chaleco acolchado delgado.</li>
+  <li><b>Camisas:</b> 3 blancas o celestes (oxford y popelina); 1 de rayas finas; 1 de lino para el verano.</li>
+  <li><b>Punto:</b> sweater merino azul marino, otro gris y otro crema; cárdigan o medio cierre; 2 polos de punto o piqué lisos.</li>
+  <li><b>Pantalones:</b> chino beige y otro azul o verde oliva; pantalón de lana gris; jeans azul oscuro, rectos y sin desgaste.</li>
+  <li><b>Zapatos:</b> mocasines café; bluchers u oxford café oscuro; oxford negros para lo formal; botas chelsea de gamuza o cuero; zapatillas blancas de cuero lisas.</li>
+  <li><b>Accesorios:</b> 2 cinturones de cuero (café y negro); reloj simple; 1 o 2 corbatas lisas o de punto; bufanda de lana; calcetines del color del pantalón.</li>
+  <li><b>Base:</b> poleras lisas blancas, grises y azules de algodón grueso, sin estampado.</li>
+ </ul>
+</div>
+
+<div class="card" id="e-calidad">
+ <h3>Cómo reconocer calidad en la tienda</h3>
+ <ul>
+  <li><b>Etiqueta:</b> busca 100 % (o casi) fibra natural. Lana con algo de elastano está bien; poliéster como fibra principal, no.</li>
+  <li><b>Tela:</b> se siente densa y no transparenta a contraluz. Si la frotas 10 veces y salen motas, se va a ver vieja en un mes.</li>
+  <li><b>Costuras:</b> puntadas cortas y parejas, sin hilos sueltos. En las camisas de rayas o cuadros, el diseño calza en las costuras y el bolsillo.</li>
+  <li><b>Botones:</b> bien cosidos y de nácar, cuerno o madera, no de plástico brillante. Ojales prolijos.</li>
+  <li><b>Cuello de camisa:</b> se mantiene firme con o sin corbata y no se dobla bajo la chaqueta.</li>
+  <li><b>Blazer:</b> pellizca la tela del pecho; si sientes una tercera capa suelta entre forro y tela, tiene entretela cosida (mejor caída). Prueba que la solapa enrolle suave, no plana.</li>
+  <li><b>Zapatos:</b> cuero de verdad (huele y tiene poro), suela cosida (Goodyear o Blake, se puede cambiar) y forro de cuero.</li>
+  <li><b>Calce en el probador:</b> levanta los brazos, siéntate y agáchate. Si tira en los hombros o se abre en los botones, no es tu talla, aunque te la vendan como "ajustada".</li>
+ </ul>
+</div>
+
+<div class="card" id="e-referentes">
+ <h3>Referentes para inspirarte</h3>
+ <ul>
+  <li><b>Gianni Agnelli:</b> el clásico italiano llevado con naturalidad. Enseña que lo caro se ve relajado, no rígido: buena sastrería llevada sin esfuerzo.</li>
+  <li><b>Brunello Cucinelli</b> (su imagen personal): crema, gris y camel, cachemira y capas suaves. Es el lujo silencioso en estado puro para un hombre maduro.</li>
+  <li><b>Ralph Lauren</b> (su estilo personal): clásico americano. Azul marino, oxford, chinos, tweed y mocasines; muestra cómo repetir siempre las mismas prendas y verse impecable.</li>
+  <li><b>Steve McQueen:</b> casual masculino simple, con chaqueta corta, sweater, chinos y botas. Prueba que pocas prendas bien calzadas bastan.</li>
+  <li><b>Los Roy de la serie "Succession":</b> el ejemplo moderno de "riqueza silenciosa": gorros sin logo, chaquetas de lana simples y neutros. Muestra lo que se nota y lo que no.</li>
+  <li><b>Estilo campo inglés:</b> chaqueta encerada, chaleco acolchado, punto grueso y botas de cuero. Es la referencia para tus visitas a terreno: práctico y aun así fino.</li>
+ </ul>
+ <p style="color:var(--mute);font-size:15px">Para tomar ideas de combinaciones y colores (no para comprar ahí), mira las fotos de catálogo de Loro Piana, Zegna, Brunello Cucinelli y The Row. Después busca equivalentes sin logo.</p>
+</div>
+
+<div class="card" id="e-ahorro">
+ <h3>Verse caro sin gastar de más</h3>
+ <ul>
+  <li><b>Costo por uso:</b> un blazer de $200.000 usado 100 veces cuesta $2.000 por uso; uno de $60.000 que no te pones, nada vale.</li>
+  <li><b>Invierte donde se nota:</b> zapatos, blazer, abrigo y cinturón. <b>Ahorra donde no:</b> poleras básicas, ropa de casa y calcetines.</li>
+  <li><b>Sastre primero:</b> ajustar mangas, largo de pantalón y cintura de la camisa ($5.000–$20.000) cambia más que comprar nuevo.</li>
+  <li><b>Compra en liquidación y outlet</b> lo que ya está en tu lista de esenciales, nunca por impulso. La segunda mano de buena marca, en prendas de lana y zapatos de cuero, rinde mucho.</li>
+  <li><b>Una sola paleta:</b> como todo combina con todo, necesitas menos prendas.</li>
+  <li><b>Mantención:</b> perchas de madera anchas para las chaquetas; lava menos la lana y ventílala; cepilla los abrigos; usa hormas y lustra los zapatos; usa vaporizador en vez de plancha para el punto.</li>
+  <li><b>Regla 1 entra, 1 sale:</b> cada compra nueva reemplaza algo que la app marcó para botar.</li>
+ </ul>
+</div>
+</div>
+</section>
 </main>
 
 <nav>
@@ -128,6 +245,7 @@ dialog::backdrop{background:#0008}
  <button id="t-closet" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .5-2 1.5V10"/><path d="M12 10 2.5 17a1 1 0 0 0 .6 1.8h17.8a1 1 0 0 0 .6-1.8z"/></svg>Clóset</button>
  <button id="t-looks" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Conjuntos</button>
  <button id="t-depurar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Depurar</button>
+ <button id="t-estilo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg>Estilo</button>
 </nav>
 
 <dialog id="dlg"><form class="dlg" id="dForm">
@@ -149,17 +267,23 @@ const API="https://mplgrbwehbzmksjzgqsd.supabase.co/functions/v1/closet-ia";
 const CATS=["camisa","polera","polo","sweater","chaqueta","blazer","terno","pantalón","jeans","short","zapatos","zapatillas","cinturón","corbata","accesorio","otro"];
 const OCCS=["Oficina / cliente","Evento formal","Casual elegante","Terreno / obra","Fin de semana"];
 const CLIMAS=["Templado","Calor","Frío","Lluvia"];
-const STYLE_RULES=`Criterios de estilo masculino clásico que debes respetar:
-- Coherencia de formalidad: todas las prendas dentro de ±1 nivel (nunca blazer con zapatillas deportivas gastadas ni terno con polera).
-- Cinturón del mismo color que los zapatos (café con café, negro con negro). Zapatos negros solo con pantalón oscuro.
-- Máximo 3 colores; los neutros (azul marino, gris, blanco, celeste, beige, café) son la base. Un solo color fuerte como acento.
-- La parte de arriba más clara que el pantalón suele verse más elegante.
-- Estampados: máximo uno protagonista; si hay dos, de escala distinta.
-- Camisa por dentro con blazer, chaqueta formal o pantalón de vestir; polo o polera afuera solo en casual.
-- Calcetines del color del pantalón o zapatos; nunca blancos deportivos con zapatos de vestir.
-- Tela según clima: lino y algodón liviano con calor; lana, tweed y sweater con frío; chaqueta impermeable y zapatos de cuero cerrados con lluvia.
-- Formal sin terno: blazer azul marino o gris + camisa lisa clara + chino o pantalón de vestir + zapatos de cuero o mocasines.
-- No uses prendas marcadas para botar ni gastadas si hay alternativa.`;
+const STYLE_RULES=`Enfoque obligatorio: "lujo silencioso" (verse caro sin marcas visibles ni logos). Criterios:
+- Calce antes que marca: elige las prendas que mejor calzan; si algo queda grande o tira, dilo y sugiere sastre.
+- Materiales naturales y mate (lana merino, algodón oxford/popelina, piqué, lino, cachemira, gamuza, cuero liso) por sobre sintéticos brillantes.
+- Paleta corta y apagada: azul marino, gris carbón y medio, blanco, celeste, hueso/crema, camel, café, verde oliva. Tono sobre tono es lo más elegante. Evita negro puro en casual, colores fluorescentes y estampados grandes.
+- Cero logos visibles en looks de oficina, cliente o evento; en casual, como máximo uno chico y del mismo tono de la prenda.
+- Coherencia de formalidad: todo dentro de ±1 nivel.
+- Máximo 3 colores y 1 textura protagonista (tweed, gamuza o punto).
+- Cinturón del mismo color y tono que los zapatos. Zapatos de cuero o gamuza siempre que la ocasión lo permita; zapatillas solo blancas de cuero lisas.
+- La parte de arriba más clara que el pantalón suele verse más fina.
+- Camisa por dentro con blazer o pantalón de vestir; polo o polera afuera solo en casual.
+- Calcetines del color del pantalón o zapatos.
+- Tela según clima: lino y algodón liviano con calor; lana, tweed y punto con frío; chaqueta encerada o impermeable y botas de cuero con lluvia o terreno.
+- Accesorios mínimos: reloj simple y cinturón liso; nada de cadenas ni pulseras.
+- Fórmulas base: oficina = blazer azul + camisa celeste/blanca + pantalón gris o chino beige + mocasín café; casual elegante = sweater merino o polo de punto + chino + mocasín de gamuza; terreno = chaqueta de campo verde oliva + camisa oxford + chino o jean oscuro + botas chelsea.
+- No uses prendas marcadas para botar, gastadas ni con logo grande si hay alternativa.`;
+let PERFIL="";
+const perfilTxt=()=>PERFIL?"Perfil del dueño: "+PERFIL+". Ajusta colores, proporciones y compras a este perfil.":"";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DAY=864e5;
@@ -196,7 +320,7 @@ async function ia(prompt,blob,buscar,consulta){
 }
 
 // ---------- Tabs ----------
-const tabs=["hoy","closet","looks","depurar"];
+const tabs=["hoy","closet","looks","depurar","estilo"];
 function show(t){st.tab=t;keep();tabs.forEach(x=>{$("t-"+x).setAttribute("aria-selected",x===t);$("p-"+x).hidden=x!==t});scrollTo(0,0)}
 tabs.forEach(x=>$("t-"+x).addEventListener("click",()=>show(x)));
 function chips(el,list,key){$(el).innerHTML=list.map((t,k)=>`<button data-k="${k}" aria-pressed="${k===st[key]}">${esc(t)}</button>`).join("")}
@@ -220,7 +344,7 @@ $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".item");if(b)openEdit(b.dataset.id)});
 function pieceFig(id){const i=items.find(x=>x.id===id);return i?`<figure><img src="${img(i)}" alt=""><figcaption>${esc(i.nombre)}</figcaption></figure>`:""}
 function outCard(o,idx,sv){return`<div class="card"><h2>${esc(o.titulo)}</h2><div class="pieces">${o.ids.map(pieceFig).join("")}</div>${o.ocasion?`<p style="color:var(--mute);font-size:14px;margin:12px 0 0">${esc(o.ocasion)}</p>`:""}<p>${esc(o.porque)}</p>${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}<div class="row">${sv?`<button data-del="${esc(o.id)}">Quitar</button>`:`<button data-save="${idx}">Guardar</button>`}</div></div>`}
-function closetText(){return items.map(i=>`${i.id} | ${i.categoria} | ${i.nombre}${i.marca?" ("+i.marca+")":""}${i.material?" | "+i.material:""} | color ${i.color} | formalidad ${i.formalidad} | ${i.temporada||""} | estado ${i.estado||"?"}${i.veredicto==="botar"?" | (marcada para botar)":""}`).join("\n")}
+function closetText(){return items.map(i=>`${i.id} | ${i.categoria} | ${i.nombre}${i.marca?" ("+i.marca+")":""}${i.material?" | "+i.material:""}${i.logo?" | logo "+i.logo:""}${i.calidad?" | calidad "+i.calidad+"/5":""} | color ${i.color} | formalidad ${i.formalidad} | ${i.temporada||""} | estado ${i.estado||"?"}${i.veredicto==="botar"?" | (marcada para botar)":""}`).join("\n")}
 const errTxt=e=>"No se pudo: "+(e?.message||"error");
 
 // ---------- Subir fotos ----------
@@ -229,7 +353,7 @@ $("bGal").addEventListener("click",()=>$("fGal").click());
 ["fCam","fGal"].forEach(i=>$(i).addEventListener("change",e=>{const f=[...e.target.files];e.target.value="";handle(f)}));
 async function shrink(file){const bmp=await createImageBitmap(file);const s=Math.min(1,1000/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error("foto ilegible")),"image/jpeg",.8))}
 const CLASS=`Eres asesor de imagen de un hombre adulto profesional en Chile que quiere vestirse más formal y elegante. Mira la prenda de la foto y devuelve SOLO JSON:
-{"nombre":"nombre corto, ej: Camisa celeste oxford","categoria":"una de: ${CATS.join(", ")}","color":"color principal","material":"material probable","formalidad":1-5 (1 deportivo, 3 casual elegante, 5 terno),"temporada":"verano|invierno|todo el año","estado":"bueno|regular|gastado","veredicto":"mantener|arreglar|botar","motivo":"una frase concreta de por qué","combina":"con qué combinarla para verse elegante"}`;
+{"nombre":"nombre corto, ej: Camisa celeste oxford","categoria":"una de: ${CATS.join(", ")}","color":"color principal","material":"material probable","formalidad":1-5 (1 deportivo, 3 casual elegante, 5 terno),"temporada":"verano|invierno|todo el año","estado":"bueno|regular|gastado","logo":"ninguno|discreto|visible","calidad":1-5 (calidad percibida por tela, costuras y calce visible),"veredicto":"mantener|arreglar|botar","motivo":"una frase concreta de por qué, con criterio de lujo silencioso (logos, brillo sintético, desgaste, calce)","combina":"con qué combinarla para verse elegante y cara sin logos"}`;
 let busy=false;
 async function handle(files){
  if(!files.length||busy)return;busy=true;$("upBar").hidden=false;let ok=0;
@@ -239,7 +363,7 @@ async function handle(files){
    const blob=await shrink(files[k]);let info={},nota="";
    try{info=await ia(CLASS,blob)}catch(e){nota="IA no disponible: "+e.message}
    const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-   await put("prendas",{id,img:blob,creado:Date.now(),nombre:String(info.nombre||"Prenda sin clasificar").slice(0,80),categoria:CATS.includes(info.categoria)?info.categoria:"otro",color:String(info.color||""),material:String(info.material||""),formalidad:Math.max(1,Math.min(5,parseInt(info.formalidad)||3)),temporada:String(info.temporada||""),estado:String(info.estado||""),veredicto:["mantener","arreglar","botar"].includes(info.veredicto)?info.veredicto:"",motivo:String(info.motivo||nota).slice(0,300),combina:String(info.combina||"").slice(0,300)});ok++;
+   await put("prendas",{id,img:blob,creado:Date.now(),nombre:String(info.nombre||"Prenda sin clasificar").slice(0,80),categoria:CATS.includes(info.categoria)?info.categoria:"otro",color:String(info.color||""),material:String(info.material||""),formalidad:Math.max(1,Math.min(5,parseInt(info.formalidad)||3)),temporada:String(info.temporada||""),estado:String(info.estado||""),logo:["ninguno","discreto","visible"].includes(info.logo)?info.logo:"",calidad:parseInt(info.calidad)||0,veredicto:["mantener","arreglar","botar"].includes(info.veredicto)?info.veredicto:"",motivo:String(info.motivo||nota).slice(0,300),combina:String(info.combina||"").slice(0,300)});ok++;
   }catch(e){$("upStatus").textContent=errTxt(e)}
  }
  $("upBar").firstElementChild.style.width="100%";setTimeout(()=>$("upBar").hidden=true,700);
@@ -280,6 +404,7 @@ async function hoy(){
  const p=`Eres el asesor de imagen personal de un hombre adulto profesional en Chile que quiere verse más formal y elegante con la ropa que ya tiene. Elige UN conjunto para hoy.
 Ocasión: ${OCCS[st.hOcc]}. Clima: ${CLIMAS[st.hClima]}.
 ${STYLE_RULES}
+${perfilTxt()}
 ${recent.length?"Evita si puedes estas prendas usadas en los últimos 3 días: "+recent.join(", "):""}
 ${hoyPrev.length?"No repitas estos conjuntos ya propuestos: "+hoyPrev.map(x=>x.join("+")).join(" ; "):""}
 Clóset (id | tipo | nombre | color | formalidad | temporada | estado):
@@ -304,6 +429,7 @@ $("bOut").addEventListener("click",async()=>{
  $("bOut").disabled=true;$("outStatus").textContent="Armando conjuntos…";$("outs").innerHTML="";
  const p=`Eres asesor de imagen masculina. Objetivo: que este hombre se vea más formal y elegante usando SOLO su ropa. Ocasión: ${OCCS[st.lOcc]}.
 ${STYLE_RULES}
+${perfilTxt()}
 Clóset (id | tipo | nombre | color | formalidad | temporada | estado):
 ${closetText()}
 Arma 3 conjuntos distintos (arriba, abajo, zapatos; capa, cinturón o accesorio si suman). Devuelve SOLO JSON: {"conjuntos":[{"titulo":"","ids":["id"],"porque":"2 frases","tip":"un consejo concreto"}],"falta":"qué le falta al clóset para esta ocasión, o vacío"}`;
@@ -321,10 +447,13 @@ function renderAn(r){$("depOut").innerHTML=r?`<div class="card"><b>Diagnóstico.
 $("bDep").addEventListener("click",async()=>{
  if(items.length<5){$("depStatus").textContent="Sube al menos 5 prendas primero.";return}
  $("bDep").disabled=true;$("depStatus").textContent="Revisando todo el clóset…";
- const p=`Eres asesor de imagen masculina, directo y honesto. Este hombre quiere vestirse más formal y elegante y aprovechar lo que tiene. Revisa su clóset completo:
+ const p=`Eres asesor de imagen masculina, directo y honesto. Este hombre quiere proyectar una imagen cara y sofisticada sin marcas visibles ("lujo silencioso") y aprovechar lo que tiene.
+${STYLE_RULES}
+${perfilTxt()}
+Revisa su clóset completo:
 ${closetText()}
-Decide con criterio de conjunto: duplicados innecesarios, prendas gastadas, cosas que no combinan con nada, y qué básicos faltan para un clóset formal-casual versátil.
-Devuelve SOLO JSON: {"resumen":"3 frases","veredictos":[{"id":"","veredicto":"mantener|arreglar|botar","motivo":"una frase"}],"comprar":[{"prenda":"qué comprar, color y corte","porque":"qué conjuntos desbloquea"}]}
+Decide con criterio de conjunto: qué prendas restan (logos grandes, brillo sintético, desgaste, mal calce, colores fuera de la paleta), duplicados innecesarios, qué conviene llevar al sastre y qué básicos faltan para armar las fórmulas base. Para las compras, indica en qué invertir y en qué ahorrar según su presupuesto.
+Devuelve SOLO JSON: {"resumen":"3 frases","veredictos":[{"id":"","veredicto":"mantener|arreglar|botar","motivo":"una frase"}],"comprar":[{"prenda":"qué comprar, color, material y corte","porque":"qué conjuntos desbloquea y si conviene invertir o ahorrar"}]}
 Un veredicto por cada id. Máximo 6 compras, por prioridad.`;
  try{const r=await ia(p);
   for(const v of (r.veredictos||[])){const it=items.find(i=>i.id===v.id);if(it&&["mantener","arreglar","botar"].includes(v.veredicto)){it.veredicto=v.veredicto;it.motivo=String(v.motivo||"").slice(0,300);await put("prendas",it)}}
@@ -332,6 +461,16 @@ Un veredicto por cada id. Máximo 6 compras, por prioridad.`;
  }catch(e){$("depStatus").textContent=errTxt(e)}
  $("bDep").disabled=false;
 });
+
+// ---------- Perfil / Estilo ----------
+const PF=["pfPres","pfCuerpo","pfAlto","pfVida","pfEdad","pfNotas"];
+const TIPS={cuerpo:{"Delgado":"Delgado: usa capas (camisa + sweater + chaqueta), texturas como tweed y punto grueso, y colores claros arriba. Evita lo muy holgado.","Normal / atlético":"Atlético: casi todo te sirve; cuida que el pecho y los brazos no tiren y que el pantalón no sea demasiado angosto.","Robusto o con abdomen":"Robusto: tonos oscuros y lisos, blazer con algo de estructura abotonado, camisa que no tire en los botones, pantalón de tiro medio-alto y cinturón del mismo tono del pantalón. Evita prendas muy ajustadas y polos que marquen."},alto:{"Bajo (menos de 1,70 m)":"Bajo: monocromía o tonos cercanos arriba y abajo, pantalón sin quiebre, chaqueta un poco más corta y zapatos del tono del pantalón.","Alto (más de 1,82 m)":"Alto: puedes cortar con contrastes (chaqueta clara y pantalón oscuro), capas y algo de quiebre en el pantalón."},pres:{"Ajustado: priorizar arreglos y comprar poco":"Presupuesto ajustado: sastre primero, liquidaciones y segunda mano de calidad, y solo zapatos y blazer como inversión.","Medio: invertir en piezas clave":"Presupuesto medio: invierte en zapatos, blazer, abrigo y punto de lana; lo básico, en tiendas buenas pero sin marca.","Alto: comprar calidad en todo":"Presupuesto alto: prioriza confección y calce (hecha a medida o ajustada) por sobre el nombre de la marca."}};
+function drawTips(p){const t=[TIPS.cuerpo[p.pfCuerpo],TIPS.alto[p.pfAlto],TIPS.pres[p.pfPres]].filter(Boolean);$("pfTips").innerHTML=t.length?t.map(x=>`<p>${esc(x)}</p>`).join(""):"<p>Completa tu perfil para ver aquí las recomendaciones según tu cuerpo y presupuesto.</p>"}
+function setPerfil(p){p=p||{};PF.forEach(k=>{if(p[k]!=null)$(k).value=p[k]});
+ PERFIL=[p.pfPres&&"presupuesto "+p.pfPres,p.pfCuerpo&&"contextura "+p.pfCuerpo,p.pfAlto&&"estatura "+p.pfAlto,p.pfVida&&"rutina "+p.pfVida,p.pfEdad&&"edad aprox. "+p.pfEdad,p.pfNotas&&"notas: "+p.pfNotas].filter(Boolean).join("; ");drawTips(p)}
+$("pfSave").addEventListener("click",async()=>{const p={};PF.forEach(k=>p[k]=$(k).value.slice(0,120));await put("kv",p,"perfil");setPerfil(p);$("pfStatus").textContent="Perfil guardado. La IA ya lo usa."});
+get("kv","perfil").then(setPerfil).catch(()=>setPerfil({}));
+$("p-estilo").addEventListener("click",e=>{const a=e.target.closest(".toc a");if(a){e.preventDefault();document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"})}});
 
 // ---------- Respaldo ----------
 $("bExp").addEventListener("click",async()=>{
