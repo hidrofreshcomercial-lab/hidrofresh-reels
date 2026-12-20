@@ -63,7 +63,7 @@ nav button[aria-selected=true]{color:var(--acc);font-weight:600}
 .item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--line)}
 .item div{padding:8px 10px 10px}.item b{display:block;font-weight:600;font-size:14px;line-height:1.3}.item small{color:var(--mute);font-size:12px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:5px}
-.tag.botar{background:#ffe1dc;color:#a3271a}.tag.arreglar{background:#fdf0d4;color:#7a5300}.tag.mantener{background:#dcf1e5;color:#1d5e3c}
+.tag.botar{background:#ffe1dc;color:#a3271a}.tag.arreglar{background:#fdf0d4;color:#7a5300}.tag.mantener{background:#dcf1e5;color:#1d5e3c}.tag.casual{background:#e3e9f5;color:#24407a}
 .empty{color:var(--mute);padding:24px 0;text-align:center}
 .col h3{font-size:24px;margin-bottom:8px}.col h3 span{font:600 14px Inter;color:var(--mute);margin-left:6px}
 .mini{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -272,7 +272,7 @@ dialog::backdrop{background:#0008}
  <div id="dRes" style="font-size:14px;color:var(--mute)"></div>
  <div class="two"><label>Tipo<select id="dCat"></select></label><label>Color<input id="dColor"></label></div>
  <div class="two"><label>Formalidad (1–5)<select id="dF"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
- <label>Veredicto<select id="dVer"><option value="mantener">Mantener</option><option value="arreglar">Arreglar</option><option value="botar">Botar / donar</option></select></label></div>
+ <label>Veredicto<select id="dVer"><option value="mantener">Mantener</option><option value="casual">Solo casual / terreno</option><option value="arreglar">Arreglar</option><option value="botar">Botar / donar</option></select></label></div>
  <label>Por qué<textarea id="dMotivo" rows="2"></textarea></label>
  <div class="row" style="justify-content:space-between"><button type="button" class="danger" id="dDel">Eliminar</button><div class="row" style="margin:0"><button type="button" id="dCancel">Cerrar</button><button class="pri" type="submit">Guardar</button></div></div>
 </form></dialog>
@@ -297,7 +297,13 @@ const STYLE_RULES=`Enfoque obligatorio: "lujo silencioso" (verse caro sin marcas
 - Tela según clima: lino y algodón liviano con calor; lana, tweed y punto con frío; chaqueta encerada o impermeable y botas de cuero con lluvia o terreno.
 - Accesorios mínimos: reloj simple y cinturón liso; nada de cadenas ni pulseras.
 - Fórmulas base: oficina = blazer azul + camisa celeste/blanca + pantalón gris o chino beige + mocasín café; casual elegante = sweater merino o polo de punto + chino + mocasín de gamuza; terreno = chaqueta de campo verde oliva + camisa oxford + chino o jean oscuro + botas chelsea.
-- No uses prendas marcadas para botar, gastadas ni con logo grande si hay alternativa.`;
+- No uses prendas marcadas para botar. Las marcadas "solo casual/terreno" úsalas solo en Casual elegante, Terreno o Fin de semana.`;
+const VEREDICTO=`Cómo decidir el veredicto (sé conservador: botar es el último recurso; reemplazar ropa de talla grande es difícil y caro):
+- "mantener": sirve para looks de oficina, cliente o evento.
+- "casual": está en buen estado pero no es para looks formales (tiene logo, es sintética o deportiva, color fuera de la paleta o estampado grande); se queda para fin de semana, terreno o casa.
+- "arreglar": un sastre, una tintorería o un cambio de botones la deja bien (largo, cintura, mangas, manchas que salen).
+- "botar": SOLO si está rota, manchada sin arreglo, muy gastada (motas, desteñida, cuello o puños deshilachados), deformada, o le queda tan mal que ni un sastre la salva.
+En un clóset normal, botar no debería pasar de 1 de cada 5 prendas.`;
 let PERFIL="",YO="";
 const perfilTxt=()=>{const t=[PERFIL&&"Perfil del dueño: "+PERFIL,YO&&"Su figura y colorido según su foto: "+YO].filter(Boolean).join(". ");return t?t+". Ajusta colores, proporciones y compras a esto.":""};
 const $=i=>document.getElementById(i);
@@ -344,23 +350,23 @@ function drawChips(){chips("hOcc",OCCS,"hOcc");chips("hClima",CLIMAS,"hClima");c
 [["hOcc"],["hClima"],["lOcc"]].forEach(([k])=>$(k).addEventListener("click",e=>{const b=e.target.closest("button");if(b){st[k]=+b.dataset.k;keep();drawChips()}}));
 
 // ---------- Render ----------
-const tagTxt={botar:"Botar / donar",arreglar:"Arreglar",mantener:"Mantener"};
+const tagTxt={botar:"Botar / donar",arreglar:"Arreglar",mantener:"Mantener",casual:"Solo casual"};
 function renderAll(){
  $("sTotal").textContent=items.length;$("sBotar").textContent=items.filter(i=>i.veredicto==="botar").length;
  const present=["todas",...CATS.filter(c=>items.some(i=>i.categoria===c))];if(!present.includes(filter))filter="todas";
  $("filters").innerHTML=present.map(c=>`<button data-f="${esc(c)}" aria-pressed="${c===filter}">${esc(c[0].toUpperCase()+c.slice(1))}${c==="todas"?"":" · "+items.filter(i=>i.categoria===c).length}</button>`).join("");
  const list=items.filter(i=>filter==="todas"||i.categoria===filter);
  $("grid").innerHTML=list.length?list.map(i=>`<button class="item" data-id="${esc(i.id)}"><img loading="lazy" src="${img(i)}" alt=""><div><b>${esc(i.nombre)}</b>${i.marca?`<small>${esc(i.marca)}</small><br>`:""}<small>${esc(i.categoria)} · formalidad ${+i.formalidad||"?"}/5</small>${i.veredicto?`<br><span class="tag ${esc(i.veredicto)}">${tagTxt[i.veredicto]}</span>`:""}</div></button>`).join(""):`<p class="empty">${items.length?"Nada en esta categoría.":"Aún no hay prendas. Empieza por camisas, pantalones y zapatos."}</p>`;
- const g={botar:[],arreglar:[],mantener:[]};items.forEach(i=>g[i.veredicto]?.push(i));
- const head={botar:"Botar / donar",arreglar:"Llevar a arreglar",mantener:"Se queda"};
- $("dep").innerHTML=items.length?["botar","arreglar","mantener"].map(k=>`<div class="card col"><h3>${head[k]}<span>${g[k].length}</span></h3>${g[k].map(i=>`<div class="mini"><img src="${img(i)}" alt=""><div><b>${esc(i.nombre)}</b><small>${esc(i.motivo)}</small></div></div>`).join("")||`<p style="color:var(--mute);margin:0">Nada por ahora.</p>`}</div>`).join(""):"";
+ const g={botar:[],arreglar:[],casual:[],mantener:[]};items.forEach(i=>g[i.veredicto]?.push(i));
+ const head={botar:"Botar / donar",arreglar:"Llevar a arreglar",casual:"Solo casual / terreno",mantener:"Se queda para lo formal"};
+ $("dep").innerHTML=items.length?["mantener","casual","arreglar","botar"].map(k=>`<div class="card col"><h3>${head[k]}<span>${g[k].length}</span></h3>${g[k].map(i=>`<div class="mini"><img src="${img(i)}" alt=""><div><b>${esc(i.nombre)}</b><small>${esc(i.motivo)}</small></div></div>`).join("")||`<p style="color:var(--mute);margin:0">Nada por ahora.</p>`}</div>`).join(""):"";
  $("savedList").innerHTML=saved.length?saved.map(o=>outCard(o,0,true)).join(""):`<p style="color:var(--mute)">Los conjuntos que guardes quedan aquí.</p>`;
 }
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filter=b.dataset.f;renderAll()}});
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".item");if(b)openEdit(b.dataset.id)});
 function pieceFig(id){const i=items.find(x=>x.id===id);return i?`<figure><img src="${img(i)}" alt=""><figcaption>${esc(i.nombre)}</figcaption></figure>`:""}
 function outCard(o,idx,sv){return`<div class="card"><h2>${esc(o.titulo)}</h2>${molde(o.ids)}${o.ocasion?`<p style="color:var(--mute);font-size:14px;margin:12px 0 0">${esc(o.ocasion)}</p>`:""}<p>${esc(o.porque)}</p>${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}<div class="row">${sv?`<button data-del="${esc(o.id)}">Quitar</button>`:`<button data-save="${idx}">Guardar</button>`}</div></div>`}
-function closetText(){return items.map(i=>`${i.id} | ${i.categoria} | ${i.nombre}${i.marca?" ("+i.marca+")":""}${i.material?" | "+i.material:""}${i.logo?" | logo "+i.logo:""}${i.calidad?" | calidad "+i.calidad+"/5":""} | color ${i.color} | formalidad ${i.formalidad} | ${i.temporada||""} | estado ${i.estado||"?"}${i.veredicto==="botar"?" | (marcada para botar)":""}`).join("\n")}
+function closetText(){return items.map(i=>`${i.id} | ${i.categoria} | ${i.nombre}${i.marca?" ("+i.marca+")":""}${i.material?" | "+i.material:""}${i.logo?" | logo "+i.logo:""}${i.calidad?" | calidad "+i.calidad+"/5":""} | color ${i.color} | formalidad ${i.formalidad} | ${i.temporada||""} | estado ${i.estado||"?"}${i.veredicto==="botar"?" | (marcada para botar)":i.veredicto==="casual"?" | (solo casual/terreno)":""}`).join("\n")}
 const errTxt=e=>"No se pudo: "+(e?.message||"error");
 
 // ---------- Subir fotos ----------
@@ -368,8 +374,10 @@ $("bCam").addEventListener("click",()=>$("fCam").click());
 $("bGal").addEventListener("click",()=>$("fGal").click());
 ["fCam","fGal"].forEach(i=>$(i).addEventListener("change",e=>{const f=[...e.target.files];e.target.value="";handle(f)}));
 async function shrink(file){const bmp=await createImageBitmap(file);const s=Math.min(1,1000/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error("foto ilegible")),"image/jpeg",.8))}
-const CLASS=`Eres asesor de imagen de un hombre adulto profesional en Chile que quiere vestirse más formal y elegante. Mira la prenda de la foto y devuelve SOLO JSON:
-{"nombre":"nombre corto, ej: Camisa celeste oxford","categoria":"una de: ${CATS.join(", ")}","color":"color principal","material":"material probable","formalidad":1-5 (1 deportivo, 3 casual elegante, 5 terno),"temporada":"verano|invierno|todo el año","estado":"bueno|regular|gastado","logo":"ninguno|discreto|visible","calidad":1-5 (calidad percibida por tela, costuras y calce visible),"veredicto":"mantener|arreglar|botar","motivo":"una frase concreta de por qué, con criterio de lujo silencioso (logos, brillo sintético, desgaste, calce)","combina":"con qué combinarla para verse elegante y cara sin logos"}`;
+const CLASS=`Eres asesor de imagen de un hombre adulto profesional en Chile que quiere vestirse más formal y elegante. Mira la prenda de la foto.
+${VEREDICTO}
+Devuelve SOLO JSON:
+{"nombre":"nombre corto, ej: Camisa celeste oxford","categoria":"una de: ${CATS.join(", ")}","color":"color principal","material":"material probable","formalidad":1-5 (1 deportivo, 3 casual elegante, 5 terno),"temporada":"verano|invierno|todo el año","estado":"bueno|regular|gastado","logo":"ninguno|discreto|visible","calidad":1-5 (calidad percibida por tela, costuras y calce visible),"veredicto":"mantener|casual|arreglar|botar","motivo":"una frase concreta de por qué, siguiendo las reglas del veredicto","combina":"con qué combinarla para verse elegante y cara sin logos"}`;
 let busy=false;
 async function handle(files){
  if(!files.length||busy)return;busy=true;$("upBar").hidden=false;let ok=0;
@@ -379,7 +387,7 @@ async function handle(files){
    const blob=await shrink(files[k]);let info={},nota="";
    try{info=await ia(CLASS,blob)}catch(e){nota="IA no disponible: "+e.message}
    const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-   await put("prendas",{id,img:blob,creado:Date.now(),nombre:String(info.nombre||"Prenda sin clasificar").slice(0,80),categoria:CATS.includes(info.categoria)?info.categoria:"otro",color:String(info.color||""),material:String(info.material||""),formalidad:Math.max(1,Math.min(5,parseInt(info.formalidad)||3)),temporada:String(info.temporada||""),estado:String(info.estado||""),logo:["ninguno","discreto","visible"].includes(info.logo)?info.logo:"",calidad:parseInt(info.calidad)||0,veredicto:["mantener","arreglar","botar"].includes(info.veredicto)?info.veredicto:"",motivo:String(info.motivo||nota).slice(0,300),combina:String(info.combina||"").slice(0,300)});ok++;
+   await put("prendas",{id,img:blob,creado:Date.now(),nombre:String(info.nombre||"Prenda sin clasificar").slice(0,80),categoria:CATS.includes(info.categoria)?info.categoria:"otro",color:String(info.color||""),material:String(info.material||""),formalidad:Math.max(1,Math.min(5,parseInt(info.formalidad)||3)),temporada:String(info.temporada||""),estado:String(info.estado||""),logo:["ninguno","discreto","visible"].includes(info.logo)?info.logo:"",calidad:parseInt(info.calidad)||0,veredicto:["mantener","casual","arreglar","botar"].includes(info.veredicto)?info.veredicto:"",motivo:String(info.motivo||nota).slice(0,300),combina:String(info.combina||"").slice(0,300)});ok++;
   }catch(e){$("upStatus").textContent=errTxt(e)}
  }
  $("upBar").firstElementChild.style.width="100%";setTimeout(()=>$("upBar").hidden=true,700);
@@ -480,11 +488,12 @@ ${STYLE_RULES}
 ${perfilTxt()}
 Revisa su clóset completo:
 ${closetText()}
-Decide con criterio de conjunto: qué prendas restan (logos grandes, brillo sintético, desgaste, mal calce, colores fuera de la paleta), duplicados innecesarios, qué conviene llevar al sastre y qué básicos faltan para armar las fórmulas base. Para las compras, indica en qué invertir y en qué ahorrar según su presupuesto.
-Devuelve SOLO JSON: {"resumen":"3 frases","veredictos":[{"id":"","veredicto":"mantener|arreglar|botar","motivo":"una frase"}],"comprar":[{"prenda":"qué comprar, color, material y corte","porque":"qué conjuntos desbloquea y si conviene invertir o ahorrar"}]}
+${VEREDICTO}
+Decide con criterio de conjunto: qué prendas sirven para lo formal, cuáles pasan a casual (logos, sintéticos, colores fuera de la paleta), cuáles se arreglan, duplicados realmente innecesarios, qué conviene llevar al sastre y qué básicos faltan para armar las fórmulas base. Para las compras, indica en qué invertir y en qué ahorrar según su presupuesto.
+Devuelve SOLO JSON: {"resumen":"3 frases","veredictos":[{"id":"","veredicto":"mantener|casual|arreglar|botar","motivo":"una frase"}],"comprar":[{"prenda":"qué comprar, color, material y corte","porque":"qué conjuntos desbloquea y si conviene invertir o ahorrar"}]}
 Un veredicto por cada id. Máximo 6 compras, por prioridad.`;
  try{const r=await ia(p);
-  for(const v of (r.veredictos||[])){const it=items.find(i=>i.id===v.id);if(it&&["mantener","arreglar","botar"].includes(v.veredicto)){it.veredicto=v.veredicto;it.motivo=String(v.motivo||"").slice(0,300);await put("prendas",it)}}
+  for(const v of (r.veredictos||[])){const it=items.find(i=>i.id===v.id);if(it&&["mantener","casual","arreglar","botar"].includes(v.veredicto)){it.veredicto=v.veredicto;it.motivo=String(v.motivo||"").slice(0,300);await put("prendas",it)}}
   const an={resumen:String(r.resumen||""),comprar:(r.comprar||[]).slice(0,6)};await put("kv",an,"analisis");renderAn(an);$("depStatus").textContent="";await load();
  }catch(e){$("depStatus").textContent=errTxt(e)}
  $("bDep").disabled=false;
