@@ -142,17 +142,19 @@ dialog::backdrop{background:#0008}
 </style>
 <div class="g">
 <div class="card" style="margin-top:0;background:var(--navy);color:#fff;border-color:var(--navy)">
- <h2>Lujo silencioso</h2>
- <p class="lead">Se ve caro lo que <b>calza perfecto</b>, es de <b>buena tela</b>, está <b>impecable</b> y <b>no grita</b>. Nada de logos: la calidad se nota sola.</p>
+ <h2>Moderno con personalidad</h2>
+ <p class="lead">Base <b>limpia, de buena tela y bien calzada</b> + <b>una pieza que llama la atención</b> (casi siempre tus zapatillas de color). Se ve caro porque es intencional, no porque tenga logos.</p>
 </div>
 <div class="toc" style="padding-top:12px">
- <a href="#e-perfil">Mi perfil</a><a href="#e-claves">Qué se ve caro</a><a href="#e-metodo">Fórmulas</a><a href="#e-esenciales">Esenciales</a><a href="#e-calidad">Calidad</a><a href="#e-referentes">Referentes</a><a href="#e-ahorro">Sin gastar de más</a>
+ <a href="#e-perfil">Mi perfil</a><a href="#e-paletas">Paletas</a><a href="#e-claves">Qué se ve caro</a><a href="#e-metodo">Fórmulas</a><a href="#e-esenciales">Esenciales</a><a href="#e-calidad">Calidad</a><a href="#e-referentes">Referentes</a><a href="#e-ahorro">Sin gastar de más</a>
 </div>
 
 <div class="card" id="e-perfil">
  <h3>Mi perfil</h3>
  <p style="color:var(--mute);font-size:15px">Con esto la IA ajusta conjuntos, colores y compras. Se guarda en tu teléfono.</p>
  <div class="pf">
+  <label>Mi estilo<select id="pfEstilo"><option>Moderno con personalidad</option><option>Clásico lujo silencioso</option></select></label>
+  <label>Calzado<select id="pfCalzado"><option>Solo zapatillas</option><option>Zapatillas y a veces zapatos</option></select></label>
   <label>Presupuesto para ropa<select id="pfPres"><option value="">Sin indicar</option><option>Ajustado: priorizar arreglos y comprar poco</option><option>Medio: invertir en piezas clave</option><option>Alto: comprar calidad en todo</option></select></label>
   <label>Contextura<select id="pfCuerpo"><option value="">Sin indicar</option><option>Delgado</option><option>Normal / atlético</option><option>Robusto o con abdomen</option><option>Grande y alto (tipo oso)</option></select></label>
   <label>Estatura<select id="pfAlto"><option value="">Sin indicar</option><option>Bajo (menos de 1,70 m)</option><option>Medio (1,70 a 1,82 m)</option><option>Alto (más de 1,82 m)</option></select></label>
@@ -173,43 +175,54 @@ dialog::backdrop{background:#0008}
  <div class="f" id="pfTips" style="font-size:15px"></div>
 </div>
 
+<div class="card" id="e-paletas">
+ <h3>Paletas que funcionan</h3>
+ <p>La regla: <b>base neutra + 1 acento</b>. El acento lo ponen tus zapatillas de color (o una chaqueta), y se puede repetir <b>una sola vez</b> en algo chico: calcetín, gorro o el interior de la chaqueta.</p>
+ <p><b>1. Neutro + zapatilla protagonista</b> (la más fácil, para todos los días)</p>
+ <div class="sw"><span><i style="background:#1f2f4d"></i>Azul marino</span><span><i style="background:#f1ece1"></i>Crudo</span><span><i style="background:#9a9da1"></i>Gris</span><span><i style="background:#ff6b2c"></i>+ zapatilla naranja, verde o roja</span></div>
+ <p><b>2. Monocromo azul</b> (se ve muy caro y estiliza un cuerpo grande)</p>
+ <div class="sw"><span><i style="background:#16233d"></i>Azul noche</span><span><i style="background:#2e4a7a"></i>Azul medio</span><span><i style="background:#9fb7d9"></i>Celeste lavado</span><span><i style="background:#1f2f4d"></i>+ tus zapatillas azul oscuro</span></div>
+ <p><b>3. Tierra moderna</b> (para terreno y fin de semana)</p>
+ <div class="sw"><span><i style="background:#5b5e3c"></i>Oliva</span><span><i style="background:#c9b79c"></i>Arena</span><span><i style="background:#6b4a32"></i>Café</span><span><i style="background:#e8a33a"></i>+ acento mostaza o naranja</span></div>
+ <p><b>4. Carbón + neón</b> (la más llamativa, para salir)</p>
+ <div class="sw"><span><i style="background:#2b2d31"></i>Gris carbón</span><span><i style="background:#111"></i>Negro</span><span><i style="background:#e9e9e9"></i>Gris claro</span><span><i style="background:#c6ff00"></i>+ zapatilla verde lima, rosada o azul eléctrico</span></div>
+ <p style="color:var(--mute);font-size:15px">Lo que no funciona: dos colores fuertes que compiten (zapatilla naranja + polera roja + chaqueta verde) o estampados grandes junto a zapatillas de color.</p>
+</div>
+
 <div class="card" id="e-claves">
- <h3>Qué hace que alguien se vea caro</h3>
+ <h3>Qué hace que alguien se vea caro (sin verse anticuado)</h3>
  <ol>
-  <li><b>Calce.</b> Es lo primero que se ve. El hombro del blazer termina donde termina el tuyo; la manga de la camisa asoma 1 cm bajo la chaqueta; el pantalón casi no se quiebra sobre el zapato; nada tira ni sobra. Un sastre que ajuste lo que tienes vale más que una prenda cara mal calzada.</li>
-  <li><b>Materiales.</b> Fibras naturales con textura mate: lana merino, algodón oxford o popelina, piqué, lino, cachemira, gamuza y cuero liso. Evita el brillo del poliéster y las telas delgadas que se transparentan o se arrugan feo.</li>
-  <li><b>Paleta corta y apagada.</b> Pocos colores, tonos suaves y combinaciones tono sobre tono.
-   <div class="sw"><span><i style="background:#1f2f4d"></i>Azul marino</span><span><i style="background:#4a4d52"></i>Gris carbón</span><span><i style="background:#9a9da1"></i>Gris medio</span><span><i style="background:#fff"></i>Blanco</span><span><i style="background:#cfe0f2"></i>Celeste</span><span><i style="background:#eee6d6"></i>Hueso / crema</span><span><i style="background:#c19a6b"></i>Camel</span><span><i style="background:#6b4a32"></i>Café</span><span><i style="background:#5b5e3c"></i>Verde oliva</span></div>
-   Negro puro, colores fluorescentes y estampados grandes restan.</li>
-  <li><b>Proporciones.</b> Líneas limpias: pantalón de tiro medio con caída recta o levemente angosta, chaqueta que apenas cubre el trasero, camisas sin exceso de tela en la cintura. Un mismo tono de pies a cabeza (o arriba y abajo cercanos) alarga y se ve más sofisticado.</li>
-  <li><b>Cero logos.</b> Un logo grande baja el nivel de cualquier look formal. En casual se tolera uno chico, del mismo color de la prenda.</li>
-  <li><b>Accesorios discretos.</b> Un reloj simple de esfera limpia, con correa de cuero o metal. Un cinturón de cuero liso con hebilla simple, del color de los zapatos. Buenos anteojos. Nada de cadenas ni varias pulseras. Los zapatos de cuero lustrados son medio look.</li>
-  <li><b>Cuidado personal.</b> Pelo cortado cada 3–4 semanas, barba definida o afeitado limpio, uñas cortas, crema hidratante y protector solar. La ropa planchada o vaporizada, sin pelusas, y los zapatos lustrados con hormas adentro.</li>
-  <li><b>Postura y forma de llevarla.</b> Hombros atrás y caminar sin apuro. Blazer abotonado de pie (el botón de arriba si tiene 2, nunca el de abajo) y desabotonado al sentarte. Camisa bien metida y manos fuera de los bolsillos.</li>
+  <li><b>Calce.</b> Nada apretado ni gigante. Para tu cuerpo: pantalón de <b>pierna recta o relajada</b> (nunca slim ni pitillo), polera que caiga recta sin marcar, chaqueta que cubra la cintura. Un sastre que ajuste largos vale oro.</li>
+  <li><b>Telas con cuerpo.</b> Poleras de algodón grueso (que no transparenten ni se deformen), polos de punto, sobrecamisas de algodón o lana, denim oscuro. El grosor es lo que hace que una prenda simple se vea cara.</li>
+  <li><b>Logos: pequeños o del mismo color.</b> Tu intuición es correcta: polera lisa, o con un logo chico, o bordado del mismo tono que la polera. Las poleras con logo grande quedan para la casa o el deporte.</li>
+  <li><b>Una pieza protagonista por look.</b> Tus zapatillas de color, una chaqueta llamativa o una sobrecamisa con textura. Solo una; el resto acompaña.</li>
+  <li><b>Zapatillas impecables.</b> Limpias, con cordones blancos o del mismo color, sin suela sucia. Una zapatilla llamativa y limpia se ve de diseñador; sucia, se ve descuidada.</li>
+  <li><b>Capas.</b> Polera + sobrecamisa abierta, o polo de punto + chaqueta corta. Las capas dan intención y ordenan la silueta de un cuerpo grande.</li>
+  <li><b>Accesorios con carácter, pocos.</b> Un buen reloj (puede ser deportivo o de diseño), un gorro o jockey sin logo, buenos anteojos de sol. Nada de cadenas grandes.</li>
+  <li><b>Cuidado personal.</b> Pelo y barba ordenados, ropa sin pelusas ni arrugas, y postura erguida. Eso es lo que más separa "caro" de "descuidado".</li>
  </ol>
 </div>
 
 <div class="card" id="e-metodo">
- <h3>Fórmulas para repetir sin pensar</h3>
- <p>Regla base: <b>3 colores como máximo, 1 textura protagonista</b> (tweed, gamuza o punto) y todo dentro del mismo nivel de formalidad.</p>
- <div class="f"><b>Oficina / cliente:</b> blazer azul marino + camisa celeste o blanca lisa + pantalón gris o chino beige + mocasines o bluchers café + cinturón café.</div>
- <div class="f"><b>Casual elegante:</b> sweater de punto fino (merino) o polo de punto + chino + mocasines de gamuza o zapatillas blancas de cuero lisas, sin logo.</div>
- <div class="f"><b>Terreno con clientes:</b> chaqueta de campo o sobrecamisa verde oliva o azul + camisa oxford + chino resistente o jeans oscuros sin desgaste + botas chelsea o de cuero.</div>
- <div class="f"><b>Evento formal:</b> terno azul marino o gris carbón + camisa blanca + corbata lisa o de textura discreta + zapatos oxford negros o café oscuro.</div>
- <div class="f"><b>Frío:</b> cualquiera de los anteriores + abrigo de lana camel o azul marino hasta medio muslo + bufanda lisa de lana.</div>
+ <h3>Fórmulas con zapatillas</h3>
+ <p>Regla base: <b>pantalón y parte de arriba neutros, la zapatilla manda</b>, y como máximo un color fuerte más que converse con ella.</p>
+ <div class="f"><b>Oficina / cliente:</b> blazer desestructurado o chaqueta tipo bomber azul marino + polo de punto o camisa oxford sin corbata + pantalón recto gris o azul + zapatillas azul oscuro de cuero o gamuza.</div>
+ <div class="f"><b>Reunión que quieres que te recuerden:</b> todo azul marino (sobrecamisa + polera + pantalón) + tus zapatillas de color como único acento.</div>
+ <div class="f"><b>Casual con personalidad:</b> polera gruesa lisa crudo o gris + sobrecamisa oliva abierta + jean oscuro recto + zapatillas de color.</div>
+ <div class="f"><b>Terreno con clientes:</b> chaqueta de trabajo (tipo chore) o cortaviento liso + polera lisa + pantalón recto resistente + zapatillas de trekking o urbanas oscuras.</div>
+ <div class="f"><b>Salir de noche:</b> polera o polo de punto negro o carbón + pantalón negro recto + chaqueta de cuero, gamuza o bomber + zapatillas llamativas.</div>
 </div>
 
 <div class="card" id="e-esenciales">
- <h3>Clóset esencial (unas 25 piezas)</h3>
+ <h3>Clóset esencial moderno (unas 25 piezas)</h3>
  <ul>
-  <li><b>Chaquetas:</b> blazer azul marino; blazer o chaqueta de tweed gris o café; terno azul marino o gris carbón.</li>
-  <li><b>Abrigos:</b> abrigo de lana camel o azul; chaqueta de campo o parka encerada verde oliva; chaleco acolchado delgado.</li>
-  <li><b>Camisas:</b> 3 blancas o celestes (oxford y popelina); 1 de rayas finas; 1 de lino para el verano.</li>
-  <li><b>Punto:</b> sweater merino azul marino, otro gris y otro crema; cárdigan o medio cierre; 2 polos de punto o piqué lisos.</li>
-  <li><b>Pantalones:</b> chino beige y otro azul o verde oliva; pantalón de lana gris; jeans azul oscuro, rectos y sin desgaste.</li>
-  <li><b>Zapatos:</b> mocasines café; bluchers u oxford café oscuro; oxford negros para lo formal; botas chelsea de gamuza o cuero; zapatillas blancas de cuero lisas.</li>
-  <li><b>Accesorios:</b> 2 cinturones de cuero (café y negro); reloj simple; 1 o 2 corbatas lisas o de punto; bufanda de lana; calcetines del color del pantalón.</li>
-  <li><b>Base:</b> poleras lisas blancas, grises y azules de algodón grueso, sin estampado.</li>
+  <li><b>Poleras:</b> 5 a 6 lisas de algodón grueso (blanco roto, gris, azul marino, negro, oliva); logo solo chico o del mismo color.</li>
+  <li><b>Punto:</b> 2 polos de punto (manga corta y larga) y un sweater o cárdigan de punto grueso en azul o crudo.</li>
+  <li><b>Sobrecamisas y camisas:</b> sobrecamisa oliva o arena; camisa oxford blanca y celeste para usar abierta o sin corbata.</li>
+  <li><b>Chaquetas:</b> blazer desestructurado azul marino (sin hombreras rígidas); bomber o Harrington; chaqueta tipo chore o de mezclilla oscura; cortaviento liso para terreno.</li>
+  <li><b>Pantalones:</b> jean oscuro recto; pantalón recto gris; chino o cargo limpio en oliva o arena (bolsillos discretos). Nada slim.</li>
+  <li><b>Zapatillas:</b> tus azul oscuro (las comodines); tus de color (la protagonista); unas blancas o crudas lisas de cuero; unas de trekking urbano para terreno.</li>
+  <li><b>Detalles:</b> gorro y jockey sin logo; calcetines de colores que conversen con las zapatillas; un buen reloj.</li>
  </ul>
 </div>
 
@@ -222,7 +235,7 @@ dialog::backdrop{background:#0008}
   <li><b>Botones:</b> bien cosidos y de nácar, cuerno o madera, no de plástico brillante. Ojales prolijos.</li>
   <li><b>Cuello de camisa:</b> se mantiene firme con o sin corbata y no se dobla bajo la chaqueta.</li>
   <li><b>Blazer:</b> pellizca la tela del pecho; si sientes una tercera capa suelta entre forro y tela, tiene entretela cosida (mejor caída). Prueba que la solapa enrolle suave, no plana.</li>
-  <li><b>Zapatos:</b> cuero de verdad (huele y tiene poro), suela cosida (Goodyear o Blake, se puede cambiar) y forro de cuero.</li>
+  <li><b>Zapatillas:</b> cuero o gamuza de verdad (huele y tiene poro) o tela técnica gruesa; suela cosida o bien pegada sin restos de pegamento; plantilla removible. Las que parecen de plástico brillante se ven baratas aunque sean caras.</li>
   <li><b>Calce en el probador:</b> levanta los brazos, siéntate y agáchate. Si tira en los hombros o se abre en los botones, no es tu talla, aunque te la vendan como "ajustada".</li>
  </ul>
 </div>
@@ -230,25 +243,24 @@ dialog::backdrop{background:#0008}
 <div class="card" id="e-referentes">
  <h3>Referentes para inspirarte</h3>
  <ul>
-  <li><b>Gianni Agnelli:</b> el clásico italiano llevado con naturalidad. Enseña que lo caro se ve relajado, no rígido: buena sastrería llevada sin esfuerzo.</li>
-  <li><b>Brunello Cucinelli</b> (su imagen personal): crema, gris y camel, cachemira y capas suaves. Es el lujo silencioso en estado puro para un hombre maduro.</li>
-  <li><b>Ralph Lauren</b> (su estilo personal): clásico americano. Azul marino, oxford, chinos, tweed y mocasines; muestra cómo repetir siempre las mismas prendas y verse impecable.</li>
-  <li><b>Steve McQueen:</b> casual masculino simple, con chaqueta corta, sweater, chinos y botas. Prueba que pocas prendas bien calzadas bastan.</li>
-  <li><b>Los Roy de la serie "Succession":</b> el ejemplo moderno de "riqueza silenciosa": gorros sin logo, chaquetas de lana simples y neutros. Muestra lo que se nota y lo que no.</li>
-  <li><b>Estilo campo inglés:</b> chaqueta encerada, chaleco acolchado, punto grueso y botas de cuero. Es la referencia para tus visitas a terreno: práctico y aun así fino.</li>
+  <li><b>Aimé Leon Dore (Nueva York):</b> la marca que mejor mezcla lo clásico con zapatillas de color. Mira sus fotos para ver combinaciones de polos de punto, sobrecamisas y zapatillas llamativas.</li>
+  <li><b>A.P.C. (París):</b> minimalismo francés: jeans oscuros, poleras perfectas y nada sobra. Es la base limpia sobre la que brillan tus zapatillas.</li>
+  <li><b>Stone Island y C.P. Company (Italia):</b> ropa técnica con color y textura, muy de "hombre que sabe". Ojo: llevan un parche visible, así que úsalas de inspiración para colores y cortes.</li>
+  <li><b>Jason Momoa:</b> grande, alto y con personalidad; mezcla capas, colores tierra y piezas llamativas sin verse disfrazado.</li>
+  <li><b>Jonah Hill</b> (su estilo de la última década): cuerpo grande vestido con streetwear cuidado, en pantalones amplios, capas y zapatillas protagonistas.</li>
  </ul>
- <p style="color:var(--mute);font-size:15px">Para tomar ideas de combinaciones y colores (no para comprar ahí), mira las fotos de catálogo de Loro Piana, Zegna, Brunello Cucinelli y The Row. Después busca equivalentes sin logo.</p>
+ <p style="color:var(--mute);font-size:15px">Busca en Instagram o Pinterest "Aimé Leon Dore lookbook" o "big and tall streetwear" y guarda los looks que te gusten. La IA de la app usa estas mismas reglas.</p>
 </div>
 
 <div class="card" id="e-ahorro">
  <h3>Verse caro sin gastar de más</h3>
  <ul>
-  <li><b>Costo por uso:</b> un blazer de $200.000 usado 100 veces cuesta $2.000 por uso; uno de $60.000 que no te pones, nada vale.</li>
-  <li><b>Invierte donde se nota:</b> zapatos, blazer, abrigo y cinturón. <b>Ahorra donde no:</b> poleras básicas, ropa de casa y calcetines.</li>
+  <li><b>Costo por uso:</b> una chaqueta de $200.000 usada 100 veces cuesta $2.000 por uso; una de $60.000 que no te pones, nada vale.</li>
+  <li><b>Invierte donde se nota:</b> zapatillas, una buena chaqueta y poleras gruesas. <b>Ahorra donde no:</b> poleras básicas, ropa de casa y calcetines.</li>
   <li><b>Sastre primero:</b> ajustar mangas, largo de pantalón y cintura de la camisa ($5.000–$20.000) cambia más que comprar nuevo.</li>
   <li><b>Compra en liquidación y outlet</b> lo que ya está en tu lista de esenciales, nunca por impulso. La segunda mano de buena marca, en prendas de lana y zapatos de cuero, rinde mucho.</li>
   <li><b>Una sola paleta:</b> como todo combina con todo, necesitas menos prendas.</li>
-  <li><b>Mantención:</b> perchas de madera anchas para las chaquetas; lava menos la lana y ventílala; cepilla los abrigos; usa hormas y lustra los zapatos; usa vaporizador en vez de plancha para el punto.</li>
+  <li><b>Mantención:</b> perchas de madera anchas para las chaquetas; lava menos la lana y ventílala; cepilla los abrigos; usa hormas y limpia las zapatillas; usa vaporizador en vez de plancha para el punto.</li>
   <li><b>Regla 1 entra, 1 sale:</b> cada compra nueva reemplaza algo que la app marcó para botar.</li>
  </ul>
 </div>
@@ -283,21 +295,19 @@ const API="https://mplgrbwehbzmksjzgqsd.supabase.co/functions/v1/closet-ia";
 const CATS=["camisa","polera","polo","sweater","chaqueta","blazer","terno","pantalón","jeans","short","zapatos","zapatillas","cinturón","corbata","accesorio","otro"];
 const OCCS=["Oficina / cliente","Evento formal","Casual elegante","Terreno / obra","Fin de semana"];
 const CLIMAS=["Templado","Calor","Frío","Lluvia"];
-const STYLE_RULES=`Enfoque obligatorio: "lujo silencioso" (verse caro sin marcas visibles ni logos). Criterios:
-- Calce antes que marca: elige las prendas que mejor calzan; si algo queda grande o tira, dilo y sugiere sastre.
-- Materiales naturales y mate (lana merino, algodón oxford/popelina, piqué, lino, cachemira, gamuza, cuero liso) por sobre sintéticos brillantes.
-- Paleta corta y apagada: azul marino, gris carbón y medio, blanco, celeste, hueso/crema, camel, café, verde oliva. Tono sobre tono es lo más elegante. Evita negro puro en casual, colores fluorescentes y estampados grandes.
-- Cero logos visibles en looks de oficina, cliente o evento; en casual, como máximo uno chico y del mismo tono de la prenda.
-- Coherencia de formalidad: todo dentro de ±1 nivel.
-- Máximo 3 colores y 1 textura protagonista (tweed, gamuza o punto).
-- Cinturón del mismo color y tono que los zapatos. Zapatos de cuero o gamuza siempre que la ocasión lo permita; zapatillas solo blancas de cuero lisas.
-- La parte de arriba más clara que el pantalón suele verse más fina.
-- Camisa por dentro con blazer o pantalón de vestir; polo o polera afuera solo en casual.
-- Calcetines del color del pantalón o zapatos.
-- Tela según clima: lino y algodón liviano con calor; lana, tweed y punto con frío; chaqueta encerada o impermeable y botas de cuero con lluvia o terreno.
-- Accesorios mínimos: reloj simple y cinturón liso; nada de cadenas ni pulseras.
-- Fórmulas base: oficina = blazer azul + camisa celeste/blanca + pantalón gris o chino beige + mocasín café; casual elegante = sweater merino o polo de punto + chino + mocasín de gamuza; terreno = chaqueta de campo verde oliva + camisa oxford + chino o jean oscuro + botas chelsea.
-- No uses prendas marcadas para botar. Las marcadas "solo casual/terreno" úsalas solo en Casual elegante, Terreno o Fin de semana.`;
+const STYLE_MODERNO=`Estilo del dueño: "moderno con personalidad" (elevado, no anticuado; nada de look de los años 50). Criterios:
+- Calzado: zapatillas siempre (no propongas zapatos de vestir). Sus zapatillas de color son la pieza protagonista; las azul oscuro son las comodines.
+- Base limpia y neutra (azul marino, crudo, gris, carbón, oliva, arena) + 1 acento de color, normalmente las zapatillas. El acento puede repetirse una sola vez en algo chico (calcetín, gorro, interior de chaqueta). Nunca dos colores fuertes compitiendo.
+- Monocromo (todo azul, todo carbón) con zapatilla de color es una fórmula estrella.
+- Calce para cuerpo grande: pantalón de pierna recta o relajada (nunca slim), poleras que caigan rectas, capas que ordenan la silueta (polera + sobrecamisa abierta, polo de punto + chaqueta corta).
+- Telas con cuerpo: algodón grueso, punto, denim oscuro, gamuza; evita telas delgadas que marquen o brillen.
+- Logos: lisa, logo chico o del mismo color de la prenda. Las poleras con logo grande solo para casa o deporte.
+- Para oficina o clientes: blazer desestructurado o bomber + polo de punto o camisa abierta + pantalón recto + zapatillas oscuras y limpias.
+- Una sola pieza protagonista por look; estampados grandes no junto a zapatillas de color.
+- Tela según clima: lino y algodón liviano con calor; punto, lana y capas con frío; cortaviento o chaqueta técnica lisa con lluvia o terreno.
+- No uses prendas marcadas para botar. Las marcadas "solo casual/terreno" úsalas solo en Casual, Terreno o Fin de semana.`;
+const STYLE_CLASICO=`Enfoque: "lujo silencioso" clásico. Calce perfecto, materiales naturales y mate, paleta apagada (azul marino, gris, blanco, celeste, crema, camel, café, oliva), cero logos visibles en looks formales, cinturón del color de los zapatos, máximo 3 colores, blazer + camisa + pantalón de vestir + zapatos de cuero para oficina. No uses prendas marcadas para botar; las "solo casual/terreno" solo en casual o terreno.`;
+let STYLE_RULES=STYLE_MODERNO;
 const VEREDICTO=`Cómo decidir el veredicto (sé conservador: botar es el último recurso; reemplazar ropa de talla grande es difícil y caro):
 - "mantener": sirve para looks de oficina, cliente o evento.
 - "casual": está en buen estado pero no es para looks formales (tiene logo, es sintética o deportiva, color fuera de la paleta o estampado grande); se queda para fin de semana, terreno o casa.
@@ -483,7 +493,7 @@ function renderAn(r){$("depOut").innerHTML=r?`<div class="card"><b>Diagnóstico.
 $("bDep").addEventListener("click",async()=>{
  if(items.length<5){$("depStatus").textContent="Sube al menos 5 prendas primero.";return}
  $("bDep").disabled=true;$("depStatus").textContent="Revisando todo el clóset…";
- const p=`Eres asesor de imagen masculina, directo y honesto. Este hombre quiere proyectar una imagen cara y sofisticada sin marcas visibles ("lujo silencioso") y aprovechar lo que tiene.
+ const p=`Eres asesor de imagen masculina, directo y honesto. Este hombre quiere proyectar una imagen cara y sofisticada sin logos grandes, con el estilo descrito abajo, y aprovechar lo que tiene.
 ${STYLE_RULES}
 ${perfilTxt()}
 Revisa su clóset completo:
@@ -500,11 +510,11 @@ Un veredicto por cada id. Máximo 6 compras, por prioridad.`;
 });
 
 // ---------- Perfil / Estilo ----------
-const PF=["pfPres","pfCuerpo","pfAlto","pfVida","pfEdad","pfNotas"];
-const TIPS={cuerpo:{"Delgado":"Delgado: usa capas (camisa + sweater + chaqueta), texturas como tweed y punto grueso, y colores claros arriba. Evita lo muy holgado.","Normal / atlético":"Atlético: casi todo te sirve; cuida que el pecho y los brazos no tiren y que el pantalón no sea demasiado angosto.","Grande y alto (tipo oso)":"Grande y alto: la meta es verse imponente y ordenado, con una línea vertical limpia y el hombro un poco más ancho que la cintura. Blazer con hombro estructurado (sin exagerar), de 1 o 2 botones, solapa media-ancha, recto y con dos aberturas atrás; siempre abotonado de pie. Camisas de tela con cuerpo (oxford, twill) y cuello de puntas medias o button-down; nada de cuello chico. Pantalón de tiro medio-alto en tu cintura real, no bajo el abdomen, con algo de holgura en el muslo y caída recta; para eventos, tirantes en vez de cinturón. Colores oscuros y tono sobre tono, sin cortar el cuerpo en dos con contrastes fuertes en la cintura; rayas finas verticales sí, estampados chicos no. Punto fino o medio con cuello en V, no sweaters gruesos y voluminosos. Zapatos con presencia (bluchers, mocasines robustos, botas chelsea), reloj de 40 a 44 mm y cinturón de 3,5 cm: en un cuerpo grande, lo fino y chico se pierde. Con tu talla casi nada calza de percha: el sastre o la ropa hecha a medida es donde más rinde tu plata.","Robusto o con abdomen":"Robusto: tonos oscuros y lisos, blazer con algo de estructura abotonado, camisa que no tire en los botones, pantalón de tiro medio-alto y cinturón del mismo tono del pantalón. Evita prendas muy ajustadas y polos que marquen."},alto:{"Bajo (menos de 1,70 m)":"Bajo: monocromía o tonos cercanos arriba y abajo, pantalón sin quiebre, chaqueta un poco más corta y zapatos del tono del pantalón.","Alto (más de 1,82 m)":"Alto: puedes cortar con contrastes (chaqueta clara y pantalón oscuro), capas y algo de quiebre en el pantalón."},pres:{"Ajustado: priorizar arreglos y comprar poco":"Presupuesto ajustado: sastre primero, liquidaciones y segunda mano de calidad, y solo zapatos y blazer como inversión.","Medio: invertir en piezas clave":"Presupuesto medio: invierte en zapatos, blazer, abrigo y punto de lana; lo básico, en tiendas buenas pero sin marca.","Alto: comprar calidad en todo":"Presupuesto alto: prioriza confección y calce (hecha a medida o ajustada) por sobre el nombre de la marca."}};
+const PF=["pfEstilo","pfCalzado","pfPres","pfCuerpo","pfAlto","pfVida","pfEdad","pfNotas"];
+const TIPS={cuerpo:{"Delgado":"Delgado: usa capas (camisa + sweater + chaqueta), texturas como tweed y punto grueso, y colores claros arriba. Evita lo muy holgado.","Normal / atlético":"Atlético: casi todo te sirve; cuida que el pecho y los brazos no tiren y que el pantalón no sea demasiado angosto.","Grande y alto (tipo oso)":"Grande y alto: la meta es verse imponente y ordenado, con una línea vertical limpia y el hombro un poco más ancho que la cintura. Chaquetas que cubran la cintura: blazer desestructurado, bomber o sobrecamisa, abiertos sobre una polera o polo de punto. Camisas de tela con cuerpo (oxford, twill) y cuello de puntas medias o button-down; nada de cuello chico. Pantalón de pierna recta o relajada, de tiro medio-alto en tu cintura real (no bajo el abdomen), nunca slim. Colores oscuros y tono sobre tono, sin cortar el cuerpo en dos con contrastes fuertes en la cintura; rayas finas verticales sí, estampados chicos no. Punto fino o medio con cuello en V, no sweaters gruesos y voluminosos. Zapatillas con presencia (suela con algo de cuerpo, no planas y finas tipo lona delgada), reloj de 40 a 44 mm: en un cuerpo grande, lo fino y chico se pierde. Con tu talla casi nada calza de percha: el sastre o la ropa hecha a medida es donde más rinde tu plata.","Robusto o con abdomen":"Robusto: tonos oscuros y lisos, blazer con algo de estructura abotonado, camisa que no tire en los botones, pantalón de tiro medio-alto y cinturón del mismo tono del pantalón. Evita prendas muy ajustadas y polos que marquen."},alto:{"Bajo (menos de 1,70 m)":"Bajo: monocromía o tonos cercanos arriba y abajo, pantalón sin quiebre, chaqueta un poco más corta y zapatos del tono del pantalón.","Alto (más de 1,82 m)":"Alto: puedes cortar con contrastes (chaqueta clara y pantalón oscuro), capas y algo de quiebre en el pantalón."},pres:{"Ajustado: priorizar arreglos y comprar poco":"Presupuesto ajustado: sastre primero, liquidaciones y segunda mano de calidad, y solo zapatos y blazer como inversión.","Medio: invertir en piezas clave":"Presupuesto medio: invierte en zapatos, blazer, abrigo y punto de lana; lo básico, en tiendas buenas pero sin marca.","Alto: comprar calidad en todo":"Presupuesto alto: prioriza confección y calce (hecha a medida o ajustada) por sobre el nombre de la marca."}};
 function drawTips(p){const oso=p.pfCuerpo==="Grande y alto (tipo oso)";const t=[TIPS.cuerpo[p.pfCuerpo],oso?"":TIPS.alto[p.pfAlto],TIPS.pres[p.pfPres]].filter(Boolean);$("pfTips").innerHTML=t.length?t.map(x=>`<p>${esc(x)}</p>`).join(""):"<p>Completa tu perfil para ver aquí las recomendaciones según tu cuerpo y presupuesto.</p>"}
-function setPerfil(p){p=p||{};PF.forEach(k=>{if(p[k]!=null)$(k).value=p[k]});
- PERFIL=[p.pfPres&&"presupuesto "+p.pfPres,p.pfCuerpo&&"contextura "+p.pfCuerpo,p.pfAlto&&"estatura "+p.pfAlto,p.pfVida&&"rutina "+p.pfVida,p.pfEdad&&"edad aprox. "+p.pfEdad,p.pfNotas&&"notas: "+p.pfNotas].filter(Boolean).join("; ");drawTips(p)}
+function setPerfil(p){p=p||{};PF.forEach(k=>{if(p[k]!=null&&p[k]!=="")$(k).value=p[k]});STYLE_RULES=$("pfEstilo").value.startsWith("Clásico")?STYLE_CLASICO:STYLE_MODERNO;
+ PERFIL=[p.pfCalzado&&"calzado: "+p.pfCalzado,p.pfPres&&"presupuesto "+p.pfPres,p.pfCuerpo&&"contextura "+p.pfCuerpo,p.pfAlto&&"estatura "+p.pfAlto,p.pfVida&&"rutina "+p.pfVida,p.pfEdad&&"edad aprox. "+p.pfEdad,p.pfNotas&&"notas: "+p.pfNotas].filter(Boolean).join("; ");drawTips(p)}
 $("pfSave").addEventListener("click",async()=>{const p={};PF.forEach(k=>p[k]=$(k).value.slice(0,120));await put("kv",p,"perfil");setPerfil(p);$("pfStatus").textContent="Perfil guardado. La IA ya lo usa."});
 get("kv","perfil").then(setPerfil).catch(()=>setPerfil({}));
 $("p-estilo").addEventListener("click",e=>{const a=e.target.closest(".toc a");if(a){e.preventDefault();document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"})}});
@@ -521,9 +531,9 @@ $("yoGal").addEventListener("click",()=>$("yoFGal").click());
 ["yoFCam","yoFGal"].forEach(i=>$(i).addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  $("yoStatus").textContent="Analizando tu figura…";
  try{const blob=await shrink(f);await put("kv",blob,"fotoYo");yoURL=URL.createObjectURL(blob);$("yoImg").src=yoURL;$("yoImg").hidden=false;$("yoDel").hidden=false;
-  const p=`Eres asesor de imagen masculina con enfoque "lujo silencioso". Mira esta foto de cuerpo entero del dueño del clóset. ${perfilTxt()}
+  const p=`Eres asesor de imagen masculina. ${STYLE_RULES}\nMira esta foto de cuerpo entero del dueño del clóset. ${perfilTxt()}
 Describe con respeto y sin juicios sobre el peso, solo pensando en vestir mejor: proporciones (hombros, torso, cintura, piernas, cuello), tono de piel, color de pelo y barba, y cómo le queda la ropa que lleva puesta.
-Devuelve SOLO JSON: {"resumen":"2 o 3 frases con lo esencial de su figura y su colorido, para usar al recomendar ropa","favorece":["4 a 6 recomendaciones concretas de corte, largo y proporción"],"evitar":["3 o 4 cosas que no le favorecen"],"colores":["4 a 6 colores de la paleta lujo silencioso que mejor le quedan, con el porqué"]}`;
+Devuelve SOLO JSON: {"resumen":"2 o 3 frases con lo esencial de su figura y su colorido, para usar al recomendar ropa","favorece":["4 a 6 recomendaciones concretas de corte, largo y proporción"],"evitar":["3 o 4 cosas que no le favorecen"],"colores":["4 a 6 colores que mejor le quedan dentro de su estilo, con el porqué"]}`;
   const a=await ia(p,blob);
   const an={resumen:String(a.resumen||""),favorece:(a.favorece||[]).map(String).slice(0,6),evitar:(a.evitar||[]).map(String).slice(0,4),colores:(a.colores||[]).map(String).slice(0,6)};
   await put("kv",an,"analisisYo");drawYo(an);$("yoStatus").textContent="Listo. La IA ya usa esto en tus conjuntos y compras.";
