@@ -143,7 +143,7 @@ dialog::backdrop{background:#0008}
 <div class="g">
 <div class="card" style="margin-top:0;background:var(--navy);color:#fff;border-color:var(--navy)">
  <h2>Moderno con personalidad</h2>
- <p class="lead">Base <b>limpia, de buena tela y bien calzada</b> + <b>una pieza que llama la atención</b> (casi siempre tus zapatillas de color). Se ve caro porque es intencional, no porque tenga logos.</p>
+ <p class="lead">Con <b>tu</b> ropa: una pieza protagonista (polera gráfica o zapatillas de color), <b>un color que se repite</b> en otra pieza, y el resto acompaña. Se ve con estilo porque se nota pensado.</p>
 </div>
 <div class="toc" style="padding-top:12px">
  <a href="#e-perfil">Mi perfil</a><a href="#e-paletas">Paletas</a><a href="#e-claves">Qué se ve caro</a><a href="#e-metodo">Fórmulas</a><a href="#e-esenciales">Esenciales</a><a href="#e-calidad">Calidad</a><a href="#e-referentes">Referentes</a><a href="#e-ahorro">Sin gastar de más</a>
@@ -194,7 +194,7 @@ dialog::backdrop{background:#0008}
  <ol>
   <li><b>Calce.</b> Nada apretado ni gigante. Para tu cuerpo: pantalón de <b>pierna recta o relajada</b> (nunca slim ni pitillo), polera que caiga recta sin marcar, chaqueta que cubra la cintura. Un sastre que ajuste largos vale oro.</li>
   <li><b>Telas con cuerpo.</b> Poleras de algodón grueso (que no transparenten ni se deformen), polos de punto, sobrecamisas de algodón o lana, denim oscuro. El grosor es lo que hace que una prenda simple se vea cara.</li>
-  <li><b>Logos: pequeños o del mismo color.</b> Tu intuición es correcta: polera lisa, o con un logo chico, o bordado del mismo tono que la polera. Las poleras con logo grande quedan para la casa o el deporte.</li>
+  <li><b>Las poleras con logo o gráfica son protagonistas.</b> El truco: repite uno de los colores del logo en otra pieza (zapatillas, jockey o chaqueta) y deja el resto neutro. Así se ve pensado y no al azar. Para clientes, tápala a medias con una sobrecamisa o chaqueta abierta.</li>
   <li><b>Una pieza protagonista por look.</b> Tus zapatillas de color, una chaqueta llamativa o una sobrecamisa con textura. Solo una; el resto acompaña.</li>
   <li><b>Zapatillas impecables.</b> Limpias, con cordones blancos o del mismo color, sin suela sucia. Una zapatilla llamativa y limpia se ve de diseñador; sucia, se ve descuidada.</li>
   <li><b>Capas.</b> Polera + sobrecamisa abierta, o polo de punto + chaqueta corta. Las capas dan intención y ordenan la silueta de un cuerpo grande.</li>
@@ -295,25 +295,25 @@ const API="https://mplgrbwehbzmksjzgqsd.supabase.co/functions/v1/closet-ia";
 const CATS=["camisa","polera","polo","sweater","chaqueta","blazer","terno","pantalón","jeans","short","zapatos","zapatillas","cinturón","corbata","accesorio","otro"];
 const OCCS=["Oficina / cliente","Evento formal","Casual elegante","Terreno / obra","Fin de semana"];
 const CLIMAS=["Templado","Calor","Frío","Lluvia"];
-const STYLE_MODERNO=`Estilo del dueño: "moderno con personalidad" (elevado, no anticuado; nada de look de los años 50). Criterios:
-- Calzado: zapatillas siempre (no propongas zapatos de vestir). Sus zapatillas de color son la pieza protagonista; las azul oscuro son las comodines.
-- Base limpia y neutra (azul marino, crudo, gris, carbón, oliva, arena) + 1 acento de color, normalmente las zapatillas. El acento puede repetirse una sola vez en algo chico (calcetín, gorro, interior de chaqueta). Nunca dos colores fuertes compitiendo.
-- Monocromo (todo azul, todo carbón) con zapatilla de color es una fórmula estrella.
-- Calce para cuerpo grande: pantalón de pierna recta o relajada (nunca slim), poleras que caigan rectas, capas que ordenan la silueta (polera + sobrecamisa abierta, polo de punto + chaqueta corta).
-- Telas con cuerpo: algodón grueso, punto, denim oscuro, gamuza; evita telas delgadas que marquen o brillen.
-- Logos: lisa, logo chico o del mismo color de la prenda. Las poleras con logo grande solo para casa o deporte.
-- Para oficina o clientes: blazer desestructurado o bomber + polo de punto o camisa abierta + pantalón recto + zapatillas oscuras y limpias.
-- Una sola pieza protagonista por look; estampados grandes no junto a zapatillas de color.
-- Tela según clima: lino y algodón liviano con calor; punto, lana y capas con frío; cortaviento o chaqueta técnica lisa con lluvia o terreno.
-- No uses prendas marcadas para botar. Las marcadas "solo casual/terreno" úsalas solo en Casual, Terreno o Fin de semana.`;
+const STYLE_MODERNO=`OBJETIVO: sacar el mejor resultado posible con la ropa que el dueño YA TIENE, con estilo casual con personalidad (no look de matrimonio ni de oficina antigua). No le digas que compre nada para armar el look de hoy.
+Cómo armar:
+- Toda prenda sirve si se combina bien. Las poleras con logo o gráfica grande SON válidas y muchas veces son la mejor protagonista del look: arma el conjunto alrededor de ellas.
+- Tira los colores desde la protagonista: si la polera tiene un logo rojo y blanco, repite uno de esos colores en otra pieza (zapatillas, jockey, chaqueta) y el resto neutro. Eso hace que el look se vea pensado.
+- Una o dos piezas fuertes que conversen entre sí (polera gráfica + zapatillas de color que repiten un tono del logo) sí; tres piezas fuertes que no comparten ningún color, no.
+- Combinaciones de color que funcionan: repetir un tono, tonos vecinos (azul + verde, naranja + café), complementarios bien dosificados (azul marino + naranja), y neutros para descansar la vista.
+- Calzado: zapatillas siempre; sus zapatillas de colores chillones son valiosas, úsalas como protagonista o haz que conversen con la polera.
+- Capas para un cuerpo grande: polera + sobrecamisa o chaqueta abierta, polerón con chaqueta, ordenan la silueta y dan estilo.
+- Calce: pantalón recto o relajado (no slim); si algo le queda apretado, prefiere otra prenda.
+- Ocasión: en oficina o con clientes baja un poco el volumen (gráfica más chica o cubierta por una chaqueta), en casual y fin de semana el volumen puede ir alto.
+- No uses prendas marcadas para botar.`;
 const STYLE_CLASICO=`Enfoque: "lujo silencioso" clásico. Calce perfecto, materiales naturales y mate, paleta apagada (azul marino, gris, blanco, celeste, crema, camel, café, oliva), cero logos visibles en looks formales, cinturón del color de los zapatos, máximo 3 colores, blazer + camisa + pantalón de vestir + zapatos de cuero para oficina. No uses prendas marcadas para botar; las "solo casual/terreno" solo en casual o terreno.`;
 let STYLE_RULES=STYLE_MODERNO;
-const VEREDICTO=`Cómo decidir el veredicto (sé conservador: botar es el último recurso; reemplazar ropa de talla grande es difícil y caro):
-- "mantener": sirve para looks de oficina, cliente o evento.
-- "casual": está en buen estado pero no es para looks formales (tiene logo, es sintética o deportiva, color fuera de la paleta o estampado grande); se queda para fin de semana, terreno o casa.
-- "arreglar": un sastre, una tintorería o un cambio de botones la deja bien (largo, cintura, mangas, manchas que salen).
-- "botar": SOLO si está rota, manchada sin arreglo, muy gastada (motas, desteñida, cuello o puños deshilachados), deformada, o le queda tan mal que ni un sastre la salva.
-En un clóset normal, botar no debería pasar de 1 de cada 5 prendas.`;
+const VEREDICTO=`Cómo decidir el veredicto (sé conservador: la meta es aprovechar lo que tiene, no vaciar el clóset):
+- "mantener": está en buen estado y se puede combinar. Las poleras con logo, gráfica o colores fuertes SE MANTIENEN: son piezas protagonistas.
+- "casual": solo si es ropa de casa, pijama o deporte técnico (ej: short de fútbol, polera de gimnasio gastada), que no sirve para salir.
+- "arreglar": un sastre, una tintorería o un cambio de botones la deja bien.
+- "botar": SOLO si está rota, manchada sin arreglo, muy gastada, deformada o no le queda en absoluto.
+Normalmente botar es menos de 1 de cada 10 prendas.`;
 let PERFIL="",YO="";
 const perfilTxt=()=>{const t=[PERFIL&&"Perfil del dueño: "+PERFIL,YO&&"Su figura y colorido según su foto: "+YO].filter(Boolean).join(". ");return t?t+". Ajusta colores, proporciones y compras a esto.":""};
 const $=i=>document.getElementById(i);
@@ -493,15 +493,15 @@ function renderAn(r){$("depOut").innerHTML=r?`<div class="card"><b>Diagnóstico.
 $("bDep").addEventListener("click",async()=>{
  if(items.length<5){$("depStatus").textContent="Sube al menos 5 prendas primero.";return}
  $("bDep").disabled=true;$("depStatus").textContent="Revisando todo el clóset…";
- const p=`Eres asesor de imagen masculina, directo y honesto. Este hombre quiere proyectar una imagen cara y sofisticada sin logos grandes, con el estilo descrito abajo, y aprovechar lo que tiene.
+ const p=`Eres asesor de imagen masculina, directo y honesto. Este hombre quiere verse con estilo y personalidad aprovechando al máximo lo que ya tiene.
 ${STYLE_RULES}
 ${perfilTxt()}
 Revisa su clóset completo:
 ${closetText()}
 ${VEREDICTO}
-Decide con criterio de conjunto: qué prendas sirven para lo formal, cuáles pasan a casual (logos, sintéticos, colores fuera de la paleta), cuáles se arreglan, duplicados realmente innecesarios, qué conviene llevar al sastre y qué básicos faltan para armar las fórmulas base. Para las compras, indica en qué invertir y en qué ahorrar según su presupuesto.
+Decide con criterio de conjunto: qué prendas son protagonistas (gráficas, colores, zapatillas llamativas), cuáles son base, cuáles se arreglan, qué conviene llevar al sastre. Para las compras: solo piezas puente que desbloqueen MÁS combinaciones con lo que ya tiene (ej: una sobrecamisa de un color que combine con varias de sus poleras gráficas, o un pantalón que haga funcionar sus zapatillas de color). Nada de "básicos negros y blancos" genéricos.
 Devuelve SOLO JSON: {"resumen":"3 frases","veredictos":[{"id":"","veredicto":"mantener|casual|arreglar|botar","motivo":"una frase"}],"comprar":[{"prenda":"qué comprar, color, material y corte","porque":"qué conjuntos desbloquea y si conviene invertir o ahorrar"}]}
-Un veredicto por cada id. Máximo 6 compras, por prioridad.`;
+Un veredicto por cada id. Máximo 3 compras, por prioridad, y di con qué prendas suyas se combina cada una.`;
  try{const r=await ia(p);
   for(const v of (r.veredictos||[])){const it=items.find(i=>i.id===v.id);if(it&&["mantener","casual","arreglar","botar"].includes(v.veredicto)){it.veredicto=v.veredicto;it.motivo=String(v.motivo||"").slice(0,300);await put("prendas",it)}}
   const an={resumen:String(r.resumen||""),comprar:(r.comprar||[]).slice(0,6)};await put("kv",an,"analisis");renderAn(an);$("depStatus").textContent="";await load();
