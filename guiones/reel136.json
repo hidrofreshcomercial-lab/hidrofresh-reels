@@ -1,0 +1,51 @@
+{
+ "nombre": "reel136",
+ "gancho": "¿Te llegó una notificación?",
+ "segmentos": [
+  {
+   "texto": "Te llega una notificación por el estado de tu planta de tratamiento.",
+   "foto": 548,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Y una multa sale mucho más cara que una mantención a tiempo.",
+   "foto": 551,
+   "fotos": [
+    550
+   ]
+  },
+  {
+   "texto": "Lo primero es revisar soplador, bombas y que los parámetros estén al día.",
+   "foto": 554,
+   "fotos": [
+    1
+   ]
+  },
+  {
+   "texto": "Con la planta ordenada, la próxima fiscalización pasa tranquila.",
+   "foto": 36,
+   "fotos": [
+    37
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar tu planta y dejarla en norma.",
+   "foto": 103,
+   "fotos": [
+    104
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2f.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel136k",
+ "rev": 1,
+ "molde": "historia"
+}

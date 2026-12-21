@@ -1,0 +1,51 @@
+{
+ "nombre": "reel138",
+ "gancho": "¿Tu planta no da abasto?",
+ "segmentos": [
+  {
+   "texto": "Si en temporada alta llega más gente a tu fundo, tu planta recibe más de lo que puede tratar.",
+   "foto": 524,
+   "fotos": [
+    525
+   ]
+  },
+  {
+   "texto": "Sin aire suficiente, el agua sale mal tratada y empieza el olor.",
+   "foto": 554,
+   "fotos": [
+    551
+   ]
+  },
+  {
+   "texto": "Muchas veces basta con ajustar sopladores, bombas y mantención.",
+   "foto": 2,
+   "fotos": [
+    22
+   ]
+  },
+  {
+   "texto": "Así tu temporada parte y termina sin fallas ni reclamos.",
+   "foto": 523,
+   "fotos": [
+    38
+   ]
+  },
+  {
+   "texto": "Te ayudamos a dejar tu planta lista para la temporada.",
+   "foto": 102,
+   "fotos": [
+    100
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2b.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel138k",
+ "rev": 1,
+ "molde": "advertencia"
+}

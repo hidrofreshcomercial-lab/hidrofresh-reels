@@ -1,0 +1,58 @@
+{
+ "nombre": "reel141",
+ "gancho": "¿Tu colegio está listo?",
+ "segmentos": [
+  {
+   "texto": "Tres cosas para que el sistema sanitario de tu colegio no falle en el año escolar.",
+   "foto": 530,
+   "fotos": [
+    520
+   ]
+  },
+  {
+   "texto": "Uno: una planta de tratamiento con mantención al día.",
+   "foto": 36,
+   "fotos": [
+    123
+   ]
+  },
+  {
+   "texto": "Dos: un dosificador de cloro limpio y funcionando.",
+   "foto": 179,
+   "fotos": [
+    181
+   ]
+  },
+  {
+   "texto": "Tres: tabletas de cloro de calidad, siempre con stock.",
+   "foto": 561,
+   "fotos": [
+    510
+   ]
+  },
+  {
+   "texto": "Así las clases siguen y la comunidad está tranquila.",
+   "foto": 519,
+   "fotos": [
+    530
+   ]
+  },
+  {
+   "texto": "Te ayudamos con la mantención, el dosificador y las tabletas.",
+   "foto": 102,
+   "fotos": [
+    561
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2e.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel141k",
+ "rev": 1,
+ "molde": "lista"
+}

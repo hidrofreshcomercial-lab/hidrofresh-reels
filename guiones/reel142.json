@@ -1,0 +1,51 @@
+{
+ "nombre": "reel142",
+ "gancho": "¿Tu agua sale turbia?",
+ "segmentos": [
+  {
+   "texto": "¿El agua tratada de tu planta sale así, turbia y con sólidos?",
+   "foto": 108,
+   "fotos": [
+    109
+   ]
+  },
+  {
+   "texto": "Muchas veces faltan bacterias activas que limpien la materia orgánica.",
+   "foto": 551,
+   "fotos": [
+    203
+   ]
+  },
+  {
+   "texto": "Se revisa la aireación y se refuerza la planta con bacterias, como HFX-200.",
+   "foto": 205,
+   "fotos": [
+    560
+   ]
+  },
+  {
+   "texto": "Con la biología recuperada, el agua sale más clara y sin olor.",
+   "foto": 527,
+   "fotos": [
+    526
+   ]
+  },
+  {
+   "texto": "Te ayudamos con el diagnóstico y las bacterias que tu planta necesita.",
+   "foto": 100,
+   "fotos": [
+    133
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2f.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel142k",
+ "rev": 1,
+ "molde": "antes / después"
+}

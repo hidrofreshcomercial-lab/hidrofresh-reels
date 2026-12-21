@@ -1,0 +1,58 @@
+{
+ "nombre": "reel139",
+ "gancho": "¿Qué sale por tu descarga?",
+ "segmentos": [
+  {
+   "texto": "¿Sabes qué sale realmente por la descarga de tu planta?",
+   "foto": 107,
+   "fotos": [
+    108
+   ]
+  },
+  {
+   "texto": "Una descarga fuera de norma puede terminar en un sumario sanitario.",
+   "foto": 549,
+   "fotos": [
+    550
+   ]
+  },
+  {
+   "texto": "Las fallas suelen estar escondidas en la aireación o en la desinfección.",
+   "foto": 203,
+   "fotos": [
+    204
+   ]
+  },
+  {
+   "texto": "Detectarlas antes de una inspección evita paralizaciones y gastos.",
+   "foto": 235,
+   "fotos": [
+    105
+   ]
+  },
+  {
+   "texto": "Así tu servicio sigue funcionando y tu comunidad está tranquila.",
+   "foto": 526,
+   "fotos": [
+    527
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar tu sistema antes de que llegue la inspección.",
+   "foto": 104,
+   "fotos": [
+    106
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2c.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel139k",
+ "rev": 1,
+ "molde": "descubrimiento"
+}

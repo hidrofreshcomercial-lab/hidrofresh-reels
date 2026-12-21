@@ -1,0 +1,51 @@
+{
+ "nombre": "reel140",
+ "gancho": "¿Huele cuando llegan visitas?",
+ "segmentos": [
+  {
+   "texto": "¿Tu planta empieza a oler justo cuando llegan más huéspedes?",
+   "foto": 522,
+   "fotos": [
+    545
+   ]
+  },
+  {
+   "texto": "Más gente significa más carga, y las bacterias de tu planta no alcanzan.",
+   "foto": 551,
+   "fotos": [
+    109
+   ]
+  },
+  {
+   "texto": "Hay que revisar el aire y reforzar la planta con bacterias activas.",
+   "foto": 205,
+   "fotos": [
+    560
+   ]
+  },
+  {
+   "texto": "Con la biología sana, el olor baja y tus visitas disfrutan tranquilas.",
+   "foto": 528,
+   "fotos": [
+    522
+   ]
+  },
+  {
+   "texto": "Te ayudamos a estabilizar tu planta sin detener tu operación.",
+   "foto": 100,
+   "fotos": [
+    101
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel140k",
+ "rev": 1,
+ "molde": "pregunta directa"
+}

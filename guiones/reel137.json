@@ -1,0 +1,51 @@
+{
+ "nombre": "reel137",
+ "gancho": "¿Loteo sin alcantarillado?",
+ "segmentos": [
+  {
+   "texto": "Nadie te advierte esto cuando proyectas un loteo sin alcantarillado.",
+   "foto": 240,
+   "fotos": [
+    242
+   ]
+  },
+  {
+   "texto": "Sin una planta aprobada, la recepción final de tus casas se puede atrasar.",
+   "foto": 27,
+   "fotos": [
+    26
+   ]
+  },
+  {
+   "texto": "Lo seguro es definir la planta y sus permisos desde la ingeniería.",
+   "foto": 11,
+   "fotos": [
+    14
+   ]
+  },
+  {
+   "texto": "Así llegas a la recepción con lo sanitario resuelto y entregas a tiempo.",
+   "foto": 33,
+   "fotos": [
+    37
+   ]
+  },
+  {
+   "texto": "Te ayudamos a proyectar e instalar la planta de tu obra.",
+   "foto": 15,
+   "fotos": [
+    16
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel137k",
+ "rev": 1,
+ "molde": "costo oculto"
+}
