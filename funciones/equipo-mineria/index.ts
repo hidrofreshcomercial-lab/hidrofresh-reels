@@ -453,7 +453,13 @@ async function turno(sb: any) {
   const { data: listas } = await sb.from("eq_cuentas").select("id").eq("estado", "mensajes listos");
   for (const l of listas ?? []) {
     const { count } = await sb.from("eq_mensajes").select("id", { count: "exact", head: true }).eq("cuenta_id", l.id).in("estado", ["borrador", "aprobado"]);
-    if (!count) await sb.from("eq_cuentas").update({ estado: "contactada" }).eq("id", l.id);
+    if (count) continue;
+    // v2.7: si quedan contactos de la empresa a los que aún no se escribe, vuelve al Vendedor (otro día: 1 empresa por día)
+    const { data: cta } = await sb.from("eq_cuentas").select("mapa").eq("id", l.id).single();
+    const { data: ya } = await sb.from("eq_mensajes").select("para").eq("cuenta_id", l.id).not("para", "is", null);
+    const escritos = new Set((ya ?? []).map((x: any) => String(x.para).toLowerCase().trim()));
+    const faltan = (cta?.mapa?.contactos ?? []).some((x: any) => x?.email && !escritos.has(String(x.email).toLowerCase().trim()));
+    await sb.from("eq_cuentas").update({ estado: faltan ? "con contactos" : "contactada" }).eq("id", l.id);
   }
   const invHoy = (hechos ?? []).filter((x: any) => x.agente === "Investigador").length;
   const { data: porCorreo } = await sb.from("eq_cuentas").select("id,mapa").eq("estado", "investigada").order("prioridad", { ascending: false }).limit(20);
