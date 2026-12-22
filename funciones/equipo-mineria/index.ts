@@ -167,6 +167,9 @@ async function contactos(sb: any, id: number) {
 const FIRMA = "Miguel Fuenzalida\nHidro Fresh · +56 9 7850 8983 · hidrofresh.cl";
 const BAJA = "Si prefiere no recibir más correos, respóndame «no» y no le volveré a escribir.";
 function conFirma(t: string) { let x = String(t ?? "").trimEnd(); if (!/hidrofresh\.cl/i.test(x)) x += "\n\nSaludos cordiales,\n" + FIRMA; if (!/no le volveré a escribir/i.test(x)) x += "\n\n" + BAJA; return x; }
+function esRebote(t: string) {
+  return /address not found|delivery (status notification|incomplete|has failed)|message (blocked|not delivered)|undeliverable|mail delivery (failed|subsystem)|mailer-daemon|postmaster|no se (pudo|ha podido) entregar|\b55\d[ -]5\.\d\.\d|\b5\.[0-7]\.\d+\b|\b45\d[ -]4\.\d\.\d/i.test(t);
+}
 function clienteHeroe(t: string) {
   const cuerpo = String(t ?? "").replace(/^\s*(estimad[oa]s?|hola|buen(os|as) (días|tardes))[^\n:]*:?\s*/i, "");
   const ini = cuerpo.slice(0, 160).toLowerCase();
@@ -200,7 +203,12 @@ async function vender(sb: any, id: number) {
   const C = ((c.mapa ?? {}).contactos ?? []).filter((x: any) => x?.email && !/hidrofresh/i.test(x.email));
   const { data: yaEnv } = await sb.from("eq_mensajes").select("para").eq("cuenta_id", id).in("estado", ["enviado", "aprobado", "borrador", "archivado"]);
   const yaPara = new Set((yaEnv ?? []).map((x: any) => String(x.para ?? "").toLowerCase()));
-  const disp = C.filter((x: any) => !yaPara.has(x.email.toLowerCase()) || (prev ?? []).some((m: any) => m.respuesta));
+  // v2.6: fuera los correos que rebotaron o que el verificador marcó como inexistentes
+  const mails = C.map((x: any) => String(x.email).toLowerCase().trim());
+  const { data: malosV } = mails.length ? await sb.from("correos_verificados").select("email").in("email", mails).in("estado", ["invalid", "disabled", "disposable", "spamtrap"]) : { data: [] };
+  const malosSet = new Set((malosV ?? []).map((x: any) => x.email));
+  const respondio = (prev ?? []).some((m: any) => m.respuesta && !esRebote(String(m.respuesta)));
+  const disp = C.filter((x: any) => !malosSet.has(x.email.toLowerCase().trim()) && (!yaPara.has(x.email.toLowerCase()) || respondio));
   if (!disp.length) { await sb.from("eq_cuentas").update({ estado: C.length ? "contactada" : "sin correo" }).eq("id", id); await log(sb, "Vendedor", id, `${c.empresa}: sin correos nuevos para escribir`, "", C.length ? "Ya se escribió a todos sus contactos" : "Falta un correo: la cuenta queda para el Buscador de correos / Director"); return { ok: true, mensajes: 0 }; }
   const r = await ia(`Eres el VENDEDOR del equipo de ${HF}\nEscribes como Miguel: directo, cordial, chileno profesional, breve (correo máx. 120 palabras; WhatsApp/LinkedIn máx. 60). ORDEN OBLIGATORIO del cuerpo (después del saludo "Estimados…:" o "Hola <nombre>:"): 1) SU problema o situación concreta (la sanción, el proyecto, el campamento, el riesgo que corre), 2) cómo se resuelve, 3) recién ahí "Soy Miguel Fuenzalida, de Hidro Fresh: le(s) ayudamos a …" (una sola frase sobre nosotros), 4) una pregunta concreta. Escríbelo como prosa natural en párrafos cortos, SIN numerar los pasos. El problema debe salir SOLO de hechos del mapa (sanción, proyecto, campamento, licitación) citados tal cual; jamás inventes fallas o síntomas que no estén en el mapa. NUNCA abras presentándote ni a la empresa ("les escribo de Hidro Fresh", "soy Miguel de Hidro Fresh", "en Hidro Fresh diseñamos…"). Como paso pequeño propones: videollamada de 15-20 min, o que envíen antecedentes (fotos de la planta, caudal o número de personas, último informe de monitoreo DS 90) para darles una primera opinión técnica, o una visita técnica con informe A COSTO ACOTADO. PROHIBIDO ofrecer nada "sin costo", "gratis" o "gratuito": Miguel está en Santiago y las faenas quedan lejos. Nunca prometas cosas que no estén en el mapa.`,
     `${ctx}\n\nCUENTA: ${c.empresa} (${c.sector})\nMAPA: ${JSON.stringify(c.mapa ?? {}).slice(0, 7000)}\nNOTAS DE MIGUEL SOBRE ESTA CUENTA (respuestas recibidas, contexto): ${c.notas ?? "(ninguna)"}\nMENSAJES ANTERIORES A ESTA CUENTA: ${JSON.stringify(prev ?? [])}\nMENSAJES QUE MIGUEL DESCARTÓ (aprende qué no le gusta): ${JSON.stringify(descartes ?? []).slice(0, 1500)}\n\nCONTACTOS CON CORREO (usa SOLO estos, campo "para" = el correo exacto): ${JSON.stringify(disp)}\n\nRedacta CORREOS (nada de LinkedIn ni formularios) para 1 a 3 de esos contactos, priorizando tipo "verificado", luego "probable", luego "general" (a un correo general dirígete al área: "Estimados, equipo de abastecimiento/medio ambiente"). Si ya hubo respuesta, redacta la contestación. Termina el texto con la firma "Miguel Fuenzalida\nHidro Fresh · +56 9 7850 8983 · hidrofresh.cl" y una línea final: "Si prefiere no recibir más correos, respóndame «no» y no le volveré a escribir." Devuelve {"mensajes":[{"persona":"","cargo":"","para":"<correo exacto de la lista>","asunto":"","texto":"","por_que":"<por qué este correo a esta persona>"}],"leccion":"<si aprendiste algo de los descartes o respuestas, una lección corta; si no, vacío>"}`, "redaccion", 2500);
@@ -209,7 +217,8 @@ async function vender(sb: any, id: number) {
   if ((r.r.mensajes ?? []).length && !M.length) await log(sb, "Vendedor", id, "Borradores rechazados por ofrecer algo gratis", "", "Se reintenta en el próximo turno");
   if (M.length) await sb.from("eq_mensajes").insert(M.map((x: any) => { const k: any = okPara.get(String(x.para).toLowerCase().trim()); return { cuenta_id: id, persona: x.persona || k.nombre || null, cargo: x.cargo || k.cargo || null, canal: "correo", para: k.email, tipo_contacto: k.tipo, asunto: x.asunto || `Hidro Fresh · ${c.empresa}`, texto: conFirma(x.texto), por_que: x.por_que || null }; }));
   if (r.r.leccion) await sb.from("eq_memoria").insert({ leccion: String(r.r.leccion).slice(0, 400), fuente: "Vendedor" });
-  await sb.from("eq_cuentas").update({ estado: M.length ? "mensajes listos" : c.estado, actualizado_en: new Date().toISOString() }).eq("id", id);
+  // v2.6: si no salió ningún correo, la cuenta pasa a "pausada" (antes quedaba igual y el turno la volvía a tomar cada 10 min, sin avanzar a otras)
+  await sb.from("eq_cuentas").update({ estado: M.length ? "mensajes listos" : "pausada", actualizado_en: new Date().toISOString() }).eq("id", id);
   await log(sb, "Vendedor", id, `Redactó ${M.length} mensaje(s) para ${c.empresa}`, M.map((x: any) => `→ ${x.persona || x.canal}: ${x.por_que}`).join("\n"), r.r.leccion ? "Lección: " + r.r.leccion : "", r.motor);
   return { ok: true, mensajes: M.length };
 }
@@ -270,9 +279,17 @@ async function gmail(sb: any, b: any) {
       if (it.enviado) { u.estado = "enviado"; u.enviado_en = new Date().toISOString(); u.error = null; }
       if (it.borrado) u.estado = "descartado";
       if (it.error) u.error = String(it.error).slice(0, 300);
-      if (it.respuesta) { u.respuesta = String(it.respuesta).slice(0, 2000); u.respondio_en = new Date().toISOString(); u.estado = "enviado"; }
+      // v2.6 (22-12): un aviso de rebote (correo inexistente o bloqueado) NO es una respuesta: se anota como error,
+      // el correo queda marcado "invalid" para no volver a usarlo y la cuenta no se reabre ni se avisa a Miguel.
+      const rebote = it.respuesta && esRebote(String(it.respuesta));
+      if (rebote) {
+        u.error = "Rebotó: " + String(it.respuesta).replace(/\s+/g, " ").slice(0, 250);
+        const { data: mm } = await sb.from("eq_mensajes").select("para").eq("id", it.id).single();
+        const temporal = /delivery incomplete|temporary|will retry|\b45\d[ -]4\.\d\.\d/i.test(String(it.respuesta));
+        if (mm?.para && !temporal) await sb.from("correos_verificados").upsert({ email: String(mm.para).toLowerCase().trim(), estado: "invalid", verificado_en: new Date().toISOString() }, { onConflict: "email" });
+      } else if (it.respuesta) { u.respuesta = String(it.respuesta).slice(0, 2000); u.respondio_en = new Date().toISOString(); u.estado = "enviado"; }
       if (Object.keys(u).length) await sb.from("eq_mensajes").update(u).eq("id", it.id);
-      if (it.respuesta) { const { data: m } = await sb.from("eq_mensajes").select("cuenta_id,persona").eq("id", it.id).single(); if (m) { await sb.from("eq_cuentas").update({ estado: "investigada" }).eq("id", m.cuenta_id); await log(sb, "Vendedor", m.cuenta_id, `¡Respuesta de ${m.persona ?? "la cuenta"}!`, String(it.respuesta).slice(0, 1500), "Preparo la contestación en el próximo turno"); try { await sb.rpc("wa_notificar", { p: { topic: "hidrofresh-wa-92t4l9df", title: "⛏️ Respondieron al Equipo Minería", message: `${m.persona ?? ""}: ${String(it.respuesta).slice(0, 200)}`, priority: 4 } }); } catch (_) { /* */ } } }
+      if (it.respuesta && !rebote) { const { data: m } = await sb.from("eq_mensajes").select("cuenta_id,persona").eq("id", it.id).single(); if (m) { await sb.from("eq_cuentas").update({ estado: "investigada" }).eq("id", m.cuenta_id); await log(sb, "Vendedor", m.cuenta_id, `¡Respuesta de ${m.persona ?? "la cuenta"}!`, String(it.respuesta).slice(0, 1500), "Preparo la contestación en el próximo turno"); try { await sb.rpc("wa_notificar", { p: { topic: "hidrofresh-wa-92t4l9df", title: "⛏️ Respondieron al Equipo Minería", message: `${m.persona ?? ""}: ${String(it.respuesta).slice(0, 200)}`, priority: 4 } }); } catch (_) { /* */ } } }
     }
     return { ok: true };
   }
@@ -341,6 +358,12 @@ async function turno(sb: any) {
     if (!(p?.[0] && /Director/.test(p[0].autor) && Date.now() - +new Date(p[0].creado_en) < 3 * 864e5)) return { tarea: "estratega", ...(await estratega(sb)) };
   }
   if (!hizo("Licitaciones")) return { tarea: "licitaciones", ...(await licitaciones(sb)) };
+  // v2.6: cuentas en "mensajes listos" cuyos borradores ya se enviaron o descartaron vuelven a "contactada"
+  const { data: listas } = await sb.from("eq_cuentas").select("id").eq("estado", "mensajes listos");
+  for (const l of listas ?? []) {
+    const { count } = await sb.from("eq_mensajes").select("id", { count: "exact", head: true }).eq("cuenta_id", l.id).in("estado", ["borrador", "aprobado"]);
+    if (!count) await sb.from("eq_cuentas").update({ estado: "contactada" }).eq("id", l.id);
+  }
   const invHoy = (hechos ?? []).filter((x: any) => x.agente === "Investigador").length;
   const { data: porCorreo } = await sb.from("eq_cuentas").select("id,mapa").eq("estado", "investigada").order("prioridad", { ascending: false }).limit(20);
   const sinBuscar = (porCorreo ?? []).find((x: any) => !x.mapa?.contactos);
