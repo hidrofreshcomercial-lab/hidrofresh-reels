@@ -110,7 +110,10 @@ async function investigar(sb: any, id: number) {
 // Solo correos que aparecen escritos en páginas o documentos públicos (verificados en el texto), correos generales de la empresa
 // (contacto@, proveedores@, compras@…) y, si en la web aparece el formato de correo de la empresa, el correo probable de cada persona.
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
-const GENERICOS = /^(contacto|contact|proveedores?|compras|abastecimiento|adquisiciones|suministros|info|informaciones|medioambiente|sustentabilidad|operaciones|servicios|licitaciones|comercial|recepcion|oficina|chile|cl)\b/i;
+const GENERICOS = /^(contacto|contact|proveedores?|compras|abastecimiento|adquisiciones|suministros|info|informaciones|medioambiente|medio\.?ambiente|sustentabilidad|operaciones|servicios|licitaciones|comercial|ventas|sales\w*|cotizaciones?|mantencion|mantenimiento|recepcion|oficina|chile|cl)\b/i;
+const NO_SIRVE = /trabaja|empleo|rrhh|seleccion|reclutamiento|postula|careers|jobs|prensa|press|inversionistas|investor|noreply|no-reply|denuncia|etica|compliance/i;
+// v2.7: patrones de correo más usados en Chile, en orden de probabilidad (se verifican con Reoon antes de usarlos)
+const PATRONES = ["n.a", "ia", "na", "i.a"];
 const sinTilde = (x: string) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function patronDe(local: string, nombre: string): string | null {
   const w = sinTilde(nombre).replace(/[^a-z ]/g, " ").split(/\s+/).filter((x) => x.length > 1);
@@ -144,6 +147,7 @@ async function contactos(sb: any, id: number) {
   const hits = dom ? [...(await Promise.all(Q.map((q) => buscar(q, undefined, 6)))).flat(), ...(await Promise.all(QD.map(([q, d]) => buscar(q, d, 5)))).flat()] : [];
   const todos = new Map<string, string>();
   for (const h of [...hd, ...hits]) for (const e of h.texto.match(EMAIL_RE) ?? []) { const m = e.toLowerCase().replace(/\.$/, ""); if (!todos.has(m)) todos.set(m, h.url); }
+  for (const e of JSON.stringify(mapa).match(EMAIL_RE) ?? []) { const m = e.toLowerCase(); if (!todos.has(m)) todos.set(m, "investigación de la cuenta"); }
   const delDom = [...todos.keys()].filter((e) => dom && (e.endsWith("@" + dom) || e.endsWith("." + dom)) && !/noreply|no-reply|hidrofresh|example|\.png|\.jpg/.test(e));
   const out: any[] = []; const usados = new Set<string>(); let patron: string | null = null;
   // personas con su correo escrito en alguna fuente
@@ -156,10 +160,22 @@ async function contactos(sb: any, id: number) {
   if (!patron) for (const e of delDom) { const h = [...hd, ...hits].find((x) => x.texto.toLowerCase().includes(e)); const ctx = h ? h.texto.slice(Math.max(0, h.texto.toLowerCase().indexOf(e) - 120), h.texto.toLowerCase().indexOf(e)) : ""; const nm = ctx.match(/([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)[^A-Za-z]*$/); if (nm) { patron = patronDe(e.split("@")[0], nm[1] + " " + nm[2]); if (patron) break; } }
   if (patron) for (const p of personas) { if (out.some((x) => x.nombre === p.nombre)) continue; const e = aplicarPatron(patron, p.nombre, dom); if (e && !usados.has(e)) { usados.add(e); out.push({ nombre: p.nombre, cargo: p.cargo ?? null, email: e, tipo: "probable", fuente: `formato de correo de ${dom} visto en la web` }); } }
   // correos generales útiles (proveedores, compras, contacto, medio ambiente)
-  for (const e of delDom) if (!usados.has(e) && GENERICOS.test(e.split("@")[0]) && !/canada|norway|norge|usa|\.us|uk|scotland|ireland|faroe|iceland|japan|vietnam|europe/.test(e.split("@")[0])) { usados.add(e); out.push({ nombre: null, cargo: "Correo general: " + e.split("@")[0], email: e, tipo: "general", fuente: todos.get(e) }); }
+  for (const e of delDom) if (!usados.has(e) && !NO_SIRVE.test(e.split("@")[0]) && GENERICOS.test(e.split("@")[0]) && !/canada|norway|norge|usa|\.us|uk|scotland|ireland|faroe|iceland|japan|vietnam|europe/.test(e.split("@")[0])) { usados.add(e); out.push({ nombre: null, cargo: "Correo general: " + e.split("@")[0], email: e, tipo: "general", fuente: todos.get(e) }); }
   mapa.contactos = out.slice(0, 8); mapa.dominio_correo = dom || null;
-  await sb.from("eq_cuentas").update({ mapa, estado: out.length ? "con contactos" : "sin correo", actualizado_en: new Date().toISOString() }).eq("id", id);
-  await log(sb, "Buscador de correos", id, `${c.empresa}: ${out.length} correo(s)`, `Dominio: ${dom || "no encontrado"} · ${delDom.length} correos de la empresa vistos en ${hits.length + hd.length} páginas${patron ? " · formato " + patron : ""}`, out.map((x) => `${x.tipo}: ${x.nombre ?? x.cargo} <${x.email}>`).join("\n") || "Sin correos públicos: la cuenta queda para el Director (o usar Apollo)");
+  // v2.7 (22-12, Miguel: "si no encuentras el correo, búscalo de otra manera"): con nombre y dominio se arman los correos
+  // posibles de cada persona (nombre.apellido@, napellido@…) y el verificador (Reoon) prueba si el buzón existe.
+  // Solo personas de la propia empresa (no de contratistas con otro dominio) y máx. 3 personas × 4 formatos.
+  const sinPersonal = !out.some((x) => x.tipo === "verificado" || x.tipo === "probable");
+  const ajenas = /veolia|almar|salfa|sodexo|aramark|compass|newrest|contratista/i;
+  const candidatos: any[] = [];
+  if (sinPersonal && dom && !mapa.candidatos_probados) {
+    const deLaEmpresa = personas.filter((p) => !(ajenas.test(String(p.cargo ?? "")) && !ajenas.test(c.empresa))).slice(0, 3);
+    for (const p of deLaEmpresa) for (const k of PATRONES) { const e = aplicarPatron(k, p.nombre, dom); if (e && !usados.has(e)) { usados.add(e); candidatos.push({ nombre: p.nombre, cargo: p.cargo ?? null, email: e, patron: k }); } }
+  }
+  if (candidatos.length) { mapa.candidatos = candidatos; mapa.candidatos_desde = new Date().toISOString(); } else mapa.candidatos_probados = true; // nada que probar: no se vuelve a intentar hasta una nueva investigación
+  const nuevoEstado = candidatos.length ? "verificando" : (out.length ? "con contactos" : "sin correo");
+  await sb.from("eq_cuentas").update({ mapa, estado: nuevoEstado, actualizado_en: new Date().toISOString() }).eq("id", id);
+  await log(sb, "Buscador de correos", id, `${c.empresa}: ${out.length} correo(s)`, `Dominio: ${dom || "no encontrado"} · ${delDom.length} correos de la empresa vistos en ${hits.length + hd.length} páginas${patron ? " · formato " + patron : ""}`, (out.map((x) => `${x.tipo}: ${x.nombre ?? x.cargo} <${x.email}>`).join("\n") || "Sin correos públicos") + (candidatos.length ? `\nVerificando ${candidatos.length} correos posibles de ${new Set(candidatos.map((x) => x.nombre)).size} persona(s) con Reoon` : ""));
   return { ok: true, empresa: c.empresa, correos: out.length };
 }
 
@@ -192,6 +208,79 @@ async function reescribir(sb: any, id: number) {
     }
   }
   return { ok: false, id, error: "no logró una versión que cumpla la regla" };
+}
+
+// ---------- v2.7 VERIFICACIÓN DE CORREOS POSIBLES (Reoon la hace en segundo plano: verificar_correos_pendientes) ----------
+const BUZON_OK = ["safe", "role_account"];
+const BUZON_MALO = ["invalid", "disabled", "disposable", "spamtrap"];
+async function resolverVerificacion(sb: any, id: number) {
+  const { data: c } = await sb.from("eq_cuentas").select("*").eq("id", id).single();
+  const mapa = c.mapa ?? {}; const cand: any[] = mapa.candidatos ?? [];
+  const { data: ver } = cand.length ? await sb.from("correos_verificados").select("email,estado").in("email", cand.map((x) => x.email)) : { data: [] };
+  const est = new Map((ver ?? []).map((v: any) => [v.email, v.estado]));
+  const vencido = Date.now() - +new Date(mapa.candidatos_desde ?? 0) > 4 * 864e5;
+  const hallados: any[] = []; let pendientes = 0;
+  for (const nombre of [...new Set(cand.map((x) => x.nombre))]) {
+    const suyos = cand.filter((x) => x.nombre === nombre);
+    const ok = suyos.find((x) => BUZON_OK.includes(est.get(x.email)));
+    if (ok) { hallados.push({ nombre, cargo: ok.cargo, email: ok.email, tipo: "verificado", fuente: `formato ${ok.patron} confirmado con Reoon` }); continue; }
+    const cc = suyos.find((x) => est.get(x.email) === "catch_all");
+    if (cc) { const p = suyos[0]; hallados.push({ nombre, cargo: p.cargo, email: p.email, tipo: "probable", fuente: "el servidor acepta todo (catch-all): formato más común" }); continue; }
+    if (suyos.every((x) => BUZON_MALO.includes(est.get(x.email)))) continue;
+    if (!vencido) pendientes++;
+  }
+  if (pendientes) return { ok: true, empresa: c.empresa, esperando: pendientes };
+  mapa.contactos = [...(mapa.contactos ?? []), ...hallados].slice(0, 8); mapa.candidatos_probados = true;
+  const estado = mapa.contactos.length ? "con contactos" : "sin correo";
+  await sb.from("eq_cuentas").update({ mapa, estado, actualizado_en: new Date().toISOString() }).eq("id", id);
+  await log(sb, "Buscador de correos", id, `${c.empresa}: ${hallados.length} correo(s) encontrados probando formatos`, hallados.map((x) => `${x.tipo}: ${x.nombre} <${x.email}> (${x.fuente})`).join("\n") || `Ninguno de los ${cand.length} formatos existe`, hallados.length ? "Pasa al Vendedor" : "Sin correo: queda para LinkedIn (Miguel) y registro de proveedores");
+  return { ok: true, empresa: c.empresa, hallados: hallados.length };
+}
+
+// ---------- v2.7 LINKEDIN: si no hay forma de llegar por correo, deja el mensaje listo para que Miguel lo pegue ----------
+// (no se entra a LinkedIn ni se lee nada de ahí: solo se usan los perfiles que aparecieron en búsquedas públicas)
+async function prepararLinkedin(sb: any, id: number) {
+  const { data: c } = await sb.from("eq_cuentas").select("*").eq("id", id).single();
+  const mapa = c.mapa ?? {};
+  const P = (mapa.personas ?? []).filter((p: any) => /linkedin\.com\/in\//i.test(String(p.fuente ?? "") + " " + String(p.como_contactar ?? ""))).slice(0, 2);
+  mapa.linkedin_listo = true;
+  if (!P.length) { await sb.from("eq_cuentas").update({ mapa }).eq("id", id); return { ok: true, empresa: c.empresa, linkedin: 0 }; }
+  const ctx = await contexto(sb);
+  const r = await ia(`Eres el VENDEDOR de ${HF}\nEscribes notas de invitación de LinkedIn como Miguel: máx. 280 caracteres cada una, cordial y directa. ORDEN: 1) su situación concreta (sacada SOLO del mapa: la planta, el campamento, la fiscalización, el proyecto), 2) en una frase cómo ayudamos ("le ayudo a…"), 3) pregunta breve. Nunca abrir presentándose. PROHIBIDO ofrecer algo gratis o sin costo.`,
+    `${ctx}\n\nCUENTA: ${c.empresa}\nMAPA: ${JSON.stringify(mapa).slice(0, 6000)}\nPERSONAS: ${JSON.stringify(P)}\n\nDevuelve {"notas":[{"nombre":"","texto":""}]}`, "redaccion", 1200);
+  const N = (r.r.notas ?? []).filter((x: any) => x?.texto && !/gratis|sin costo|gratuit/i.test(x.texto)).slice(0, 2);
+  const filas = N.map((x: any) => { const p = P.find((y: any) => y.nombre === x.nombre) ?? P[0]; const url = (String(p.fuente ?? "") + " " + String(p.como_contactar ?? "")).match(/https?:\/\/[^\s)]*linkedin\.com\/in\/[^\s)]+/i)?.[0] ?? p.fuente;
+    return { cuenta_id: id, persona: p.nombre, cargo: p.cargo ?? null, canal: "linkedin", para: url, asunto: `LinkedIn · ${c.empresa}`, texto: String(x.texto).slice(0, 300), estado: "para_miguel", por_que: "Sin correo público ni verificable: contacto por LinkedIn (lo envía Miguel a mano)" }; });
+  if (filas.length) await sb.from("eq_mensajes").insert(filas);
+  await sb.from("eq_cuentas").update({ mapa, estado: filas.length ? "linkedin" : c.estado, actualizado_en: new Date().toISOString() }).eq("id", id);
+  await log(sb, "Vendedor", id, `${c.empresa}: ${filas.length} nota(s) de LinkedIn listas para Miguel`, filas.map((f: any) => `→ ${f.persona}: ${f.para}`).join("\n"), mapa.canal_proveedores ? "Además: registrarse como proveedor — " + String(mapa.canal_proveedores).slice(0, 200) : "", r.motor);
+  return { ok: true, empresa: c.empresa, linkedin: filas.length };
+}
+
+// ---------- v2.7 REPORTE DIARIO a la pizarra (lo leen el coordinador y el ingeniero) + aviso a Miguel solo con lo que necesita su mano ----------
+async function reporteDiario(sb: any, dia: string) {
+  const desde = new Date(Date.parse(dia + "T03:00:00Z") - 864e5).toISOString();
+  const [{ data: cu }, { data: bi }, { count: env }, { data: lk }] = await Promise.all([
+    sb.from("eq_cuentas").select("estado"),
+    sb.from("eq_bitacora").select("agente,accion").gte("creado_en", desde).lt("creado_en", dia + "T03:00:00Z"),
+    sb.from("eq_mensajes").select("id", { count: "exact", head: true }).in("estado", ["enviado", "archivado"]).gte("enviado_en", desde).lt("enviado_en", dia + "T03:00:00Z"),
+    sb.from("eq_mensajes").select("id,persona,cargo,para,texto,cuenta_id").eq("estado", "para_miguel").eq("canal", "linkedin").order("id").limit(3),
+  ]);
+  const porEstado: Record<string, number> = {}; for (const x of cu ?? []) porEstado[x.estado] = (porEstado[x.estado] ?? 0) + 1;
+  const acciones: Record<string, number> = {}; for (const x of bi ?? []) acciones[x.agente] = (acciones[x.agente] ?? 0) + 1;
+  const txt = `Equipo Minería ${dia}: ayer ${env ?? 0} correo(s) enviados; actividad ${JSON.stringify(acciones)}; cuentas ${JSON.stringify(porEstado)}.` + ((env ?? 0) === 0 ? " Sin envíos: el ingeniero revisa la bitácora si se repite." : "");
+  await sb.from("agentes_pizarra").insert({ de: "equipo-mineria", para: "coordinador", tipo: "resultado", texto: txt, datos: { enviados: env ?? 0, cuentas: porEstado, acciones }, estado: "nuevo" });
+  // LinkedIn: solo días hábiles, máx. 3 por día, con el texto listo para pegar
+  const dow = new Date(Date.parse(dia + "T12:00:00Z")).getUTCDay();
+  if ((lk ?? []).length && dow >= 1 && dow <= 5) {
+    const ids = (lk ?? []).map((x: any) => x.cuenta_id);
+    const { data: emp } = await sb.from("eq_cuentas").select("id,empresa").in("id", ids);
+    const nom = new Map((emp ?? []).map((x: any) => [x.id, x.empresa]));
+    const msg = (lk ?? []).map((x: any, i: number) => `${i + 1}) ${x.persona} · ${x.cargo ?? ""} · ${nom.get(x.cuenta_id) ?? ""}\n${x.para}\n«${x.texto}»`).join("\n\n");
+    try { await sb.rpc("wa_notificar", { p: { topic: "hidrofresh-wa-92t4l9df", title: `⛏️ LinkedIn: ${(lk ?? []).length} invitación(es) listas para pegar`, message: msg.slice(0, 3800), priority: 3 } }); } catch (_) { /* */ }
+    await sb.from("eq_mensajes").update({ estado: "avisado_miguel" }).in("id", (lk ?? []).map((x: any) => x.id));
+  }
+  return { ok: true, reporte: txt };
 }
 
 // ---------- VENDEDOR ----------
@@ -358,6 +447,7 @@ async function turno(sb: any) {
     const { data: p } = await sb.from("eq_plan").select("autor,creado_en").order("id", { ascending: false }).limit(1);
     if (!(p?.[0] && /Director/.test(p[0].autor) && Date.now() - +new Date(p[0].creado_en) < 3 * 864e5)) return { tarea: "estratega", ...(await estratega(sb)) };
   }
+  if (!(hechos ?? []).some((x: any) => x.agente === "Reporte")) { const r = await reporteDiario(sb, dia); await log(sb, "Reporte", null, "Reporte diario a la pizarra", r.reporte, ""); return { tarea: "reporte", ...r }; }
   if (!hizo("Licitaciones")) return { tarea: "licitaciones", ...(await licitaciones(sb)) };
   // v2.6: cuentas en "mensajes listos" cuyos borradores ya se enviaron o descartaron vuelven a "contactada"
   const { data: listas } = await sb.from("eq_cuentas").select("id").eq("estado", "mensajes listos");
@@ -369,8 +459,19 @@ async function turno(sb: any) {
   const { data: porCorreo } = await sb.from("eq_cuentas").select("id,mapa").eq("estado", "investigada").order("prioridad", { ascending: false }).limit(20);
   const sinBuscar = (porCorreo ?? []).find((x: any) => !x.mapa?.contactos);
   if (sinBuscar) return { tarea: "correos", ...(await contactos(sb, sinBuscar.id)) };
+  // v2.7: las "sin correo" de antes se buscan una vez más con el método nuevo (formatos + Reoon)
+  const { data: reb } = await sb.from("eq_cuentas").select("id,mapa").eq("estado", "sin correo").order("prioridad", { ascending: false }).limit(30);
+  const rebuscar = (reb ?? []).find((x: any) => !x.mapa?.candidatos_probados && !x.mapa?.candidatos && (x.mapa?.personas ?? []).length && x.mapa?.dominio_correo);
+  if (rebuscar) return { tarea: "correos", ...(await contactos(sb, rebuscar.id)) };
+  // v2.7: correos posibles ya probados por Reoon → contactos (o a LinkedIn si ninguno existe)
+  const { data: verif } = await sb.from("eq_cuentas").select("id").eq("estado", "verificando").order("prioridad", { ascending: false }).limit(5);
+  for (const v of verif ?? []) { const r = await resolverVerificacion(sb, v.id); if (!("esperando" in r)) return { tarea: "verificacion", ...r }; }
   const { data: porVender } = await sb.from("eq_cuentas").select("id").in("estado", ["investigada", "con contactos"]).order("prioridad", { ascending: false }).limit(1);
   if (porVender?.length) return { tarea: "vender", ...(await vender(sb, porVender[0].id)) };
+  // v2.7: cuentas sin correo con personas encontradas en búsquedas públicas → nota de LinkedIn lista para Miguel
+  const { data: sinC } = await sb.from("eq_cuentas").select("id,mapa").in("estado", ["sin correo", "pausada"]).order("prioridad", { ascending: false }).limit(30);
+  const paraLk = (sinC ?? []).find((x: any) => !x.mapa?.linkedin_listo && (x.mapa?.personas ?? []).some((p: any) => /linkedin\.com\/in\//i.test(String(p.fuente ?? "") + String(p.como_contactar ?? ""))));
+  if (paraLk) return { tarea: "linkedin", ...(await prepararLinkedin(sb, paraLk.id)) };
   if (invHoy < 5) {
     const semana = new Date(Date.now() - 7 * 864e5).toISOString();
     const { data: sig } = await sb.from("eq_cuentas").select("id").or(`investigado_en.is.null,investigado_en.lt.${semana}`).order("en_plan", { ascending: false }).order("prioridad", { ascending: false }).limit(1);
