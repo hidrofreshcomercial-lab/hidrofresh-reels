@@ -284,6 +284,7 @@ async function gmail(sb: any, b: any) {
       const rebote = it.respuesta && esRebote(String(it.respuesta));
       if (rebote) {
         u.error = "Rebotó: " + String(it.respuesta).replace(/\s+/g, " ").slice(0, 250);
+        u.estado = "archivado"; // sale de la lista que el script revisa por respuestas: no se vuelve a reportar
         const { data: mm } = await sb.from("eq_mensajes").select("para").eq("id", it.id).single();
         const temporal = /delivery incomplete|temporary|will retry|\b45\d[ -]4\.\d\.\d/i.test(String(it.respuesta));
         if (mm?.para && !temporal) await sb.from("correos_verificados").upsert({ email: String(mm.para).toLowerCase().trim(), estado: "invalid", verificado_en: new Date().toISOString() }, { onConflict: "email" });
