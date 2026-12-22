@@ -118,14 +118,14 @@ const sinTilde = (x: string) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLow
 function patronDe(local: string, nombre: string): string | null {
   const w = sinTilde(nombre).replace(/[^a-z ]/g, " ").split(/\s+/).filter((x) => x.length > 1);
   if (w.length < 2) return null;
-  const [n, a] = [w[0], w[1]]; const L = local.toLowerCase();
+  const [n, a] = [w[0], w.length >= 4 ? w[2] : w[1]]; const L = local.toLowerCase(); // 4 palabras = 2 nombres + 2 apellidos
   const P: [string, string][] = [["n.a", `${n}.${a}`], ["na", `${n}${a}`], ["n_a", `${n}_${a}`], ["ia", `${n[0]}${a}`], ["i.a", `${n[0]}.${a}`], ["a.n", `${a}.${n}`], ["n", n]];
   for (const [k, v] of P) if (L === v) return k;
   return null;
 }
 function aplicarPatron(p: string, nombre: string, dom: string) {
   const w = sinTilde(nombre).replace(/[^a-z ]/g, " ").split(/\s+/).filter((x) => x.length > 1); if (w.length < 2) return null;
-  const [n, a] = [w[0], w[1]];
+  const [n, a] = [w[0], w.length >= 4 ? w[2] : w[1]];
   const m: Record<string, string> = { "n.a": `${n}.${a}`, "na": `${n}${a}`, "n_a": `${n}_${a}`, "ia": `${n[0]}${a}`, "i.a": `${n[0]}.${a}`, "a.n": `${a}.${n}` };
   return m[p] ? `${m[p]}@${dom}` : null;
 }
