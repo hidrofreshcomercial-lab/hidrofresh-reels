@@ -459,15 +459,15 @@ async function turno(sb: any) {
   const { data: porCorreo } = await sb.from("eq_cuentas").select("id,mapa").eq("estado", "investigada").order("prioridad", { ascending: false }).limit(20);
   const sinBuscar = (porCorreo ?? []).find((x: any) => !x.mapa?.contactos);
   if (sinBuscar) return { tarea: "correos", ...(await contactos(sb, sinBuscar.id)) };
-  // v2.7: las "sin correo" de antes se buscan una vez más con el método nuevo (formatos + Reoon)
-  const { data: reb } = await sb.from("eq_cuentas").select("id,mapa").eq("estado", "sin correo").order("prioridad", { ascending: false }).limit(30);
-  const rebuscar = (reb ?? []).find((x: any) => !x.mapa?.candidatos_probados && !x.mapa?.candidatos && (x.mapa?.personas ?? []).length && x.mapa?.dominio_correo);
-  if (rebuscar) return { tarea: "correos", ...(await contactos(sb, rebuscar.id)) };
   // v2.7: correos posibles ya probados por Reoon → contactos (o a LinkedIn si ninguno existe)
   const { data: verif } = await sb.from("eq_cuentas").select("id").eq("estado", "verificando").order("prioridad", { ascending: false }).limit(5);
   for (const v of verif ?? []) { const r = await resolverVerificacion(sb, v.id); if (!("esperando" in r)) return { tarea: "verificacion", ...r }; }
   const { data: porVender } = await sb.from("eq_cuentas").select("id").in("estado", ["investigada", "con contactos"]).order("prioridad", { ascending: false }).limit(1);
   if (porVender?.length) return { tarea: "vender", ...(await vender(sb, porVender[0].id)) };
+  // v2.7: las "sin correo" de antes se buscan una vez más con el método nuevo (formatos + Reoon)
+  const { data: reb } = await sb.from("eq_cuentas").select("id,mapa").eq("estado", "sin correo").order("prioridad", { ascending: false }).limit(30);
+  const rebuscar = (reb ?? []).find((x: any) => !x.mapa?.candidatos_probados && !x.mapa?.candidatos && (x.mapa?.personas ?? []).length && x.mapa?.dominio_correo);
+  if (rebuscar) return { tarea: "correos", ...(await contactos(sb, rebuscar.id)) };
   // v2.7: cuentas sin correo con personas encontradas en búsquedas públicas → nota de LinkedIn lista para Miguel
   const { data: sinC } = await sb.from("eq_cuentas").select("id,mapa").in("estado", ["sin correo", "pausada"]).order("prioridad", { ascending: false }).limit(30);
   const paraLk = (sinC ?? []).find((x: any) => !x.mapa?.linkedin_listo && (x.mapa?.personas ?? []).some((p: any) => /linkedin\.com\/in\//i.test(String(p.fuente ?? "") + String(p.como_contactar ?? ""))));
