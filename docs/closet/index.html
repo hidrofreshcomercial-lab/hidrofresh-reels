@@ -602,6 +602,11 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(instalada())ret
 addEventListener("appinstalled",()=>{prompt=null;$("inst").hidden=true});
 $("bInst").addEventListener("click",async()=>{if(prompt){prompt.prompt();await prompt.userChoice;prompt=null;$("inst").hidden=true}});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// Carga automática de conjuntos preparados por Claude (una sola vez por archivo)
+(async()=>{const SEEDS=["seed-20261224.json"];for(const f of SEEDS){try{if(await get("kv","seed:"+f))continue;const r=await fetch(f,{cache:"no-store"});if(!r.ok)continue;const d=await r.json();
+ for(const p of d.prendas||[]){if(await get("prendas",p.id))continue;const bin=Uint8Array.from(atob(p.img||""),c=>c.charCodeAt(0));await put("prendas",{...p,img:new Blob([bin],{type:"image/jpeg"})})}
+ for(const c of d.conjuntos||[])await put("conjuntos",c);await put("kv",Date.now(),"seed:"+f);await load();
+ const n=(d.conjuntos||[]).length;$("hoyStatus").textContent=`Se agregaron ${n} conjuntos nuevos en la pestaña Conjuntos.`}catch(e){}}})();
 
 drawChips();show(st.tab);
 get("kv","analisis").then(renderAn).catch(()=>{});
