@@ -1,0 +1,58 @@
+{
+ "nombre": "reel147",
+ "gancho": "¿Tu bomba nunca descansa?",
+ "segmentos": [
+  {
+   "texto": "Nadie te advierte esto: una bomba que trabaja sola termina fallando en el peor momento.",
+   "foto": 540,
+   "fotos": [
+    541
+   ]
+  },
+  {
+   "texto": "Y una reparación de emergencia sale mucho más cara.",
+   "foto": 542,
+   "fotos": [
+    228
+   ]
+  },
+  {
+   "texto": "Por eso se usan dos bombas que se turnan.",
+   "foto": 181,
+   "fotos": [
+    236
+   ]
+  },
+  {
+   "texto": "Un tablero con alarma te avisa a tiempo si algo falla.",
+   "foto": 182,
+   "fotos": [
+    184
+   ]
+  },
+  {
+   "texto": "Con mantención periódica, evitas detenciones inesperadas.",
+   "foto": 157,
+   "fotos": [
+    200
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar tus bombas y tableros antes de que fallen.",
+   "foto": 222,
+   "fotos": [
+    181
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2f.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel147k",
+ "rev": 1,
+ "molde": "costo oculto"
+}

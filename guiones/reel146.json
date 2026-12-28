@@ -1,0 +1,58 @@
+{
+ "nombre": "reel146",
+ "gancho": "¿Por qué huele tu planta?",
+ "segmentos": [
+  {
+   "texto": "¿Qué está pasando dentro de tu planta cuando huele mal?",
+   "foto": 549,
+   "fotos": [
+    551
+   ]
+  },
+  {
+   "texto": "Casi siempre es esto: falta oxígeno o faltan bacterias trabajando.",
+   "foto": 204,
+   "fotos": [
+    552
+   ]
+  },
+  {
+   "texto": "Se revisan el soplador y los difusores, para que el aire llegue parejo.",
+   "foto": 554,
+   "fotos": [
+    231
+   ]
+  },
+  {
+   "texto": "Y se refuerza la biología con bacterias, como HFX-200.",
+   "foto": 560,
+   "fotos": [
+    205
+   ]
+  },
+  {
+   "texto": "Sin olor, tus alumnos o tus huéspedes ni se enteran de que hay una planta.",
+   "foto": 530,
+   "fotos": [
+    522
+   ]
+  },
+  {
+   "texto": "Te ayudamos a encontrar la causa y dejar tu planta sin olor.",
+   "foto": 250,
+   "fotos": [
+    106
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2e.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel146k",
+ "rev": 1,
+ "molde": "descubrimiento"
+}

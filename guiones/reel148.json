@@ -1,0 +1,58 @@
+{
+ "nombre": "reel148",
+ "gancho": "¿Tu packing creció?",
+ "segmentos": [
+  {
+   "texto": "Tres señales de que la planta de tratamiento de tu packing quedó chica.",
+   "foto": 524,
+   "fotos": [
+    525
+   ]
+  },
+  {
+   "texto": "Uno: olor fuerte en plena temporada.",
+   "foto": 549,
+   "fotos": [
+    546
+   ]
+  },
+  {
+   "texto": "Dos: espuma o agua turbia a la salida.",
+   "foto": 545,
+   "fotos": [
+    551
+   ]
+  },
+  {
+   "texto": "Tres: una fosa o un sistema antiguo que ya no da más.",
+   "foto": 552,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Una planta compacta, calculada para tu temporada más alta, te deja trabajar tranquilo.",
+   "foto": 210,
+   "fotos": [
+    246
+   ]
+  },
+  {
+   "texto": "Te ayudamos a dimensionarla según tu gente y tu espacio.",
+   "foto": 253,
+   "fotos": [
+    11
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel148k",
+ "rev": 1,
+ "molde": "lista"
+}

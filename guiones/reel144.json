@@ -1,0 +1,58 @@
+{
+ "nombre": "reel144",
+ "gancho": "¿Tu descarga cumple?",
+ "segmentos": [
+  {
+   "texto": "Esta muestra decide si el agua que sale de tu planta cumple la norma.",
+   "foto": 107,
+   "fotos": [
+    229
+   ]
+  },
+  {
+   "texto": "Si sale fuera de rango, te puede llegar una observación o un sumario.",
+   "foto": 552,
+   "fotos": [
+    548
+   ]
+  },
+  {
+   "texto": "Muchas veces el problema está en el aire o en las bacterias.",
+   "foto": 554,
+   "fotos": [
+    204
+   ]
+  },
+  {
+   "texto": "Se ajusta la aireación y se refuerza con bacterias, como HFX-200.",
+   "foto": 560,
+   "fotos": [
+    205
+   ]
+  },
+  {
+   "texto": "Así tu próximo análisis llega sin sorpresas.",
+   "foto": 527,
+   "fotos": [
+    523
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar tu planta antes del próximo muestreo.",
+   "foto": 231,
+   "fotos": [
+    133
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2b.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel144k",
+ "rev": 1,
+ "molde": "prueba visual"
+}

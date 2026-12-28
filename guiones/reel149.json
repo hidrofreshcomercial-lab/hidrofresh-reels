@@ -1,0 +1,58 @@
+{
+ "nombre": "reel149",
+ "gancho": "¿Tu cloro desinfecta parejo?",
+ "segmentos": [
+  {
+   "texto": "Mucha gente cree que basta con tirar una tableta de cloro al estanque.",
+   "foto": 561,
+   "fotos": [
+    562
+   ]
+  },
+  {
+   "texto": "No: sin control, un día queda de más y otro día, de menos.",
+   "foto": 511,
+   "fotos": [
+    510
+   ]
+  },
+  {
+   "texto": "Un clorador en línea dosifica según el agua que pasa.",
+   "foto": 179,
+   "fotos": [
+    138
+   ]
+  },
+  {
+   "texto": "Y con un medidor revisas el cloro libre todos los días.",
+   "foto": 197,
+   "fotos": [
+    133
+   ]
+  },
+  {
+   "texto": "Así tu comunidad toma agua segura y la fiscalización pasa tranquila.",
+   "foto": 527,
+   "fotos": [
+    5
+   ]
+  },
+  {
+   "texto": "Te ayudamos con el clorador y las tabletas para tu sistema.",
+   "foto": 200,
+   "fotos": [
+    561
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2b.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel149k",
+ "rev": 1,
+ "molde": "mito"
+}

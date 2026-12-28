@@ -1,0 +1,58 @@
+{
+ "nombre": "reel145",
+ "gancho": "¿Llegaron más vecinos?",
+ "segmentos": [
+  {
+   "texto": "Si en tu condominio vive más gente que la calculada, tu planta lo va a notar.",
+   "foto": 519,
+   "fotos": [
+    520
+   ]
+  },
+  {
+   "texto": "Primero aparece el olor; después, el agua turbia y los reclamos.",
+   "foto": 546,
+   "fotos": [
+    549
+   ]
+  },
+  {
+   "texto": "Hay que medir cuánta agua entra de verdad a tu planta.",
+   "foto": 229,
+   "fotos": [
+    133
+   ]
+  },
+  {
+   "texto": "Con ese dato se ajustan el soplador y los equipos, o se amplía la planta.",
+   "foto": 554,
+   "fotos": [
+    160
+   ]
+  },
+  {
+   "texto": "Así tus vecinos no vuelven a sentir olor.",
+   "foto": 528,
+   "fotos": [
+    521
+   ]
+  },
+  {
+   "texto": "Te ayudamos a revisar si tu planta da abasto.",
+   "foto": 36,
+   "fotos": [
+    37
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2d.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel145k",
+ "rev": 1,
+ "molde": "advertencia"
+}

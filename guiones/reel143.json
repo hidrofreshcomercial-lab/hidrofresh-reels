@@ -1,0 +1,58 @@
+{
+ "nombre": "reel143",
+ "gancho": "¿Tu planta tiene permisos?",
+ "segmentos": [
+  {
+   "texto": "Llega la fiscalización y te piden la autorización sanitaria de tu planta.",
+   "foto": 103,
+   "fotos": [
+    36
+   ]
+  },
+  {
+   "texto": "Si no la tienes al día, puede terminar en un sumario.",
+   "foto": 548,
+   "fotos": [
+    133
+   ]
+  },
+  {
+   "texto": "Lo primero es revisar qué papeles tiene tu planta y cuáles faltan.",
+   "foto": 124,
+   "fotos": [
+    36
+   ]
+  },
+  {
+   "texto": "Con planos y memoria de cálculo, el trámite se presenta ordenado.",
+   "foto": 11,
+   "fotos": [
+    218
+   ]
+  },
+  {
+   "texto": "Y la próxima visita la recibes tranquilo.",
+   "foto": 37,
+   "fotos": [
+    519
+   ]
+  },
+  {
+   "texto": "Te ayudamos a regularizar tu planta, de los planos al trámite.",
+   "foto": 210,
+   "fotos": [
+    246
+   ]
+  },
+  {
+   "texto": "Escríbenos por WhatsApp y te cotizamos.",
+   "video": "https://mplgrbwehbzmksjzgqsd.supabase.co/storage/v1/object/public/redes/clips/cierre_v2a.mp4",
+   "voz_propia": true
+  }
+ ],
+ "voz": "Kore + Lorena (cierre)",
+ "vocera": "Lorena",
+ "voz_kore": "reel143k",
+ "rev": 1,
+ "molde": "historia"
+}
