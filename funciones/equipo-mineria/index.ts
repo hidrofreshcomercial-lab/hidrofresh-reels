@@ -398,7 +398,7 @@ async function gmail(sb: any, b: any) {
   // dentro del cupo y del horario hábil. Nunca 2 correos a la misma dirección (30 días) ni 2 a la misma empresa el mismo día.
   if (habil && cupo > 0) {
     const { data: listos } = await sb.from("eq_mensajes").select("id,cuenta_id,para,asunto,texto,tipo_contacto").eq("estado", "borrador").eq("canal", "correo")
-      .not("gmail_draft_id", "is", null).eq("actualizar_gmail", false).is("error", null)
+      .or("tipo_contacto.is.null,tipo_contacto.neq.saludo").not("gmail_draft_id", "is", null).eq("actualizar_gmail", false).is("error", null)
       .lte("creado_en", new Date(Date.now() - 2 * 3600e3).toISOString()).order("id", { ascending: false }).limit(60);
     const { data: recientes } = await sb.from("eq_mensajes").select("cuenta_id,para,estado,enviado_en,aprobado_en").in("estado", ["enviado", "aprobado", "archivado"])
       .gte("creado_en", new Date(Date.now() - 30 * 864e5).toISOString());
@@ -431,14 +431,24 @@ async function gmail(sb: any, b: any) {
     if (malos.length) await sb.from("eq_mensajes").update({ estado: "descartado", error: "Correo inexistente o riesgoso (verificado con Reoon)" }).in("id", malos);
     if (aprobar.length) await sb.from("eq_mensajes").update({ estado: "aprobado", aprobado_en: new Date().toISOString() }).in("id", aprobar);
   }
+  // v2.9 (29-12-2026, Miguel): SALUDOS (tipo_contacto='saludo', p. ej. Año Nuevo a clientes y contactos que respondieron).
+  // Los aprobó Miguel uno por uno; salen aunque haya pausa comercial, desde su hora programada (aprobado_en mientras
+  // están en borrador), en horario hábil, con su propio cupo de 30/día. Primero se crean como borrador en Gmail.
+  const cupoSal = habil ? Math.max(0, 30 - (enviadosHoy ?? 0)) : 0;
+  if (cupoSal > 0) {
+    const { data: sal } = await sb.from("eq_mensajes").select("id").eq("estado", "borrador").eq("tipo_contacto", "saludo")
+      .not("gmail_draft_id", "is", null).eq("actualizar_gmail", false).lte("aprobado_en", new Date().toISOString()).limit(cupoSal);
+    if ((sal ?? []).length) await sb.from("eq_mensajes").update({ estado: "aprobado", aprobado_en: new Date().toISOString() }).in("id", (sal ?? []).map((x: any) => x.id));
+  }
+  const { data: enviarSal } = await sb.from("eq_mensajes").select("id,para,asunto,texto,gmail_draft_id").eq("estado", "aprobado").eq("tipo_contacto", "saludo").limit(Math.max(cupoSal, 1));
   const [{ data: crear }, { data: enviar }, { data: vigilar }, { data: actualizar }, { data: resp }] = await Promise.all([
     sb.from("eq_mensajes").select("id,para,asunto,texto").eq("estado", "borrador").eq("canal", "correo").is("gmail_draft_id", null).not("para", "is", null).limit(20),
-    sb.from("eq_mensajes").select("id,para,asunto,texto,gmail_draft_id").eq("estado", "aprobado").limit(Math.max(cupo, 1)),
+    sb.from("eq_mensajes").select("id,para,asunto,texto,gmail_draft_id").eq("estado", "aprobado").or("tipo_contacto.is.null,tipo_contacto.neq.saludo").limit(Math.max(cupo, 1)),
     sb.from("eq_mensajes").select("id,para,asunto,gmail_draft_id").eq("estado", "borrador").not("gmail_draft_id", "is", null).limit(100),
     sb.from("eq_mensajes").select("id,para,asunto,texto,gmail_draft_id").eq("estado", "borrador").eq("actualizar_gmail", true).not("gmail_draft_id", "is", null).limit(30),
     sb.from("eq_mensajes").select("id,para,asunto,gmail_thread_id,enviado_en").in("estado", ["enviado", "archivado"]).is("respuesta", null).gte("enviado_en", new Date(Date.now() - 30 * 864e5).toISOString()).limit(100),
   ]);
-  return { ok: true, cupo, habil, crear: crear ?? [], enviar: habil ? (enviar ?? []).slice(0, cupo) : [], vigilar: vigilar ?? [], actualizar: actualizar ?? [], respuestas: resp ?? [] };
+  return { ok: true, cupo, habil, crear: crear ?? [], enviar: habil ? [...(enviar ?? []).slice(0, cupo), ...(enviarSal ?? []).slice(0, cupoSal)] : [], vigilar: vigilar ?? [], actualizar: actualizar ?? [], respuestas: resp ?? [] };
 }
 
 // ---------- TURNO (cron) ----------
