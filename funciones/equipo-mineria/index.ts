@@ -389,7 +389,10 @@ async function gmail(sb: any, b: any) {
   const ch = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
   const minutos = Number(ch.hour) * 60 + Number(ch.minute);
   const habil = !["Sat", "Sun"].includes(String(ch.weekday)) && minutos >= 8 * 60 + 30 && minutos <= 18 * 60 + 30;
-  const cupo = habil ? Math.max(0, 30 - (enviadosHoy ?? 0)) : 0;
+  // v2.8: pausa comercial (app_config.comercial_pausa_hasta): no se aprueba ni se envía nada hasta esa fecha
+  const { data: pz } = await sb.from("app_config").select("valor").eq("clave", "comercial_pausa_hasta").maybeSingle();
+  const enPausa = !!pz?.valor && Date.now() < Date.parse(String(pz.valor));
+  const cupo = habil && !enPausa ? Math.max(0, 30 - (enviadosHoy ?? 0)) : 0;
   // v2.4 ENVÍO AUTOMÁTICO (Miguel 10-12): el borrador queda 2 h en Gmail para que Miguel lo lea o lo borre;
   // si no lo toca y pasa las reglas (cliente héroe, nada gratis, con firma y línea de baja), se aprueba solo y sale
   // dentro del cupo y del horario hábil. Nunca 2 correos a la misma dirección (30 días) ni 2 a la misma empresa el mismo día.

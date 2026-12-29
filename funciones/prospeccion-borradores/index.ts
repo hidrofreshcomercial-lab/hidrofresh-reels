@@ -194,7 +194,11 @@ Deno.serve(async (req) => {
       const ini = new Date(new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) + "T03:00:00Z").toISOString();
       const { count: hechos } = await sb.from("prospectos").select("id", { count: "exact", head: true }).gte("borrador_en", ini);
       const { count: segHoy } = await sb.from("prospectos").select("id", { count: "exact", head: true }).gte("seg_borrador_en", ini);
-      const max = Math.max(0, tope - (hechos ?? 0) - (segHoy ?? 0));
+      // v8.2 (29-12-2026): pausa comercial pedida por Miguel (app_config.comercial_pausa_hasta): no salen correos nuevos
+      // ni seguimientos; sí se siguen leyendo las respuestas que lleguen.
+      const { data: pz } = await sb.from("app_config").select("valor").eq("clave", "comercial_pausa_hasta").maybeSingle();
+      const enPausa = !!pz?.valor && Date.now() < Date.parse(String(pz.valor));
+      const max = enPausa ? 0 : Math.max(0, tope - (hechos ?? 0) - (segHoy ?? 0));
       const COLS = "id,empresa,contacto,correo,agente,comuna,proyecto,oportunidad,rama,cloro_kg_mes,plan_sugerido,consumo_estimado,planta_sugerida,caudal_m3d,viviendas,wa_enviado_en";
       // v7.5: primero los que ya recibieron WhatsApp y no correo (también planilla de proyectistas): con el correo quedan completos y salen de Llamar hoy
       const { data: dw } = await sb.from("prospectos").select(COLS).not("wa_enviado_en", "is", null).is("enviado_en", null).is("borrador_en", null).not("correo", "is", null)
